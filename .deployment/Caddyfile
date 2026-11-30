@@ -1,0 +1,11 @@
+moodleead.com.br {
+    encode zstd gzip
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+        -Server
+    }
+    @private path /.git/* /.env /config.php /composer.json /composer.lock /vendor/* /node_modules/* /admin/cli/* /lib/phpunit/* /lib/tests/*
+    respond @private 404
+    reverse_proxy moodle:80
+}

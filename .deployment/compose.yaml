@@ -1,0 +1,123 @@
+name: moodleead
+
+services:
+  moodle:
+    image: moodleead-app:8.3
+    build: .
+    restart: unless-stopped
+    environment:
+      MOODLE_DB_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}
+      MOODLE_DOMAIN: ${MOODLE_DOMAIN:-moodleead.com.br}
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - moodlecode:/var/www/html
+      - moodledata:/var/www/moodledata
+      - ./config.php:/var/www/html/config.php:ro
+      - ./migrar-online.php:/opt/migrar-online.php:ro
+      - ./piloto:/opt/cetam-piloto:ro
+      - ./piloto/assets:/var/www/html/public/cetam-assets:ro
+      - ./piloto/inicio.php:/var/www/html/public/cetam-inicio.php:ro
+      - ./piloto/tutor.php:/var/www/html/public/local/cetam-tutor.php:ro
+      - ./piloto/certificados.php:/var/www/html/public/local/cetam-certificados.php:ro
+      - ./piloto/suporte.php:/var/www/html/public/local/cetam-suporte.php:ro
+      - ./piloto/orientacoes.php:/var/www/html/public/local/cetam-orientacoes.php:ro
+      - ./piloto/biblioteca.php:/var/www/html/public/local/cetam-biblioteca.php:ro
+      - ./piloto/espaco-tutor.php:/var/www/html/public/local/cetam-espaco-tutor.php:ro
+      - ./piloto/estudos.php:/var/www/html/public/local/cetam-estudos.php:ro
+      - ./piloto/recuperar.php:/var/www/html/public/login/forgot_password.php:ro
+    depends_on:
+      banco:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "-H", "Host: moodleead.com.br", "http://localhost/login/index.php"]
+      interval: 20s
+      timeout: 10s
+      retries: 10
+      start_period: 40s
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  banco:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: moodle
+      POSTGRES_USER: moodle
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U moodle -d moodle"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  tarefas:
+    image: moodleead-app:8.3
+    user: www-data
+    restart: unless-stopped
+    environment:
+      MOODLE_DB_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}
+      MOODLE_DOMAIN: ${MOODLE_DOMAIN:-moodleead.com.br}
+    volumes:
+      - moodlecode:/var/www/html:ro
+      - moodledata:/var/www/moodledata
+      - ./config.php:/var/www/html/config.php:ro
+      - ./piloto:/opt/cetam-piloto:ro
+    entrypoint: ["sh", "-c", "while true; do php /var/www/html/admin/cli/cron.php; sleep 60; done"]
+    depends_on:
+      moodle:
+        condition: service_healthy
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  correio:
+    image: axllent/mailpit:v1.27
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "2"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+    depends_on:
+      moodle:
+        condition: service_healthy
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  moodlecode:
+    name: moodleead_code
+    external: true
+  moodledata:
+    name: moodleead_data
+    external: true
+  postgres:
+    name: moodleead_postgres
+  caddydata:
+    name: moodleead_caddy_data
+  caddyconfig:
+    name: moodleead_caddy_config

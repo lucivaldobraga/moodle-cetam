@@ -1,0 +1,8 @@
+[Unit]
+Description=Cópia consistente do Moodle EAD
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /srv/moodleead/backup.sh

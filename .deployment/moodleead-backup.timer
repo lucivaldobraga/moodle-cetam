@@ -1,0 +1,10 @@
+[Unit]
+Description=Cópia diária do Moodle às 03h em Manaus
+
+[Timer]
+OnCalendar=*-*-* 03:00:00 America/Manaus
+RandomizedDelaySec=300
+Persistent=true
+
+[Install]
+WantedBy=timers.target
