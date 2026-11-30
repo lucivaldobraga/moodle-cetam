@@ -1,0 +1,867 @@
+// Shared visual language for the online CETAM platform.
+:root {
+    --cetam-navy: #102d57;
+    --cetam-blue: #2b5399;
+    --cetam-blue-mid: #4779b8;
+    --cetam-blue-soft: #edf4ff;
+    --cetam-border: #dce6f3;
+    --cetam-muted: #526985;
+    --cetam-radius: 1rem;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body:not(.pagelayout-login) {
+    .btn {
+        min-height: 2.65rem;
+        align-content: center;
+        font-weight: 600;
+        border-radius: .65rem;
+    }
+
+    .btn.btn-icon,
+    .btn-close {
+        min-height: 0;
+    }
+
+    .btn-primary {
+        background: #2b5399;
+        border-color: #2b5399;
+        box-shadow: 0 .2rem .55rem rgba(33, 76, 139, .12);
+    }
+
+    .btn-primary:hover {
+        background: #21457e;
+        border-color: #21457e;
+    }
+
+    .btn-outline-primary {
+        color: #284e89;
+        border-color: #9ab4d8;
+    }
+
+    .btn-outline-primary:hover {
+        color: #fff;
+        background: #2b5399;
+        border-color: #2b5399;
+    }
+
+    :is(.form-control, .form-select) {
+        min-height: 2.65rem;
+        border-color: #c4d3e7;
+        background-color: #fff;
+    }
+
+    :is(.form-control, .form-select):focus {
+        border-color: #648bc1;
+        box-shadow: 0 0 0 .2rem rgba(71, 121, 184, .15);
+    }
+
+    #page-header h1 {
+        letter-spacing: -.025em;
+        line-height: 1.2;
+        text-shadow: none;
+        font-weight: 720;
+    }
+}
+
+.navbar.fixed-top .nav-link {
+    font-size: .9rem;
+    font-weight: 560;
+    color: #344a67;
+}
+
+body.path-course-view,
+body.pagelayout-incourse {
+    #page.drawers {
+        padding-inline: clamp(.6rem, 1.6vw, 1.8rem);
+    }
+
+    #page.drawers .main-inner {
+        width: 100%;
+        max-width: 100rem;
+        min-width: 0;
+        padding: clamp(.6rem, 1.5vw, 1.35rem);
+        border: 1px solid #dce6f3;
+        border-radius: 1.1rem;
+        background: #f5f8fd;
+        box-shadow: 0 .5rem 2rem rgba(6, 28, 60, .08);
+    }
+
+    #page-header {
+        width: 100%;
+        max-width: none;
+        margin-bottom: .9rem;
+        padding: clamp(1rem, 2.3vw, 1.75rem);
+        border: 1px solid #dce6f3;
+        background: linear-gradient(115deg, #fff, #eaf2ff);
+        border-radius: .9rem;
+    }
+
+    #page-header h1 {
+        font-size: clamp(1.45rem, 2.1vw, 2.15rem);
+        color: #15345d;
+    }
+
+    .secondary-navigation .navigation {
+        margin-bottom: 1rem;
+        border: 1px solid #dce6f3;
+        border-radius: .8rem;
+        background: #fff;
+    }
+
+    .course-content .course-section > .section-item {
+        border-radius: .9rem;
+        border-color: #dce6f3;
+        box-shadow: 0 .15rem .5rem rgba(15, 48, 88, .035);
+    }
+
+    .course-content .sectionname {
+        font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+        font-weight: 700;
+    }
+}
+
+body.uses-drawers #theme_boost-drawers-courseindex {
+    background: #f7faff;
+    border-color: #d6e3f3;
+
+    .drawerheader {
+        background: #fff;
+    }
+
+    .courseindex-item {
+        border-radius: .55rem;
+    }
+
+    .courseindex-item.pageitem {
+        background: #234c87;
+    }
+
+    .courseindex-item:not(.pageitem):hover {
+        background: #e8f0fc;
+    }
+}
+
+.cetam-course-progress {
+    border: 0;
+    border-radius: 1rem;
+    background: linear-gradient(115deg, #183d72, #102d57);
+    box-shadow: 0 .3rem .9rem rgba(22, 52, 96, .1);
+
+    > summary {
+        justify-content: start;
+        gap: .85rem;
+        padding: 1.1rem 1.25rem;
+        min-height: 5.5rem;
+    }
+
+    > summary::after {
+        flex: 0 0 .55rem;
+        margin-left: .35rem;
+    }
+
+    .cetam-progress-icon {
+        display: grid;
+        place-items: center;
+        flex: 0 0 2.8rem;
+        width: 2.8rem;
+        height: 2.8rem;
+        border-radius: .8rem;
+        color: #e3efff;
+        background: rgba(191, 216, 255, .13);
+        font-size: 1.3rem;
+    }
+
+    .cetam-progress-copy {
+        flex: 1 1 9rem;
+        min-width: 0;
+        gap: .25rem;
+    }
+
+    .cetam-progress-label {
+        font-size: .95rem;
+        color: #fff;
+    }
+
+    .cetam-progress-count {
+        color: #d1e2f8;
+        font-size: .85rem;
+        overflow-wrap: anywhere;
+    }
+
+    .cetam-progress-meter {
+        flex: 0 1 13rem;
+        min-width: 8rem;
+    }
+
+    .cetam-progress-meter progress {
+        height: .5rem;
+    }
+
+    .cetam-progress-student {
+        border: 1px solid #dce6f3;
+        border-top: 0;
+        border-radius: 0 0 1rem 1rem;
+        background: #fff;
+    }
+
+    .cetam-progress-stat {
+        border: 1px solid #e1e9f5;
+        border-radius: .75rem;
+        background: linear-gradient(135deg, #f8faff, #eff5fd);
+        padding: .9rem 1rem;
+    }
+
+    .cetam-progress-stat strong {
+        font-size: 1rem;
+        color: #183b6b;
+    }
+
+    .cetam-progress-next {
+        padding: .9rem 1rem;
+        border: 1px solid #ccddf2;
+        border-radius: .65rem;
+        background: #edf4ff;
+        line-height: 1.65;
+    }
+}
+
+body.pagelayout-mycourses {
+    #page.drawers .main-inner {
+        width: 100%;
+        max-width: 100rem;
+        padding: clamp(.6rem, 1.5vw, 1.35rem);
+        border: 1px solid #dce6f3;
+        border-radius: 1.1rem;
+        background: #f3f7fd;
+    }
+
+    #page-header {
+        margin-bottom: 1.1rem;
+        border: 1px solid #dce6f3;
+        background: linear-gradient(115deg, #fff, #e9f1fd);
+    }
+
+    #region-main {
+        padding: 0;
+        border: 0;
+        background: transparent;
+    }
+
+    .block_myoverview,
+    .block_calendar_month,
+    .block_cetamcerts {
+        margin-bottom: 1rem;
+        border: 1px solid #dce6f3;
+        border-radius: 1rem;
+        box-shadow: 0 .2rem .7rem rgba(16, 45, 87, .04);
+    }
+
+    .course-card {
+        overflow: hidden;
+        border-color: #dce6f3;
+        border-radius: .85rem;
+        box-shadow: 0 .2rem .7rem rgba(16, 45, 87, .035);
+    }
+
+    .block_myoverview .card-grid[data-region="card-deck"] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cetam-course-progress {
+        > summary {
+            gap: .7rem;
+            padding: .95rem;
+        }
+
+        .cetam-progress-meter {
+            flex: 1 1 100%;
+            order: 4;
+        }
+
+        > summary::after {
+            margin-left: auto;
+        }
+
+        .cetam-progress-icon {
+            flex-basis: 2.3rem;
+            width: 2.3rem;
+            height: 2.3rem;
+        }
+    }
+
+    body.path-course-view #page.drawers div[role="main"] {
+        padding-inline: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cetam-dashboard-card,
+    .cetam-service-card,
+    .course-card {
+        transition: none;
+    }
+}
+
+@media (max-width: 991.98px) {
+    body.path-course-view #page.drawers .drawer-toggles .drawer-left-toggle,
+    body.pagelayout-incourse #page.drawers .drawer-toggles .drawer-left-toggle {
+        top: calc(var(--cetam-government-height, 0rem) + .65rem);
+        left: 4.25rem;
+        z-index: 1040;
+    }
+}
+
+// Keep the dashboard header and its blocks in separate, spaced rows.
+#page-my-index {
+    #page.drawers .main-inner {
+        padding: clamp(.75rem, 1.75vw, 1.5rem);
+    }
+
+    #page-header {
+        position: relative;
+        flex-shrink: 0;
+        margin: 0 0 1.25rem;
+        border: 1px solid #d8e3f1;
+        background: linear-gradient(115deg, #e0eafa, #f1f6fd);
+    }
+
+    #page-content {
+        clear: both;
+        margin-top: 0;
+        padding-top: 0;
+    }
+
+    #region-main {
+        padding: 0;
+        border: 0;
+        background: transparent;
+    }
+
+    #region-main .block {
+        margin-bottom: 1.25rem;
+    }
+
+    .block_cetambanners > .card-body,
+    .block_myoverview > .card-body,
+    .block_cetamcerts > .card-body {
+        padding: clamp(1rem, 2vw, 1.5rem);
+    }
+
+    .block_cetambanners .card-title {
+        margin-bottom: 1rem;
+        font-size: 1.15rem;
+        color: #193b69;
+    }
+
+    .cetam-banner-controls {
+        margin-top: 1rem;
+    }
+}
+
+// Common components across native Moodle pages and CETAM services.
+body {
+    color: #203752;
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    line-height: 1.55;
+}
+h1, h2, h3, h4, h5, h6 { font-family: inherit; line-height: 1.3; }
+body:not(.pagelayout-login) {
+    #page-header h1 { color: #16365f; }
+    #page-header .breadcrumb { margin-bottom: .65rem; font-size: .85rem; }
+    #page-header .breadcrumb a { color: #3c5e88; }
+    h2, h3 { font-weight: 650; }
+    .btn { line-height: 1.45; padding: .6rem .9rem; }
+    .btn.btn-icon { padding: .35rem; }
+    .btn-secondary { color: #294969; background: #e9f0f9; border-color: #d3e0f0; }
+    .btn-secondary:hover { background: #dce8f7; border-color: #b9cde6; }
+    .btn:focus-visible, a:focus-visible, summary:focus-visible {
+        outline: 3px solid #6a96cf;
+        outline-offset: 3px;
+    }
+    .card { border-color: #dce6f3; border-radius: 1rem; }
+    .card-title { line-height: 1.4; }
+    .dropdown-menu { border-color: #dce6f3; border-radius: .75rem; box-shadow: 0 .4rem 1.2rem rgba(16, 45, 87, .1); }
+    .dropdown-item { padding-block: .65rem; }
+    .dropdown-item:hover, .dropdown-item:focus { background: #edf4ff; color: #1c477f; }
+    .mform .fitem { margin-bottom: 1.15rem; }
+    .mform .col-form-label { color: #294767; font-weight: 600; }
+    .form-control, .form-select { border-radius: .55rem; padding-block: .6rem; }
+    textarea.form-control { line-height: 1.65; }
+    .invalid-feedback { font-size: .85rem; line-height: 1.5; }
+    .alert { border-radius: .8rem; line-height: 1.65; }
+    .alert-info { color: #264d78; background: #eef5ff; border-color: #cbdff5; }
+    .alert-warning { color: #795619; background: #fff7e7; border-color: #f1ddb1; }
+    .alert-danger { color: #91394b; background: #fff0f3; border-color: #edc9d1; }
+    .alert-success { color: #24634e; background: #edf8f3; border-color: #c9e8da; }
+    .generaltable th { background: #eff5fd; color: #294767; font-weight: 650; }
+    .generaltable td, .generaltable th { vertical-align: middle; border-color: #e0e8f3; }
+    .pagination .page-link { min-height: 44px; padding: .6rem .85rem; color: #2b5399; border-color: #d5e1f0; }
+    .pagination .active .page-link { background: #2b5399; border-color: #2b5399; color: #fff; }
+    .secondary-navigation .nav-link { min-height: 44px; display: inline-flex; align-items: center; padding: .65rem 1rem; }
+    .secondary-navigation .nav-link.active { color: #214a82; background: #eaf2ff; border-radius: .55rem; }
+}
+body.pagelayout-standard #page.drawers .main-inner {
+    max-width: 100rem;
+    border-radius: 1.1rem;
+    background: #f3f7fd;
+}
+body.pagelayout-standard #page-header {
+    max-width: none;
+    margin-bottom: 1rem;
+}
+.cetam-dashboard-card {
+    border-color: #dae5f4;
+    border-radius: 1rem;
+    box-shadow: 0 .2rem .7rem rgba(16, 45, 87, .04);
+    transition: border-color .15s, box-shadow .15s;
+}
+.cetam-dashboard-card:hover { border-color: #8baed8; box-shadow: 0 .35rem .9rem rgba(16, 45, 87, .08); }
+.cetam-service-card, .cetam-study-course { box-shadow: 0 .2rem .8rem rgba(16, 45, 87, .04); }
+.cetam-course-progress .cetam-progress-next { margin-bottom: 0; }
+.cetam-certificate-empty {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    border: 1px dashed #bbcee7;
+    border-radius: 1rem;
+    background: #fff;
+    text-align: center;
+}
+.cetam-certificate-card h3 { font-size: 1.15rem; }
+.cetam-certificate-card .btn { display: inline-flex; gap: .5rem; align-items: center; }
+.cetam-tutor { max-width: 58rem; }
+.cetam-tutor-toolbar { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: 1rem 1.25rem; }
+.cetam-tutor-toolbar .btn { margin: 0 !important; }
+.cetam-tutor .cetam-tutor-header { margin-bottom: 1.25rem; background: linear-gradient(115deg, #f7faff, #e2efff); }
+.cetam-tutor-card, .cetam-tutor-loading { box-shadow: 0 .2rem .8rem rgba(16, 45, 87, .04); }
+.cetam-tutor-answer-text { font-size: 1rem; line-height: 1.8; }
+.cetam-tutor-answer-text :last-child { margin-bottom: 0; }
+.cetam-tutor #duvida { font-size: 1rem; min-height: 9rem; background: #fff; }
+.cetam-tutor-answer [data-tutor-actions] { display: flex; flex-wrap: wrap; gap: .6rem; }
+.cetam-studies-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cetam-studies-stat { min-width: 0; padding: 1rem; gap: .75rem; border-color: #dce6f3; }
+.cetam-studies-stat .fa { flex-shrink: 0; padding: .8rem; }
+.cetam-studies-stat strong { color: #193d6e; font-weight: 750; line-height: 1.2; }
+.cetam-studies-stat span:not(.fa) { color: #526985; font-size: .85rem; }
+.cetam-study-heading { background: linear-gradient(115deg, #f7faff, #eaf2ff); }
+.cetam-study-heading h3 { color: #193b68; }
+.cetam-password-recovery .cetam-recovery-form, .cetam-password-recovery .cetam-recovery-help { border-radius: 1rem; }
+.cetam-password-recovery .cetam-recovery-content { max-width: 78rem; }
+.cetam-password-recovery .cetam-recovery-help p { line-height: 1.75; }
+.pagelayout-login .login-container .btn-primary { font-weight: 650; }
+.pagelayout-login .cetam-login-action { transition: background-color .15s; }
+@media (min-width: 992px) {
+    .cetam-studies-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 575.98px) {
+    body:not(.pagelayout-login) .form-control,
+    body:not(.pagelayout-login) .form-select { font-size: 1rem; }
+    body:not(.pagelayout-login) .mform .fitem { margin-bottom: 1rem; }
+    body:not(.pagelayout-login) .secondary-navigation .nav-link { padding-inline: .75rem; }
+    .cetam-tutor-toolbar .btn { flex: 1 1 auto; text-align: center; }
+    .cetam-tutor .cetam-tutor-header { align-items: flex-start; gap: .8rem; }
+    .cetam-tutor-answer-text { padding: 1rem 1rem 0; }
+    .cetam-tutor-sources, .cetam-tutor-answer [data-tutor-actions] { margin-inline: 1rem; }
+    .cetam-tutor-answer [data-tutor-actions] .btn { flex: 1 1 auto; }
+    .cetam-studies-stat { padding: .85rem; gap: .55rem; flex-wrap: wrap; }
+    .cetam-studies-stat .fa { padding: .65rem; }
+    .cetam-study-heading, .cetam-study-body { padding: 1rem; }
+    .cetam-study-heading .btn { width: 100%; }
+    .cetam-recovery-help .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cetam-dashboard-card, .pagelayout-login .cetam-login-action { transition: none; }
+}
+
+body.pagelayout-admin #page.drawers .main-inner {
+    max-width: 88rem;
+    padding: clamp(.85rem, 2vw, 1.5rem);
+    border: 1px solid #dce6f3;
+    border-radius: 1.1rem;
+    background: #f3f7fd;
+}
+body.pagelayout-admin #page-header { width: 100%; max-width: none; }
+.cetam-password-recovery .navbar-brand {
+    font-size: 0;
+}
+.cetam-password-recovery .navbar-brand::before {
+    content: 'Moodle EaD';
+    font-weight: 750;
+    color: #173968;
+}
+body .cetam-tutor { max-width: 58rem; }
+body .cetam-tutor .cetam-tutor-header { margin-bottom: 1.25rem; background: linear-gradient(115deg, #f7faff, #e2efff); }
+body .cetam-tutor .cetam-tutor-answer-text { font-size: 1rem; line-height: 1.8; }
+body .cetam-tutor #duvida { font-size: 1rem; min-height: 9rem; background: #fff; }
+
+.cetam-certificates-page #page-header .page-header-image,
+.cetam-certificates-page #page-header .header-button-group { display: none !important; }
+
+#page-course-edit #page.drawers .main-inner { max-width: 88rem; padding: clamp(.85rem, 2vw, 1.5rem); border: 1px solid #dce6f3; border-radius: 1.1rem; background: #f3f7fd; }
+#page-course-edit #page-header { width: 100%; max-width: none; }
+
+/* Learning, reporting and support surfaces share the same spacing and type scale. */
+body:is(.pagelayout-mydashboard, .pagelayout-mycourses) {
+    .block_myoverview .card-grid[data-region="card-deck"] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+        align-items: stretch;
+        gap: clamp(.85rem, 2vw, 1.35rem);
+    }
+    .block_myoverview .dashboard-card {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        border: 1px solid #d9e5f3;
+        border-radius: 1rem;
+        background: #fff;
+        box-shadow: 0 .2rem .7rem rgba(16,45,87,.06);
+    }
+    .block_myoverview .dashboard-card .dashboard-card-img {
+        background-color: #f3f7fd;
+        border-radius: .95rem .95rem 0 0;
+    }
+    .block_myoverview .dashboard-card .coursename {
+        color: #193a67;
+        overflow-wrap: anywhere;
+        text-wrap: pretty;
+    }
+    .block_myoverview .dashboard-card .card-footer {
+        margin-top: auto;
+        border-color: #e5edf7;
+    }
+    .block_myoverview [data-region="filter"] {
+        padding: .65rem;
+        border: 1px solid #dce6f3;
+        border-radius: .75rem;
+        background: #f7faff;
+    }
+}
+#page-my-index .cetam-dashboard-card {
+    min-height: 7.5rem;
+    padding: clamp(.85rem, 1.8vw, 1.25rem);
+    background: linear-gradient(155deg, #fff 65%, #edf4fd);
+}
+.cetam-certificates-page .cetam-certificate-empty {
+    max-width: 52rem;
+    margin-inline: auto;
+    border-style: solid;
+    background: linear-gradient(150deg, #fff, #eef5ff);
+}
+.cetam-certificates-page .cetam-certificate-empty p { max-width: 48ch; }
+.cetam-certificates-page .cetam-certificate-card {
+    min-width: 0;
+    border-inline-start: 4px solid #2f629e;
+}
+.cetam-certificates-page .cetam-certificate-card h3 { overflow-wrap: anywhere; }
+
+body.uses-drawers #theme_boost-drawers-courseindex {
+    .drawerheader { padding: .65rem .75rem; }
+    .drawercontent { padding: .45rem .55rem; }
+    .courseindex-item { padding: .62rem .55rem; gap: .35rem; }
+    .courseindex-item .courseindex-link { text-overflow: clip; }
+    .courseindex-section-title { font-weight: 700; }
+    .courseindex-section + .courseindex-section {
+        margin-block-start: .3rem;
+        padding-block-start: .3rem;
+        border-top: 1px solid #dde8f4;
+    }
+    .courseindex-item.pageitem { box-shadow: inset 3px 0 #b8d8ff; }
+    .courseindex-item:focus-within { outline: 2px solid #5586c4; outline-offset: -2px; }
+}
+@media (max-width: 991.98px) {
+    body.uses-drawers:not(.notloggedin) #theme_boost-drawers-courseindex {
+        width: min(21rem, calc(100vw - 1.5rem));
+    }
+    body.uses-drawers #theme_boost-drawers-courseindex .courseindex-item { min-height: 44px; }
+}
+body.path-course-view .course-content {
+    .course-section { min-width: 0; }
+    .activityname { overflow-wrap: anywhere; }
+    .activity-item .activity-icon { flex-shrink: 0; }
+}
+#page-mod-youtubewpt-view {
+    #region-main, .cetam-video, .cetam-video-screen { min-width: 0; }
+    .cetam-video:not(:fullscreen) { max-width: min(100%, 85rem, 145dvh); }
+    .cetam-video:not(:fullscreen) .cetam-video-screen {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+    }
+    .cetam-video .cetam-video-screen #youtubewpt-player {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+        margin: 0 !important;
+        border-radius: 0;
+    }
+    .cetam-video-controls {
+        justify-content: start;
+        align-items: end;
+        padding: .65rem;
+        margin-top: .65rem;
+        border: 1px solid #dce6f3;
+        border-radius: .75rem;
+        background: #f7faff;
+    }
+    .cetam-video-status { overflow-wrap: anywhere; }
+}
+@media (max-width: 575.98px) {
+    #page-mod-youtubewpt-view .cetam-video-controls {
+        gap: .4rem;
+        .btn { flex: 1 1 7rem; }
+        label { flex: 1 1 7rem; min-width: 0; }
+    }
+}
+
+.cetam-bi {
+    .cetam-bi-tabs { gap: .45rem; }
+    .cetam-bi-tabs a:not(.active) { background: #f4f8fe; }
+    .cetam-bi-kpis {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+        gap: clamp(.65rem, 1.5vw, 1rem);
+    }
+    .cetam-bi-kpi {
+        align-content: start;
+        border-top-color: var(--kpi-color, #2b5399);
+        background: linear-gradient(175deg, var(--kpi-soft, #edf3ff), #fff 45%);
+    }
+    .cetam-bi-kpi-value, .cetam-bi-metric strong { font-variant-numeric: tabular-nums; }
+    .cetam-bi-chart {
+        box-shadow: 0 .2rem .7rem rgba(16,45,87,.05);
+        overflow-wrap: anywhere;
+    }
+    .cetam-bi-chart .chart-area,
+    .cetam-bi-chart .chart-image,
+    .cetam-bi-chart canvas { max-inline-size: 100%; }
+    .cetam-bi-chart h2 {
+        padding-bottom: .6rem;
+        border-bottom: 1px solid #e5edf7;
+    }
+}
+@media (min-width: 360px) and (max-width: 575.98px) {
+    .cetam-bi .cetam-bi-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.cetam-service-page {
+    .cetam-support-form .mform {
+        margin-block: 1rem;
+        padding: clamp(.8rem, 2vw, 1.2rem);
+        border: 1px solid #dce6f3;
+        border-radius: .85rem;
+        background: #f7faff;
+    }
+    .cetam-service .form-control,
+    .cetam-service .form-select {
+        min-width: 0;
+        max-width: 100%;
+        min-height: 44px;
+        border-color: #b7c9e1;
+    }
+    .cetam-service input[type="file"] {
+        padding: .45rem;
+        background: #fff;
+    }
+    .cetam-service .form-text { color: #455d78; }
+    .cetam-service .table-responsive {
+        border: 1px solid #dce6f3;
+        border-radius: .8rem;
+    }
+    .cetam-service .table { margin-bottom: 0; }
+    .cetam-service .table th { vertical-align: middle; }
+    .cetam-service .table thead th {
+        background: #edf4fe;
+        color: #1d3d65;
+    }
+    .cetam-service .table tbody tr:hover > * { background: #f7faff; }
+    .cetam-service .cetam-library-filter .btn { align-self: end; }
+}
+@media (max-width: 575.98px) {
+    .cetam-service-page .cetam-library-filter .btn { flex: 1 1 7rem; }
+    .cetam-service-page .cetam-support-actions .form-select { max-width: 100%; }
+}
+
+.cetam-dashboard-resume {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .85rem 1.25rem;
+    padding: clamp(.85rem, 2vw, 1.25rem);
+    margin-bottom: 1rem;
+    border: 1px solid #c9dcf3;
+    border-radius: .9rem;
+    background: #f0f6ff;
+    color: #1a3c65;
+    overflow-wrap: anywhere;
+}
+#bi-estudantes { scroll-margin-top: 7rem; }
+
+
+// A light student dashboard with a full-width feature banner and compact course cards.
+body#page-my-index {
+    &, #page-wrapper, #page.drawers { background: #f3f7fb; }
+    #page.drawers .main-inner {
+        width: 100%;
+        max-width: 100rem;
+        min-width: 0;
+        padding-inline: clamp(.75rem, 3vw, 2.5rem);
+        background: transparent;
+        box-shadow: none;
+        border: 0;
+    }
+    #page-header {
+        padding: .35rem 0;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+    }
+    #page-header h1 { font-size: clamp(1.65rem, 3vw, 2.2rem); }
+    .block_cetambanners {
+        border-color: #dbe6f4;
+        background: #fff;
+        border-radius: 1.25rem;
+    }
+    &:not(.editing) .block_cetambanners > .card-body > .card-title { display: none; }
+    .cetam-dashboard-greeting {
+        margin: 0 0 1rem;
+        color: #18395f;
+        font-size: clamp(1.35rem, 2.7vw, 2rem);
+    }
+    @include media-breakpoint-up(lg) {
+        &:has(#page.drawers.show-drawer-right) #theme_boost-drawers-blocks.show {
+            left: auto;
+            right: .5rem;
+        }
+
+        #page.drawers.show-drawer-right {
+            padding-right: 1rem;
+        }
+    }
+    #region-main { min-width: 0; }
+    #theme_boost-drawers-blocks .minicalendar th {
+        white-space: nowrap;
+        padding-inline: .15rem;
+        font-size: .8rem;
+    }
+    .block_cetambanners .cetam-banner-slide:not(.ead-dashboard-banner) {
+        aspect-ratio: 2.4;
+        height: auto;
+        border-radius: .85rem;
+        background: #eaf1f9;
+    }
+    .block_cetambanners .cetam-banner-slide img { object-fit: contain; }
+    .block_myoverview .card-grid[data-region="card-deck"] {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+        gap: 1rem;
+    }
+    .block_myoverview .dashboard-card { width: 100%; margin: 0; overflow: hidden; }
+    .block_myoverview .dashboard-card .dashboard-card-img {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 2;
+        background-size: contain;
+        background-color: #edf3fa;
+    }
+    @media (max-width: 575.98px) {
+        .block_cetambanners .cetam-banner-slide:not(.ead-dashboard-banner) { aspect-ratio: 1.7; }
+    }
+}
+
+.cetam-video-study:has(.cetam-video-notes:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+    margin-inline: auto;
+    max-width: 95rem;
+}
+@media (min-width: 1200px) {
+    .cetam-video-study:has(.cetam-video-notes:not([hidden])) {
+        grid-template-columns: minmax(0, 2.4fr) minmax(16rem, 1fr);
+    }
+}
+.cetam-video-notes {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid #d6e1ef;
+    border-radius: .9rem;
+    background: #f7faff;
+}
+.cetam-video-notes h2 { font-size: 1.2rem; }
+.cetam-video-notes-tools { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .65rem; }
+.cetam-video-note-editor {
+    min-height: 14rem;
+    padding: .75rem;
+    overflow-wrap: anywhere;
+    border: 1px solid #9eb4cf;
+    border-radius: .55rem;
+    background: #fff;
+}
+.cetam-video-note-editor:focus-visible { outline: 3px solid #326eb7; outline-offset: 2px; }
+.cetam-video-notes [data-note-status] { min-height: 1.5em; margin: .5rem 0 0; }
+
+body#page-my-index .block_cetambanners {
+    .cetam-banner-slide[hidden] { display: none !important; }
+    .ead-dashboard-banner {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        align-items: center;
+        width: 100%;
+        height: auto;
+        min-height: clamp(15rem, 28vw, 23rem);
+        overflow: hidden;
+        border-radius: .85rem;
+        container-type: inline-size;
+        background: #0b2448;
+        color: #fff;
+    }
+    .ead-dashboard-banner img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        aspect-ratio: auto;
+        z-index: -2;
+    }
+    .ead-dashboard-banner::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(90deg, #0b2448 10%, #0b2448ed 45%, #0b244837);
+    }
+    .ead-banner-content { max-width: 35rem; min-width: 0; padding: clamp(1rem, 6cqi, 3.5rem); }
+    .ead-banner-content a { display: inline-block; max-width: 100%; }
+    .ead-banner-content h3 { color: #fff; font-size: clamp(1.55rem, 5cqi, 3.25rem); }
+    .ead-banner-content p { color: #e9f3ff; }
+    .ead-dashboard-banner:has(.ead-banner-content) {
+        background-color: #0b2448;
+    }
+}
+
+@media (max-width: 575.98px) {
+    body:is(.pagelayout-mydashboard, .pagelayout-mycourses, .pagelayout-course, .pagelayout-incourse, .cetam-service-page) {
+        #page-header, #page-content, #region-main { min-inline-size: 0; }
+        :is(#page-header, .cetam-service) :is(h1, h2, h3) { overflow-wrap: anywhere; }
+        #region-main :is(.form-control, .form-select, img, video) { max-inline-size: 100%; }
+        #region-main .table-responsive { max-inline-size: 100%; overflow-x: auto; }
+        .secondary-navigation .moremenu { max-inline-size: 100%; }
+    }
+
+    #page-my-index .cetam-dashboard-links .cetam-dashboard-card {
+        min-inline-size: 0;
+        overflow-wrap: anywhere;
+    }
+}

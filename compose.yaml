@@ -1,0 +1,68 @@
+name: moodle-piloto
+
+services:
+  moodle:
+    image: cetam-piloto-moodle:8.3
+    build:
+      context: ./piloto
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - moodlecode:/var/www/html
+      - ./apache.conf:/etc/apache2/sites-enabled/000-default.conf:ro
+      - ./piloto:/opt/cetam-piloto:ro
+      - ./piloto/assets:/var/www/html/public/cetam-assets:ro
+      - ./piloto/inicio.php:/var/www/html/public/cetam-inicio.php:ro
+      - ./piloto/tutor.php:/var/www/html/public/local/cetam-tutor.php:ro
+      - ./piloto/certificados.php:/var/www/html/public/local/cetam-certificados.php:ro
+      - ./piloto/suporte.php:/var/www/html/public/local/cetam-suporte.php:ro
+      - ./piloto/orientacoes.php:/var/www/html/public/local/cetam-orientacoes.php:ro
+      - ./piloto/biblioteca.php:/var/www/html/public/local/cetam-biblioteca.php:ro
+      - ./piloto/espaco-tutor.php:/var/www/html/public/local/cetam-espaco-tutor.php:ro
+      - ./piloto/recuperar.php:/var/www/html/public/login/forgot_password.php:ro
+      - moodledata:/var/www/moodledata
+    depends_on:
+      banco:
+        condition: service_healthy
+    command:
+      - sh
+      - -ec
+      - chown www-data:www-data /var/www/html /var/www/moodledata && exec apache2-foreground
+
+  banco:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: moodle
+      POSTGRES_USER: moodle
+      POSTGRES_PASSWORD: moodle-piloto-local
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U moodle -d moodle"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  correio:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "127.0.0.1:8025:8025"
+
+  tarefas:
+    image: moodlehq/moodle-php-apache:8.3
+    user: www-data
+    depends_on:
+      moodle:
+        condition: service_started
+    volumes:
+      - moodlecode:/var/www/html:ro
+      - moodledata:/var/www/moodledata
+    entrypoint:
+      - sh
+      - -c
+      - while true; do php /var/www/html/admin/cli/cron.php; sleep 60; done
+
+volumes:
+  moodlecode:
+  moodledata:
+  postgres:

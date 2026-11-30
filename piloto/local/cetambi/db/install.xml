@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/cetambi/db" VERSION="2026110904" COMMENT="CETAM BI operational history">
+  <TABLES>
+    <TABLE NAME="local_cetambi_devices" COMMENT="Coarse browser observations; never raw user agents or IP addresses">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timebucket" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="device" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="unknown"/>
+        <FIELD NAME="os" TYPE="char" LENGTH="40" NOTNULL="true" DEFAULT="Desconhecido"/>
+      </FIELDS>
+      <KEYS><KEY NAME="primary" TYPE="primary" FIELDS="id"/></KEYS>
+      <INDEXES>
+        <INDEX NAME="observation" UNIQUE="true" FIELDS="userid,timebucket,device,os"/>
+        <INDEX NAME="timecreated" UNIQUE="false" FIELDS="timecreated"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_cetambi_resets" COMMENT="Password recovery audit, without passwords or token values">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timesent" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timeused" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="resetref" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="expires" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="status" TYPE="char" LENGTH="24" NOTNULL="true" DEFAULT="pending"/>
+      </FIELDS>
+      <KEYS><KEY NAME="primary" TYPE="primary" FIELDS="id"/></KEYS>
+      <INDEXES>
+        <INDEX NAME="timecreated" UNIQUE="false" FIELDS="timecreated"/>
+        <INDEX NAME="userreset" UNIQUE="false" FIELDS="userid,resetref"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_cetambi_tickets" COMMENT="Support requests and delivery status">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timedeleted" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="assigneeid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="protocol" TYPE="char" LENGTH="20" NOTNULL="true"/>
+        <FIELD NAME="contactname" TYPE="char" LENGTH="120" NOTNULL="true"/>
+        <FIELD NAME="cpf" TYPE="char" LENGTH="11" NOTNULL="true"/>
+        <FIELD NAME="contactemail" TYPE="char" LENGTH="254" NOTNULL="true"/>
+        <FIELD NAME="topic" TYPE="char" LENGTH="20" NOTNULL="true"/>
+        <FIELD NAME="course" TYPE="char" LENGTH="120" NOTNULL="true"/>
+        <FIELD NAME="description" TYPE="text" NOTNULL="true"/>
+        <FIELD NAME="status" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="new"/>
+        <FIELD NAME="mailstatus" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="pending"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true"/>
+      </FIELDS>
+      <KEYS><KEY NAME="primary" TYPE="primary" FIELDS="id"/></KEYS>
+      <INDEXES>
+        <INDEX NAME="protocol" UNIQUE="true" FIELDS="protocol"/>
+        <INDEX NAME="userid" UNIQUE="false" FIELDS="userid"/>
+        <INDEX NAME="status" UNIQUE="false" FIELDS="status"/>
+        <INDEX NAME="assigneeid" UNIQUE="false" FIELDS="assigneeid"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_cetambi_ticket_events" COMMENT="Support replies and audit history">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="ticketid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="actorid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="kind" TYPE="char" LENGTH="16" NOTNULL="true"/>
+        <FIELD NAME="content" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="fromstatus" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT=""/>
+        <FIELD NAME="tostatus" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT=""/>
+        <FIELD NAME="mailstatus" TYPE="char" LENGTH="16" NOTNULL="true" DEFAULT=""/>
+        <FIELD NAME="replyid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="fromassignee" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="toassignee" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="requestkey" TYPE="char" LENGTH="32" NOTNULL="true"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="ticket" TYPE="foreign" FIELDS="ticketid" REFTABLE="local_cetambi_tickets" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="requestkey" UNIQUE="true" FIELDS="requestkey"/>
+        <INDEX NAME="actorid" UNIQUE="false" FIELDS="actorid"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>

@@ -1,0 +1,24 @@
+body.cetam-password-recovery, .cetam-password-recovery #page { background: #eef4fb; color: #172b4b; }
+.cetam-password-recovery #page.drawers .main-inner { max-width: 75rem; background: transparent; }
+.cetam-password-recovery #page-header { max-width: none; padding-inline: 0; }
+.cetam-password-recovery #region-main { padding: 0; min-width: 0; background: transparent; border: 0; }
+.cetam-recovery-content { display: grid; gap: 1rem; align-items: start; }
+.cetam-recovery-form, .cetam-recovery-help {
+    padding: clamp(1rem, 3vw, 2.25rem);
+    border: 1px solid #d5e1f0;
+    border-radius: 1rem;
+    background: white;
+}
+.cetam-recovery-form h2, .cetam-recovery-help h2 { font-size: clamp(1.25rem, 2.5vw, 1.65rem); color: #173968; }
+.cetam-recovery-help { background: #f8fbff; }
+.cetam-recovery-form .fitem { flex-direction: column; margin-inline: 0; }
+.cetam-recovery-form .fitem > [class*="col-"] { width: 100%; padding-inline: 0; }
+.cetam-recovery-form input.form-control { width: 100%; min-height: 46px; }
+.cetam-recovery-back { display: inline-flex; align-items: center; min-height: 44px; }
+.cetam-password-recovery .btn { min-height: 44px; }
+@media (min-width: 850px) {
+    .cetam-recovery-content:has(.cetam-recovery-form) { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+}
+@media (max-width: 575.98px) {
+    .cetam-recovery-form .btn { width: 100%; }
+}

@@ -1,0 +1,1135 @@
+$cetam-ink: #202d49;
+$cetam-blue: #294d94;
+$cetam-dark: #252f60;
+$cetam-line: #dbe3f0;
+$cetam-surface: #fff;
+$cetam-wash: #edf3ff;
+
+body {
+    background-color: #f3f6fb;
+    color: #24334c;
+    font-family: system-ui, "Segoe UI", sans-serif;
+    line-height: 1.5;
+}
+
+.navbar.fixed-top {
+    background: $cetam-surface !important;
+    border-bottom: 1px solid $cetam-line;
+    box-shadow: 0 3px 14px rgba(37, 47, 96, .06);
+
+    .navbar-brand {
+        color: $cetam-dark;
+        font-weight: 800;
+        letter-spacing: -.025em;
+    }
+
+    .primary-navigation .nav-link.active {
+        color: $cetam-dark;
+        font-weight: 700;
+        box-shadow: inset 0 -3px $cetam-blue;
+    }
+}
+
+#page-header h1 {
+    color: $cetam-dark;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 750;
+    line-height: 1.16;
+    letter-spacing: -.035em;
+    overflow-wrap: anywhere;
+}
+
+.pagelayout-mydashboard #region-main,
+.pagelayout-course #region-main,
+.pagelayout-incourse #region-main {
+    min-width: 0;
+    padding: clamp(.8rem, 2vw, 1.6rem);
+}
+
+.dashboard-card,
+.block.card,
+.pagelayout-mydashboard #region-main,
+.pagelayout-course #region-main,
+.pagelayout-incourse #region-main {
+    border: 1px solid $cetam-line;
+    border-radius: 1rem;
+    background-color: $cetam-surface;
+}
+
+.dashboard-card,
+.block.card {
+    box-shadow: 0 .2rem .9rem rgba(37, 47, 96, .06);
+}
+
+.block.card .card-title,
+.dashboard-card .coursename,
+.activity-header h2 {
+    color: $cetam-dark;
+    font-weight: 750;
+}
+
+.dashboard-card .dashboard-card-img {
+    border-radius: 1rem 1rem 0 0;
+}
+
+.dashboard-card .progress {
+    height: .45rem;
+    border-radius: 1rem;
+    background-color: $cetam-wash;
+}
+
+.cetam-dashboard-links {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    max-width: 82rem;
+    margin-inline: auto;
+}
+
+.cetam-dashboard-card {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: .7rem;
+    text-align: center;
+    min-width: 0;
+    padding: 1.4rem 1rem;
+    border: 1px solid #dbe3f0;
+    border-radius: .8rem;
+    color: #102b56;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(16, 43, 86, .1);
+    text-decoration: none;
+
+    .fa {
+        display: grid;
+        place-items: center;
+        width: 3rem;
+        height: 3rem;
+        font-size: 2rem;
+        border-radius: .65rem;
+        background: transparent;
+        color: #102b56;
+        text-align: center;
+    }
+
+    small {
+        color: #40536e;
+        font-size: .88rem;
+        line-height: 1.45;
+    }
+
+    strong {
+        font-size: .98rem;
+        font-weight: 700;
+        line-height: 1.25;
+    }
+
+    strong,
+    small {
+        overflow-wrap: anywhere;
+    }
+
+    &:hover {
+        background: #f5f8ff;
+        border-color: #88a9dc;
+        text-decoration: none;
+    }
+
+    &:focus-visible {
+        outline: 3px solid #294d94;
+        outline-offset: 3px;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .cetam-dashboard-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 479.98px) {
+    .cetam-dashboard-links {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+#cetam-government {
+    display: none;
+}
+
+.cetam-tutor-hub-intro {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    margin-bottom: 1rem;
+    border: 1px solid #cddcf0;
+    border-radius: 1rem;
+    color: #172b4b;
+    background: linear-gradient(115deg, #f5f9ff, #dcecff);
+
+    h2 {
+        font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+    }
+
+    p {
+        line-height: 1.65;
+    }
+}
+
+body:not(.notloggedin):is(.uses-drawers, .pagelayout-mydashboard, .pagelayout-course, .pagelayout-incourse) {
+    --cetam-government-height: 0rem;
+
+    #page-wrapper {
+        padding-top: var(--cetam-government-height);
+    }
+
+    #cetam-government {
+        position: fixed;
+        z-index: 1040;
+        inset: 0 0 auto;
+        height: var(--cetam-government-height);
+        display: flex;
+        align-items: center;
+        gap: clamp(.8rem, 2vw, 1.65rem);
+        overflow-x: auto;
+        padding: 0 1rem;
+        background: $cetam-blue;
+        color: #fff;
+        white-space: nowrap;
+        scrollbar-width: none;
+
+        a {
+            color: inherit;
+            font-size: .8rem;
+            font-weight: 600;
+        }
+    }
+
+    .navbar.fixed-top {
+        top: var(--cetam-government-height);
+    }
+
+    .drawer.drawer-left {
+        top: calc(#{$navbar-height} + var(--cetam-government-height));
+        height: calc(100dvh - #{$navbar-height} - var(--cetam-government-height));
+    }
+
+    @include media-breakpoint-up(lg) {
+        &:is(.pagelayout-standard, .limitedwidth) .drawer.drawer-left {
+            top: calc(#{$drawer-anchored-top-offset} + var(--cetam-government-height));
+            height: auto;
+            max-height: calc(100dvh - #{$drawer-anchored-vertical-offset} - var(--cetam-government-height) - var(--sticky-footer-total-height, 0px));
+        }
+    }
+
+    .navbar-brand {
+        font-size: 0;
+
+        &::before {
+            content: 'Moodle EaD';
+            font-weight: 750;
+            color: #173968;
+        }
+    }
+
+    .secondary-navigation .navigation {
+        padding-inline: .65rem;
+        border-radius: .65rem .65rem 0 0;
+        background: #fff;
+    }
+}
+
+#page-my-index {
+    background: #102b56;
+
+    #page {
+        background: linear-gradient(112deg, #102b56, rgba(16, 43, 86, .72)),
+            url('/cetam-assets/painel-cetam.webp?v=2') center 40% / cover no-repeat, #102b56;
+    }
+
+    #page.drawers:not(.show-drawer-right) .main-inner {
+        max-width: 100rem;
+    }
+
+    #page.drawers .main-inner {
+        border-radius: 1.25rem;
+        background: #edf1f6;
+    }
+
+    @include media-breakpoint-up(lg) {
+        #page.drawers:not(.show-drawer-right) .drawer-toggles .drawer-right-toggle {
+            left: auto;
+            right: .5rem;
+            top: calc(#{$drawer-anchored-toggler-top} + var(--cetam-government-height));
+        }
+    }
+
+    #page-header {
+        max-width: none;
+        padding: clamp(.85rem, 2vw, 1.5rem);
+        border-radius: .85rem;
+        background: linear-gradient(115deg, #d8e1ed, #e8edf5);
+        scroll-margin-top: calc(#{$navbar-height} + var(--cetam-government-height) + .75rem);
+
+        h1,
+        .breadcrumb-item,
+        .breadcrumb-item a {
+            color: #172b4b;
+        }
+
+        span.h2 {
+            color: #172b4b;
+            overflow-wrap: anywhere;
+        }
+
+        .page-header-headings {
+            min-width: 0;
+            max-width: 100%;
+        }
+    }
+
+    #region-main {
+        padding: clamp(.75rem, 2.5vw, 1.6rem);
+        border-color: #e0e7f4;
+        border-radius: 1rem;
+        background: #edf1f6;
+
+        .block_cetambanners .cetam-banner-slide {
+            max-width: none;
+        }
+
+        .block_html:has(.cetam-dashboard-links),
+        .block_cetamquicklinks {
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+
+            > .card-body {
+                padding: 0;
+            }
+
+            .card-title {
+                margin-bottom: .75rem;
+                color: #102b56;
+                font-size: 1.15rem;
+                text-align: center;
+            }
+        }
+    }
+}
+
+#page-my-index,
+#page-my-courses {
+    .block_myoverview {
+        .card-grid[data-region="card-deck"] {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+
+            > .col {
+                width: 100%;
+                min-width: 0;
+            }
+        }
+
+        .course-card .card-img-top {
+            height: auto;
+            aspect-ratio: 3 / 1;
+            background-color: #fff;
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        .course-info-container .w-100.text-truncate {
+            min-width: 0;
+            white-space: normal !important;
+            overflow: visible !important;
+        }
+
+        .coursename {
+            color: #172b4b;
+            font-weight: 700;
+            line-height: 1.4;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        // Boost already renders the full title for assistive technology.
+        .coursename .multiline[title] {
+            display: inline;
+
+            > .visually-hidden {
+                position: static !important;
+                width: auto !important;
+                height: auto !important;
+                margin: 0 !important;
+                overflow: visible !important;
+                clip: auto !important;
+                clip-path: none !important;
+                white-space: normal !important;
+            }
+
+            > [aria-hidden="true"] {
+                display: none;
+            }
+        }
+    }
+}
+
+#page-course-management {
+    #page,
+    #page-content {
+        background: #f3f6fb;
+    }
+
+    #page-header,
+    .secondary-navigation,
+    #page-content {
+        width: 100%;
+        max-width: 90rem;
+        margin-inline: auto;
+    }
+
+    #page-header {
+        h1 {
+            color: #172743;
+        }
+
+        .breadcrumb,
+        .breadcrumb-item,
+        .breadcrumb-item.active {
+            color: #465a75;
+            font-size: .9rem;
+        }
+
+        .breadcrumb-item a {
+            color: #294d94;
+        }
+    }
+
+    #region-main {
+        min-width: 0;
+        padding: clamp(.85rem, 2.4vw, 1.75rem);
+        border: 1px solid $cetam-line;
+        border-radius: 1rem;
+        background: #fff;
+    }
+
+    h2,
+    #category-listing-title,
+    #course-listing-title {
+        color: #172743;
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -.02em;
+    }
+
+    #category-listing-title,
+    #course-listing-title {
+        padding: .85rem 1rem;
+        border-bottom: 1px solid $cetam-line;
+        background: #edf3ff;
+        font-size: 1.08rem;
+    }
+
+    #course-category-listings {
+        row-gap: 1rem;
+        margin-inline: 0;
+
+        > div {
+            min-width: 0;
+        }
+    }
+
+    .category-listing.card,
+    .course-listing.card {
+        border-color: $cetam-line;
+        border-radius: .8rem;
+    }
+
+    .listing-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: .5rem .8rem;
+
+        .btn-secondary {
+            border-color: $cetam-blue;
+            background: $cetam-blue;
+            color: #fff;
+
+            &:hover {
+                background: $cetam-dark;
+            }
+        }
+    }
+
+    .listitem {
+        border-color: #dce5f2;
+        background: #fbfcff;
+
+        &:hover {
+            background: #f0f5ff;
+        }
+    }
+
+    .coursename {
+        min-width: 0;
+        margin-bottom: 0 !important;
+        color: #20385e;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .item-actions {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+
+        a {
+            display: inline-flex;
+            min-width: 2.25rem;
+            min-height: 2.25rem;
+            align-items: center;
+            justify-content: center;
+            border-radius: .45rem;
+            color: $cetam-blue;
+
+            &:hover {
+                background: #e5eeff;
+            }
+        }
+    }
+
+    .bulk-actions {
+        margin-top: .8rem;
+        padding-top: .8rem;
+        border-top: 1px solid $cetam-line;
+
+        .pair-key,
+        .pair-value,
+        select {
+            min-width: 0;
+            max-width: 100%;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        #course-category-listings > div {
+            width: 100%;
+            flex: 0 0 100%;
+            padding-inline: 0 !important;
+        }
+
+        .listitem-course > .d-flex {
+            flex-wrap: wrap;
+            row-gap: .3rem;
+        }
+
+        .listitem-course .coursename {
+            flex-basis: calc(100% - 4rem);
+        }
+
+        .item-actions a {
+            min-width: 2.65rem;
+            min-height: 2.65rem;
+        }
+
+        .bulk-actions .pair-key,
+        .bulk-actions .pair-value {
+            width: 100%;
+        }
+
+        .tertiary-navigation,
+        .tertiary-navigation .navitem {
+            flex-wrap: wrap;
+            max-width: 100%;
+        }
+    }
+}
+.course-content .activity-item .activityiconcontainer {
+    border-radius: .65rem;
+}
+
+.course-content .activity-item img,
+.course-content .section-summary img {
+    max-width: 100%;
+    height: auto;
+}
+
+.secondary-navigation .navigation {
+    border-color: $cetam-line;
+}
+
+.secondary-navigation .nav-link {
+    font-weight: 600;
+}
+
+.drawer {
+    background-color: #f8faff;
+}
+
+// Keep the course index below both fixed bars and reserve its space on desktop.
+body:not(.notloggedin).uses-drawers:has(#theme_boost-drawers-courseindex) {
+    #theme_boost-drawers-courseindex {
+        position: fixed;
+        top: calc(#{$navbar-height} + var(--cetam-government-height, 0rem) + .75rem);
+        bottom: auto;
+        height: calc(100dvh - #{$navbar-height} - var(--cetam-government-height, 0rem) - 1.5rem - var(--sticky-footer-total-height, 0px));
+        max-height: none;
+        width: min(21rem, calc(100vw - 1.5rem));
+        max-width: none;
+        min-width: 0;
+        left: -23rem;
+        right: auto;
+        padding-bottom: .5rem;
+        border: 1px solid #dbe3f0;
+        border-radius: .9rem;
+        box-shadow: 0 .4rem 1.5rem rgba(16, 43, 86, .09);
+        overflow: hidden;
+
+        &.show {
+            left: .75rem;
+            right: auto;
+        }
+
+        .drawerheader {
+            flex: 0 0 auto;
+            padding-top: .5rem;
+            border-bottom: 1px solid #dbe3f0;
+        }
+
+        .drawercontent {
+            flex: 1 1 0;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-gutter: stable;
+        }
+
+        .drawerheading {
+            min-width: 0;
+        }
+
+        #courseindexdrawerheading {
+            margin-left: .75rem;
+            font-size: .95rem;
+        }
+
+        .courseindex-link {
+            min-width: 0;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            line-height: 1.4;
+        }
+
+        .courseindex-item {
+            align-items: start;
+            padding-block: .65rem;
+        }
+    }
+
+    .drawer-toggles .drawer-left-toggle {
+        left: .5rem;
+        right: auto;
+        top: calc(#{$navbar-height} + var(--cetam-government-height, 0rem) + 1rem);
+    }
+
+    @include media-breakpoint-up(lg) {
+        #theme_boost-drawers-courseindex {
+            width: #{$drawer-left-width};
+        }
+
+        #page.drawers.show-drawer-left {
+            margin-left: calc(#{$drawer-left-width} + 1.5rem);
+        }
+    }
+}
+
+#page-mod-youtubewpt-view {
+    #page-header .page-header-image,
+    #page-header .page-header-headings > .text-uppercase {
+        display: none !important;
+    }
+
+    #youtubewpt-player,
+    .progress:has(> #progress-bar) {
+        width: 100% !important;
+        margin-inline: auto !important;
+    }
+
+    #youtubewpt-player {
+        display: block;
+        height: auto !important;
+        aspect-ratio: 16 / 9;
+        border: 0 !important;
+        border-radius: .75rem;
+        background-color: #111;
+    }
+
+    .progress:has(> #progress-bar) {
+        height: .375rem !important;
+        margin-top: .5rem;
+    }
+
+    .cetam-video {
+        width: 100%;
+        max-width: 85rem;
+        margin-inline: auto;
+    }
+
+    .cetam-video-screen {
+        aspect-ratio: 16 / 9;
+        background: #111;
+        border-radius: .75rem;
+        overflow: hidden;
+    }
+
+    .cetam-video-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: center;
+        gap: .65rem;
+        padding-block: .75rem;
+
+        .btn,
+        select {
+            min-height: 44px;
+        }
+
+        label {
+            display: grid;
+            gap: .2rem;
+            color: #172b4b;
+            font-size: .85rem;
+        }
+    }
+
+    .cetam-video-status {
+        padding-top: .6rem;
+        color: #263e60;
+        font-size: .9rem;
+    }
+
+    .cetam-video:fullscreen {
+        display: flex;
+        flex-direction: column;
+        max-width: none;
+        padding: .5rem;
+        background: #fff;
+
+        .cetam-video-screen {
+            flex: 1;
+            min-height: 0;
+            aspect-ratio: auto;
+        }
+
+        #youtubewpt-player {
+            height: 100% !important;
+            aspect-ratio: auto;
+        }
+    }
+}
+
+.form-control,
+.form-select {
+    border-color: #a6b5d0;
+    border-radius: .5rem;
+}
+
+.generaltable thead th {
+    color: $cetam-dark;
+    background-color: $cetam-wash;
+}
+
+.btn-primary {
+    border-radius: .6rem;
+    font-weight: 650;
+}
+
+body.path-course-view {
+    background: #102b56 url('/cetam-assets/painel-cetam.webp?v=2') center top / cover fixed no-repeat;
+
+    #page-wrapper,
+    #page {
+        background: transparent;
+    }
+
+    .drawers .main-inner {
+        max-width: 86rem;
+        min-width: 0;
+        background: transparent;
+    }
+
+    #page-header {
+        margin-bottom: .85rem;
+        padding: clamp(1rem, 3vw, 2rem);
+        border-radius: .85rem;
+        border: 1px solid #dbe3f0;
+        background: #f5f8ff;
+        color: #172b4b;
+
+        h1,
+        .breadcrumb-item,
+        .breadcrumb-item a {
+            color: inherit;
+        }
+    }
+
+    .secondary-navigation .navigation {
+        border: 1px solid $cetam-line;
+        border-radius: .65rem;
+    }
+
+    #region-main {
+        padding: 0;
+        border: 0;
+        background: transparent;
+    }
+
+    .course-content .course-section {
+        margin-bottom: 1rem;
+        padding: 0;
+        border: 0;
+        background: transparent;
+
+        > .section-item {
+            padding: clamp(.85rem, 2vw, 1.4rem);
+            border: 1px solid $cetam-line;
+            border-radius: .85rem;
+            background: #fff;
+            box-shadow: 0 .2rem .75rem rgba(16, 43, 86, .045);
+        }
+
+        .sectionname {
+            color: #172b4b;
+            font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+            font-weight: 700;
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+        }
+
+        .activity-item {
+            padding: .8rem .45rem;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+        }
+
+        .activity + .activity {
+            border-top: 1px solid #e7edf5;
+        }
+
+        .activity-item:hover {
+            background: #f5f8ff;
+        }
+
+        .activityname a {
+            color: #20385e;
+            font-weight: 600;
+        }
+    }
+
+    .courseindex {
+        color: #20385e;
+
+        .courseindex-link {
+            min-width: 0;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        .courseindex-section-title {
+            font-weight: 700;
+        }
+
+        .courseindex-item.pageitem {
+            border-radius: .45rem;
+            background: #102b56;
+        }
+    }
+}
+
+.cetam-course-progress {
+    margin: 0 0 1rem;
+    border: 1px solid #335886;
+    border-radius: .9rem;
+    background: linear-gradient(120deg, #163563, #102b56);
+    color: #fff;
+
+    summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: .85rem 1.25rem;
+        padding: .95rem 1.15rem;
+        border-radius: .9rem;
+        cursor: pointer;
+        list-style: none;
+
+        &::after {
+            content: '';
+            width: .55rem;
+            height: .55rem;
+            margin: 0 .2rem .25rem 0;
+            border-right: 2px solid currentColor;
+            border-bottom: 2px solid currentColor;
+            transform: rotate(45deg);
+        }
+
+        &:focus-visible {
+            outline: 3px solid #a9caff;
+            outline-offset: 3px;
+        }
+    }
+
+    &[open] summary::after {
+        transform: rotate(225deg);
+    }
+}
+
+.cetam-progress-copy {
+    display: grid;
+    flex: 1 1 12rem;
+    gap: .15rem;
+}
+
+.cetam-progress-label {
+    font-size: 1.05rem;
+    font-weight: 750;
+}
+
+.cetam-progress-count {
+    color: #dbe7fa;
+    font-size: .88rem;
+}
+
+.cetam-progress-meter {
+    display: flex;
+    flex: 0 1 13rem;
+    align-items: center;
+    gap: .6rem;
+
+    progress {
+        width: 100%;
+        height: .6rem;
+        overflow: hidden;
+        border: 0;
+        border-radius: 1rem;
+        background: #426089;
+        accent-color: #a9caff;
+
+        &::-webkit-progress-bar {
+            border-radius: 1rem;
+            background: #426089;
+        }
+
+        &::-webkit-progress-value {
+            border-radius: 1rem;
+            background: #a9caff;
+        }
+    }
+}
+
+.cetam-progress-detail {
+    padding: .75rem 1.15rem 1rem;
+    border-top: 1px solid #426089;
+    font-size: .92rem;
+
+    a {
+        color: #fff;
+        text-decoration: underline;
+        text-underline-offset: .18em;
+    }
+}
+
+.cetam-progress-student {
+    padding: clamp(.85rem, 3vw, 1.5rem);
+    border-radius: 0 0 .8rem .8rem;
+    background: #fff;
+    color: #172b4b;
+
+    h3 {
+        margin: 0 0 .3rem;
+        font-size: clamp(1.15rem, 3vw, 1.5rem);
+        font-weight: 750;
+    }
+
+    a {
+        color: #294d94;
+    }
+}
+
+.cetam-progress-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+}
+
+.cetam-progress-ring {
+    display: grid;
+    place-items: center;
+    width: clamp(3.8rem, 12vw, 6.25rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: conic-gradient(#294d94 var(--cetam-progress), #e4ebf7 0);
+
+    strong {
+        display: grid;
+        place-items: center;
+        width: 80%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #fff;
+        font-size: clamp(1rem, 3vw, 1.5rem);
+    }
+}
+
+.cetam-progress-breakdown,
+.cetam-progress-metrics {
+    display: grid;
+    gap: .65rem;
+}
+
+.cetam-progress-breakdown {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cetam-progress-metrics {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    margin-block: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e0e7f3;
+}
+
+.cetam-progress-stat {
+    display: grid;
+    align-content: start;
+    gap: .3rem;
+    padding: .7rem .8rem;
+    border: 1px solid #e0e7f3;
+    border-radius: .65rem;
+    background: #f6f8fd;
+
+    span {
+        color: #455a78;
+        font-size: .8rem;
+    }
+}
+
+.cetam-progress-next {
+    margin: 0;
+}
+
+@media (max-width: 575.98px) {
+    .cetam-progress-overview {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cetam-progress-ring {
+        display: none;
+    }
+}
+
+.cetam-course-intro {
+    max-width: 68ch;
+    color: #40536e;
+
+    p {
+        margin-bottom: .75rem;
+    }
+}
+
+.cetam-tutor-header {
+    margin-bottom: 1rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid #c9dbf5;
+    border-inline-start: .3rem solid #294d94;
+    border-radius: .85rem;
+    background: linear-gradient(115deg, #f1f6ff, #dbeaff);
+    color: #172b4b;
+
+    p {
+        margin-bottom: 0;
+    }
+}
+
+.cetam-course-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        padding: .24rem .65rem;
+        border-radius: 1rem;
+        background: #edf3ff;
+        color: #203f72;
+        font-size: .83rem;
+        font-weight: 650;
+    }
+}
+
+.cetam-eyebrow {
+    font-size: .85rem;
+    font-weight: 750;
+    letter-spacing: .045em;
+}
+
+.cetam-section-intro {
+    color: #455674;
+    line-height: 1.55;
+}
+
+.cetam-lesson {
+    max-width: 72ch;
+    font-size: 1.05rem;
+    line-height: 1.68;
+
+    .cetam-eyebrow,
+    h3 {
+        color: $cetam-dark;
+    }
+
+    h3 {
+        margin-top: 1.35rem;
+        font-size: 1.28rem;
+    }
+}
+
+.cetam-practice {
+    margin: 1.75rem 0 .5rem;
+    padding: 1rem 1.25rem;
+    border-inline-start: .3rem solid $cetam-blue;
+    border-radius: .5rem;
+    background: $cetam-wash;
+
+    h3 {
+        margin-top: 0;
+    }
+
+    p {
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .pagelayout-login .login-container {
+        border-radius: .85rem;
+    }
+
+    .activityname,
+    .dashboard-card .coursename {
+        overflow-wrap: anywhere;
+    }
+}
+
+.btn:focus-visible,
+a:focus-visible {
+    outline: 3px solid $cetam-blue;
+    outline-offset: 3px;
+}

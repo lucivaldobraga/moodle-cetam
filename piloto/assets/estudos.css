@@ -1,0 +1,108 @@
+.cetam-studies-page,
+.cetam-studies-page #page {
+    background: #102b56;
+}
+.cetam-studies-page #page.drawers .main-inner {
+    max-width: 100rem;
+    border-radius: 1.25rem;
+    background: #edf1f6;
+}
+.cetam-studies-page #page-header {
+    max-width: none;
+}
+.cetam-studies {
+    color: #172b4b;
+    padding: clamp(.5rem, 2vw, 1.5rem);
+}
+.cetam-studies-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 1rem;
+    margin-block: 1.5rem;
+}
+.cetam-studies-stat {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 1px solid #dbe3f0;
+    border-radius: 1rem;
+    background: #fff;
+}
+.cetam-studies-stat .fa {
+    padding: 1rem;
+    border-radius: .75rem;
+    color: #294d94;
+    background: #edf4ff;
+}
+.cetam-studies-stat.overdue .fa {
+    color: #b62232;
+    background: #fff0f1;
+}
+.cetam-studies-stat strong,
+.cetam-studies-stat span:not(.fa) {
+    display: block;
+}
+.cetam-studies-stat strong {
+    font-size: 1.8rem;
+}
+.cetam-study-course {
+    overflow: hidden;
+    margin-block: 1.5rem;
+    border: 1px solid #dbe3f0;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 5px 20px rgb(16 43 86 / 5%);
+}
+.cetam-study-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: #f1f6ff;
+}
+.cetam-study-heading > div {
+    min-width: 0;
+}
+.cetam-study-heading h3 {
+    margin: .3rem 0 0;
+    overflow-wrap: anywhere;
+    font-size: 1.25rem;
+}
+.cetam-study-body {
+    padding: 1.5rem;
+}
+.cetam-study-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    margin-bottom: .7rem;
+}
+.cetam-study-body progress {
+    display: block;
+    width: 100%;
+    height: .7rem;
+    margin-bottom: .5rem;
+    accent-color: #294d94;
+}
+.cetam-study-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1.25rem;
+}
+.cetam-study-groups h4 {
+    font-size: 1rem;
+}
+.cetam-study-activity {
+    display: grid;
+    gap: .3rem;
+    padding: 1rem;
+    margin-block: .65rem;
+    border: 1px solid #dbe3f0;
+    border-radius: .75rem;
+    background: #f8faff;
+    overflow-wrap: anywhere;
+}

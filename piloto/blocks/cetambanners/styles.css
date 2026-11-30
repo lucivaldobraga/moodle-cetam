@@ -1,0 +1,32 @@
+.block_cetambanners .cetam-banner-slide {
+    margin-inline: auto;
+    max-width: 72rem;
+    border-radius: .75rem;
+    background: #edf3ff;
+}
+
+.block_cetambanners .cetam-banner-slide img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 7 / 3;
+    object-fit: contain;
+    border-radius: inherit;
+}
+
+.block_cetambanners .cetam-banner-slide a {
+    display: block;
+    border-radius: inherit;
+}
+
+.block_cetambanners .cetam-banner-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .45rem;
+    margin-top: .7rem;
+}
+
+.block_cetambanners .cetam-banner-controls button {
+    min-height: 44px;
+}

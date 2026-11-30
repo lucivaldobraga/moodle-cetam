@@ -1,0 +1,18 @@
+#page-login-index .cetam-login-actions .cetam-login-action {
+    min-height: 3.75rem;
+    border: 1px solid #849dc4;
+    background: #fff;
+    color: #17386c;
+    font-size: .875rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+#page-login-index .cetam-login-action .fa { font-size: 1rem; }
+#page-login-index .cetam-login-actions .cetam-login-action:hover { background: #dceaff; }
+#page-login-index .cetam-login-actions .cetam-login-action:focus-visible {
+    outline: 3px solid #17386c;
+    outline-offset: 2px;
+}
+@media (max-width: 360px) {
+    #page-login-index .cetam-login-actions .cetam-login-action { font-size: .8125rem; }
+}

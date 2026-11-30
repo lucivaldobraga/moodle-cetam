@@ -1,0 +1,34 @@
+# Dependências e pacotes oficiais do Moodle (reinstalar localmente)
+/moodle/
+/moodle-*.zip
+/moodle-*.tgz
+
+# Dados locais, exportações e backups privados
+/tmp/
+/.deployment/private/
+/.deployment/visual/
+*.sql
+*.sql.gz
+*.dump
+*.mbz
+*.bak
+*.log
+/moodledata/
+
+# Credenciais e configurações locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+**/config.local.php
+**/secrets/
+
+# Dependências e artefatos de desenvolvimento
+node_modules/
+**/node_modules/
+**/.cache/
+Thumbs.db
+.DS_Store

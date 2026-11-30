@@ -1,0 +1,26 @@
+<!-- CETAM accessibility toolbar -->
+<details id="cetam-a11y-panel">
+    <summary aria-label="Acessibilidade" title="Acessibilidade">
+        <svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="4.5" r="1.8"/><path d="M4 8l8 2 8-2M12 10v5m0 0-4 6m4-6 4 6"/>
+        </svg>
+    </summary>
+    <section class="cetam-a11y-controls" aria-labelledby="cetam-a11y-title">
+        <h2 id="cetam-a11y-title">Acessibilidade</h2>
+        <a id="cetam-a11y-skip" href="#maincontent">Ir para o conteúdo</a>
+        <label for="cetam-a11y-text">Tamanho do texto</label>
+        <select class="form-select" id="cetam-a11y-text">
+            <option value="normal">Padrão</option><option value="large">Maior</option><option value="largest">Muito maior</option>
+        </select>
+        <label class="cetam-a11y-toggle"><input type="checkbox" id="cetam-a11y-contrast"> Contraste reforçado</label>
+        <label class="cetam-a11y-toggle"><input type="checkbox" id="cetam-a11y-motion"> Reduzir movimentos</label>
+        <label class="cetam-a11y-toggle"><input type="checkbox" id="cetam-a11y-spacing"> Aumentar espaçamento do texto</label>
+        <label class="cetam-a11y-toggle"><input type="checkbox" id="cetam-a11y-links"> Sublinhar links</label>
+        <label class="cetam-a11y-toggle"><input type="checkbox" id="cetam-a11y-focus"> Reforçar foco do teclado</label>
+        <div class="cetam-a11y-actions">
+            <button class="btn btn-primary" type="button" id="cetam-a11y-libras">Ativar VLibras</button>
+            <button class="btn btn-outline-primary" type="button" id="cetam-a11y-reset">Restaurar padrão</button>
+        </div>
+        <p role="status"></p>
+    </section>
+</details>

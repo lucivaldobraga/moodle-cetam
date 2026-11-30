@@ -1,0 +1,46 @@
+<div class="cetam-video-study">
+<section class="cetam-video" data-cetam-video data-cmid="{{cmid}}" data-videoid="{{videoid}}"
+    data-required="{{completionprogress}}" data-saved="{{savedprogress}}" aria-label="Videoaula">
+    <div class="cetam-video-screen">
+        <div id="youtubewpt-player"></div>
+    </div>
+    <div class="cetam-video-controls">
+        <button type="button" class="btn btn-primary" data-video-play disabled>Reproduzir</button>
+        <label class="mb-0">Velocidade
+            <select class="form-select" data-video-rate disabled aria-label="Velocidade de reprodução">
+                <option value="1">1×</option>
+            </select>
+        </label>
+        <button type="button" class="btn btn-outline-primary" data-video-mute disabled>Silenciar</button>
+        <button type="button" class="btn btn-outline-primary" data-video-fullscreen>Tela cheia</button>
+    </div>
+    <div class="progress" aria-label="Conteúdo assistido">
+        <div id="progress-bar" class="progress-bar" role="progressbar" style="width: 0%"
+            aria-label="Porcentagem assistida" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+    </div>
+    <p class="cetam-video-status mb-0" data-video-status role="status">Carregando o vídeo…</p>
+</section>
+    <aside class="cetam-video-notes" aria-labelledby="video-notes-title" hidden>
+        <h2 id="video-notes-title">Minhas anotações</h2>
+        <p>Salvas neste navegador.</p>
+        <div class="cetam-video-notes-tools" role="group" aria-label="Formatação">
+            <button type="button" class="btn btn-outline-primary" data-note-command="bold">Negrito</button>
+            <button type="button" class="btn btn-outline-primary" data-note-command="italic">Itálico</button>
+            <button type="button" class="btn btn-outline-primary" data-note-command="insertUnorderedList">Lista</button>
+        </div>
+        <div class="cetam-video-note-editor" contenteditable="true" role="textbox" aria-multiline="true"
+             aria-label="Texto das anotações" spellcheck="true"></div>
+        <p data-note-status role="status"></p>
+    </aside>
+</div>
+{{#js}}
+require(['core/ajax'], function(Ajax) {
+    var script = document.createElement('script');
+    script.src = M.cfg.wwwroot + '/cetam-assets/video.js?v=3';
+    script.onload = function() {
+        window.cetamVideo.initNotes(M.cfg.userid);
+        window.cetamVideo.init(Ajax);
+    };
+    document.head.appendChild(script);
+});
+{{/js}}
