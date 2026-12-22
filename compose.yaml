@@ -60,6 +60,7 @@ services:
         condition: service_started
     volumes:
       - moodlecode:/var/www/html:ro
+      - ./piloto/assets:/var/www/html/public/portal-assets:ro
       - moodledata:/var/www/moodledata
     entrypoint:
       - sh

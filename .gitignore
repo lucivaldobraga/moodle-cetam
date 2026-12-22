@@ -5,6 +5,7 @@
 
 # Dados locais, exportações e backups privados
 /tmp/
+/output/
 /.deployment/private/
 /.deployment/visual/
 *.sql

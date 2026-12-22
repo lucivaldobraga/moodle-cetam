@@ -2,6 +2,8 @@
 
 Ambiente local para demonstrar o percurso do aluno com um curso fictício.
 
+Para retomar o desenvolvimento em outro computador, consulte [CONTEXTO.md](CONTEXTO.md).
+
 ## Iniciar
 
 Na primeira execução, use o pacote oficial Moodle **5.3.1 ou uma correção posterior da série 5.3**. A versão 5.3 inicial possui falhas de segurança já corrigidas. Obtenha o pacote nos [downloads oficiais](https://download.moodle.org/releases/latest/), confira seu SHA-256 e salve-o como `moodle-5.3.tgz` para manter os comandos abaixo compatíveis. Ele será extraído no volume local do Docker, evitando a lentidão do compartilhamento de milhares de arquivos entre Windows e Linux.
@@ -11,11 +13,14 @@ Esses comandos são para uma instalação nova. Para atualizar uma instalação 
 Abra o Docker Desktop e aguarde o motor iniciar. No PowerShell, a partir desta pasta, execute:
 
 ```powershell
-docker compose run --rm --no-deps --volume "${PWD}/moodle-5.3.tgz:/tmp/moodle-5.3.tgz:ro" --entrypoint tar moodle -xzf /tmp/moodle-5.3.tgz --strip-components=1 -C /var/www/html
-docker compose up -d
+$pacoteMoodle = (Resolve-Path ./moodle-5.3.tgz).Path
+docker compose build moodle
+docker volume create --label com.docker.compose.project=moodle-portal --label com.docker.compose.volume=moodlecode moodle-portal_moodlecode
+docker run --rm --mount 'type=volume,source=moodle-portal_moodlecode,target=/var/www/html' --mount "type=bind,source=$pacoteMoodle,target=/tmp/moodle-5.3.tgz,readonly" --entrypoint sh portal-ead-moodle:8.3 -ec 'test ! -e /var/www/html/public/version.php && tar -xzf /tmp/moodle-5.3.tgz --strip-components=1 -C /var/www/html'
+docker compose up -d moodle correio
 ```
 
-Abra http://localhost:8080 e selecione **Português (Brasil)** no instalador.
+Abra [o instalador do Moodle](http://localhost:8080/install.php) e selecione **Português (Brasil)**.
 
 | Campo | Valor |
 | --- | --- |
@@ -28,6 +33,13 @@ Abra http://localhost:8080 e selecione **Português (Brasil)** no instalador.
 
 Crie a conta de administrador durante a instalação. A senha acima pertence ao banco local do piloto.
 
+Instale os plugins próprios no volume de código. Quando usar Simple Certificate ou YouTube com acompanhamento, instale os plugins correspondentes nas revisões listadas abaixo antes de executar a atualização. O script aplica as customizações do YouTube quando encontra o plugin instalado.
+
+```powershell
+docker compose exec -T moodle sh /opt/portal-ead/instalar-plugins.sh
+docker compose exec -T -u www-data moodle php /var/www/html/admin/cli/upgrade.php --non-interactive
+```
+
 Para parar o ambiente preservando os dados, use `docker compose stop`. Para retomá-lo, use `docker compose up -d`.
 
 ## Recursos do CETAM Piloto
@@ -38,6 +50,10 @@ Depois de instalar o Moodle e criar o curso `INFO-BASICA`, aplique as melhorias 
 
 ```powershell
 docker compose exec -T -u www-data moodle php /opt/portal-ead/aplicar.php
+docker compose exec -T -u www-data moodle php /opt/portal-ead/configurar-design.php
+docker compose exec -T -u www-data moodle php /opt/portal-ead/configurar-perfil-cadastro.php
+docker compose exec -T -u www-data moodle php /opt/portal-ead/aplicar-redesign.php
+docker compose up -d tarefas
 ```
 
 - **Recuperação de senha.** Use **Esqueceu a senha?** no login. A caixa de entrada de testes fica em http://localhost:8025. O Mailpit captura as mensagens localmente. Para uma implantação, configure o serviço de e-mail institucional.
