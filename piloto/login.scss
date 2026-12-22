@@ -1,5 +1,5 @@
 .pagelayout-login {
-    $study-photo: url('/cetam-assets/fundo-estudos.jpg');
+    $study-photo: url('/portal-assets/fundo-estudos.jpg');
 
     background: #f7f9fd !important;
     #page-wrapper {
@@ -34,6 +34,7 @@
         &::before,
         &::after,
         .cetam-brand,
+        .cetam-login-register-wrap,
         .cetam-login-actions {
             display: none;
         }
@@ -47,6 +48,7 @@
             text-align: start;
         }
 
+        .cetam-login-register-wrap,
         .cetam-login-actions {
             display: none !important;
         }
@@ -132,50 +134,91 @@
             display: none;
         }
 
-        &:has(.cetam-login-actions) .login-form .text-end:has(> a[href*="forgot_password.php"]) {
+        &:has(.cetam-login-actions) .login-form .text-end:has(> a[href*="forgot_password.php"]),
+        &:has(.cetam-login-register-btn) > .text-center.small:has(> a[href*="signup.php"]) {
             display: none;
         }
 
         .login-cookiesnotice {
-            order: 2;
+            order: 3;
+        }
+    }
+
+    .cetam-login-register-wrap {
+        order: 1;
+        width: 100%;
+        margin: 0 0 .9rem;
+    }
+
+    .cetam-login-register-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: .65rem;
+        width: 100%;
+        min-height: 52px;
+        padding: .8rem 1rem;
+        border: 1.5px solid #1e4b8f;
+        border-radius: .625rem;
+        background: #eef4fc;
+        color: #102d57;
+        font-size: .95rem;
+        font-weight: 700;
+        line-height: 1.35;
+        text-decoration: none;
+        transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease;
+
+        .fa { font-size: 1.05rem; }
+
+        &:hover {
+            background: #1e4b8f;
+            border-color: #1e4b8f;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        &:focus-visible {
+            outline: 3px solid #2962b8;
+            outline-offset: 2px;
         }
     }
 
     .cetam-login-actions {
         display: grid;
-        order: 1;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: .55rem;
+        order: 2;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .65rem;
         margin: .15rem 0 1.15rem;
         padding-top: .95rem;
         border-top: 1px solid #e3eaf4;
 
         .cetam-login-action {
-            display: grid;
-            place-items: center;
-            align-content: center;
-            gap: .35rem;
-            min-height: 3.2rem;
-            padding: .5rem .3rem;
-            border-radius: .65rem;
-            border: 1px solid #849dc4;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .45rem;
+            min-height: 44px;
+            padding: .55rem .75rem;
+            border-radius: .625rem;
+            border: 1px solid #c5d5ea;
             background: #fff;
             color: #17386c;
             font-size: .875rem;
-            font-weight: 700;
-            line-height: 1.2;
+            font-weight: 650;
+            line-height: 1.25;
             text-align: center;
             text-decoration: none;
 
-            .fa { font-size: 1rem; }
+            .fa { font-size: .95rem; }
 
             &:hover {
-                background: #dceaff;
-                text-decoration: underline;
+                background: #eef4fc;
+                border-color: #1e4b8f;
+                text-decoration: none;
             }
 
             &:focus-visible {
-                outline: 2px solid #294d94;
+                outline: 3px solid #2962b8;
                 outline-offset: 2px;
             }
         }
@@ -279,8 +322,8 @@
 
 /* The Moodle login stays native. Both layouts use the same photo and form. */
 #page-login-index.pagelayout-login {
-    --cetam-login-blue: #1d3884;
-    --cetam-facade: url('/cetam-assets/fundo-estudos.jpg');
+    --cetam-login-blue: #1e4b8f;
+    --cetam-facade: url('/portal-assets/fundo-estudos.jpg');
 
     .login-layout-left {
         align-items: center;

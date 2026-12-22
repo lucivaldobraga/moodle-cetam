@@ -1,0 +1,9 @@
+<?php
+define('CLI_SCRIPT',true);require '/var/www/html/config.php';require_once $CFG->libdir.'/accesslib.php';
+file_put_contents('/tmp/portal-design-settings-before.json',json_encode(['head'=>get_config('core','additionalhtmlhead'),'footer'=>get_config('core','additionalhtmlfooter')],JSON_THROW_ON_ERROR));chmod('/tmp/portal-design-settings-before.json',0600);
+require_once $CFG->dirroot.'/local/cetambi/classes/sector_access.php';
+update_capabilities('local_cetambi');
+$context=context_system::instance();
+foreach(\local_cetambi\sector_access::SECTORS as $key=>$meta){$short='portal_'.$key;$roleid=$DB->get_field('role','id',['shortname'=>$short]);if(!$roleid){$roleid=create_role('Equipe · '.$meta[0],$short,'Acesso exclusivo ao espaço e à fila de '.$meta[0].'.','');}set_role_contextlevels($roleid,[CONTEXT_SYSTEM]);assign_capability('local/cetambi:'.$key,CAP_ALLOW,$roleid,$context->id,true);if(in_array($key,['suporte','financeiro','secretaria'],true)){assign_capability('moodle/course:view',CAP_PREVENT,$roleid,$context->id,true);assign_capability('moodle/course:viewhiddencourses',CAP_PREVENT,$roleid,$context->id,true);}echo 'Role template ready: '.$short.PHP_EOL;}
+foreach(['additionalhtmlhead'=> '<link rel="stylesheet" href="/portal-assets/design-system.css?v=20261210r9"><link rel="stylesheet" href="/portal-assets/components.css?v=20261210r9"><link rel="stylesheet" href="/portal-assets/login-refinement.css?v=20261210r9">', 'additionalhtmlfooter'=>'<script src="/portal-assets/portal-shell.js?v=20261210r9" defer></script>'] as $key=>$html){$old=(string)get_config('core',$key);$old=preg_replace('~<!-- portal-design:start -->.*?<!-- portal-design:end -->~s','',$old);set_config($key,$old."\n<!-- portal-design:start -->".$html.'<!-- portal-design:end -->');}
+purge_all_caches();echo 'Shared design enabled; existing users and role assignments preserved'.PHP_EOL;

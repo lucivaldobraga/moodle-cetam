@@ -1,0 +1,4 @@
+import React from 'react';import {renderToStaticMarkup} from 'react-dom/server';import AvatarModule from 'react-nice-avatar';import fs from 'node:fs';import assert from 'node:assert/strict';
+const Avatar=AvatarModule.default||AvatarModule;const studio=JSON.parse(fs.readFileSync(new URL('../../piloto/assets/vendor/nice-avatar/options.json',import.meta.url)));let count=0;
+for(const [key,values] of Object.entries(studio.options))for(const value of Object.keys(values)){const props={...studio.defaults,[key]:value,hairColorRandom:true,style:{width:100,height:100}};const html=renderToStaticMarkup(React.createElement(Avatar,props));assert(html.includes('<svg'));assert(!/<script|<image|https?:|onload=/i.test(html.replaceAll('http://www.w3.org/2000/svg','')));assert.equal(html,renderToStaticMarkup(React.createElement(Avatar,props)));count++;}
+console.log(count+' opções renderizadas de forma determinística, sem imagens externas.');

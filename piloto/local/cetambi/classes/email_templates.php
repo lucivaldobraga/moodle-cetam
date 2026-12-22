@@ -146,11 +146,11 @@ Acompanhe os avisos da sala e as mensagens enviadas ao seu e-mail. Se precisar d
             '{{curso}}' => $course ? $course->fullname : 'Nome do curso',
             '{{link_curso}}' => (new \moodle_url($course ? '/course/view.php' : '/my/courses.php',
                 $course ? ['id' => $course->id] : []))->out(false),
-            '{{link_certificados}}' => (new \moodle_url('/local/cetam-certificados.php'))->out(false),
+            '{{link_certificados}}' => (new \moodle_url('/local/certificados.php'))->out(false),
             '{{link_recuperacao}}' => (new \moodle_url('/login/forgot_password.php'))->out(false),
             '{{inicio_curso}}' => !empty($course->startdate) ? userdate($course->startdate, '%d/%m/%Y às %H:%M', 'America/Manaus', false, false) . ' (Manaus)' : 'Consulte a disponibilidade na sala',
             '{{fim_curso}}' => !empty($course->enddate) ? userdate($course->enddate, '%d/%m/%Y às %H:%M', 'America/Manaus', false, false) . ' (Manaus)' : 'Consulte os prazos na sala',
-            '{{link_suporte}}' => (new \moodle_url('/local/cetam-suporte.php'))->out(false),
+            '{{link_suporte}}' => (new \moodle_url('/local/suporte.php'))->out(false),
         ];
     }
 
@@ -189,7 +189,7 @@ Acompanhe os avisos da sala e as mensagens enviadas ao seu e-mail. Se precisar d
             $body .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' . $background
                 . '" style="margin:24px 0;border:1px solid #dce5ef;border-top:' . ($first ? '4' : '1') . 'px solid ' . $border . ';border-radius:8px">'
                 . '<tr><td class="email-section" align="center" style="padding:26px 22px">'
-                . ($first ? '<img src="' . s($CFG->wwwroot . '/cetam-assets/email-icons/' . $template['icon'] . '-blue.png')
+                . ($first ? '<img src="' . s($CFG->wwwroot . '/portal-assets/email-icons/' . $template['icon'] . '-blue.png')
                     . '" alt="" width="30" height="30" style="display:block;margin:0 auto 14px;border:0">' : '')
                 . '<h2 style="margin:0 0 16px;font-size:17px;line-height:1.4;color:#20315c;font-weight:bold">'
                 . strtr(s($parts[$i]), $safe) . '</h2>'
@@ -198,7 +198,7 @@ Acompanhe os avisos da sala e as mensagens enviadas ao seu e-mail. Se precisar d
         $title = s(strtr($template['title'], $variables));
         $subtitle = s(strtr($template['subtitle'], $variables));
         $button = strtr($template['button'], $variables);
-        $icon = s($CFG->wwwroot . '/cetam-assets/email-icons/' . $template['icon'] . '-white.png');
+        $icon = s($CFG->wwwroot . '/portal-assets/email-icons/' . $template['icon'] . '-white.png');
         $html = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'
             . '<meta name="viewport" content="width=device-width,initial-scale=1"><title>' . s($subject) . '</title>'
             . '<style>@media only screen and (max-width:520px){.email-outer{padding:16px 8px!important}.email-hero{padding:30px 18px!important}.email-body{padding:26px 18px!important}.email-section{padding:22px 16px!important}.email-title{font-size:22px!important}}</style></head>'
@@ -217,9 +217,9 @@ Acompanhe os avisos da sala e as mensagens enviadas ao seu e-mail. Se precisar d
             . '" style="display:block;padding:16px 20px;color:#fff;text-decoration:none;border-radius:7px;font-weight:bold;line-height:1.5">'
             . s($button) . '</a></td></tr></table>'
             . '<p style="margin:26px 0 4px;font-size:14px;color:#6c7d92">Atenciosamente,</p>'
-            . '<p style="margin:0;font-size:16px;font-weight:bold;color:#20315c">Equipe CETAM EaD</p></td></tr>'
+            . '<p style="margin:0;font-size:16px;font-weight:bold;color:#20315c">Equipe Portal EaD</p></td></tr>'
             . '<tr><td align="center" style="padding:20px 24px;border-top:1px solid #e3eaf4;font-size:13px;line-height:1.65;color:#62758e">'
-            . 'Acompanhamento dos seus estudos · CETAM EaD<br>'
+            . 'Acompanhamento dos seus estudos · Portal EaD<br>'
             . '<a href="' . s($variables['{{link_suporte}}']) . '" style="color:#20315c;text-decoration:underline">Canais de suporte</a>'
             . '</td></tr></table><!--[if mso]></td></tr></table><![endif]--></td></tr></table></body></html>';
         return ['subject' => $subject, 'text' => $text . "\n\n" . $button . ': ' . $variables['{{link_curso}}'], 'html' => $html];

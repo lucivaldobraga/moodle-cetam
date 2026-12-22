@@ -1,32 +1,79 @@
+.block_cetambanners .cetam-banners {
+    position: relative;
+    border-radius: .85rem;
+    overflow: hidden;
+}
+
+.block_cetambanners .cetam-banners-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
 .block_cetambanners .cetam-banner-slide {
+    grid-area: 1 / 1;
+    width: 100%;
     margin-inline: auto;
-    max-width: 72rem;
-    border-radius: .75rem;
+    border-radius: .85rem;
     background: #edf3ff;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .5s ease, visibility .5s ease;
+}
+
+.block_cetambanners .cetam-banner-slide[hidden] {
+    display: none !important;
+}
+
+.block_cetambanners .cetam-banner-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 1;
+    animation: eadBannerFade .45s ease;
+}
+
+@keyframes eadBannerFade {
+    from { opacity: .25; }
+    to { opacity: 1; }
 }
 
 .block_cetambanners .cetam-banner-slide img {
     display: block;
     width: 100%;
-    aspect-ratio: 7 / 3;
-    object-fit: contain;
+    max-height: 11.5rem;
+    aspect-ratio: 3.4 / 1;
+    object-fit: cover;
     border-radius: inherit;
 }
 
 .block_cetambanners .cetam-banner-slide a {
     display: block;
     border-radius: inherit;
+    text-decoration: none;
+    color: inherit;
 }
 
-.block_cetambanners .cetam-banner-controls {
+.block_cetambanners .cetam-banner-indicators {
+    position: absolute;
+    inset: auto 0 1rem;
+    z-index: 3;
     display: flex;
-    align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
+    align-items: center;
     gap: .45rem;
-    margin-top: .7rem;
+    pointer-events: none;
 }
 
-.block_cetambanners .cetam-banner-controls button {
-    min-height: 44px;
+.block_cetambanners .cetam-banner-indicator {
+    width: .55rem;
+    height: .35rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .45);
+    transition: width .35s ease, background-color .35s ease;
+}
+
+.block_cetambanners .cetam-banner-indicator.is-active {
+    width: 1.75rem;
+    background: #ffffff;
 }

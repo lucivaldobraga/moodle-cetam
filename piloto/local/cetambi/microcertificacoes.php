@@ -8,7 +8,7 @@ $context = context_course::instance($course->id);
 require_capability('moodle/competency:coursecompetencymanage', $context);
 require_capability('moodle/badges:viewbadges', $context);
 
-$PAGE->set_url(new moodle_url('/local/cetambi/microcertificacoes.php', ['id' => $course->id]));
+$PAGE->set_url(new moodle_url('/local/portal/microcertificacoes.php', ['id' => $course->id]));
 $PAGE->set_pagelayout('incourse');
 $PAGE->set_title('Microcertificações');
 $PAGE->set_heading('Microcertificações');

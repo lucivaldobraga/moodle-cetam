@@ -1,16 +1,57 @@
+#page-login-index .cetam-login-register-wrap {
+    order: 1;
+    width: 100%;
+    margin: 0 0 .9rem;
+}
+#page-login-index .cetam-login-register-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    width: 100%;
+    min-height: 52px;
+    padding: .8rem 1rem;
+    border: 1.5px solid #1e4b8f;
+    border-radius: .625rem;
+    background: #eef4fc;
+    color: #102d57;
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease;
+}
+#page-login-index .cetam-login-register-btn .fa {
+    font-size: 1.05rem;
+}
+#page-login-index .cetam-login-register-btn:hover {
+    background: #1e4b8f;
+    border-color: #1e4b8f;
+    color: #fff;
+    text-decoration: none;
+}
+#page-login-index .cetam-login-register-btn:focus-visible {
+    outline: 3px solid #2962b8;
+    outline-offset: 2px;
+}
+#page-login-index .cetam-login-actions {
+    order: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 #page-login-index .cetam-login-actions .cetam-login-action {
-    min-height: 3.75rem;
-    border: 1px solid #849dc4;
+    min-height: 3.1rem;
+    border: 1px solid #c5d5ea;
     background: #fff;
     color: #17386c;
     font-size: .875rem;
-    font-weight: 700;
+    font-weight: 650;
     overflow-wrap: anywhere;
 }
-#page-login-index .cetam-login-action .fa { font-size: 1rem; }
-#page-login-index .cetam-login-actions .cetam-login-action:hover { background: #dceaff; }
+#page-login-index .cetam-login-action .fa { font-size: .95rem; }
+#page-login-index .cetam-login-actions .cetam-login-action:hover { background: #eef4fc; border-color: #1e4b8f; text-decoration: none; }
 #page-login-index .cetam-login-actions .cetam-login-action:focus-visible {
-    outline: 3px solid #17386c;
+    outline: 3px solid #2962b8;
     outline-offset: 2px;
 }
 @media (max-width: 360px) {

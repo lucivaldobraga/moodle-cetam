@@ -12,7 +12,7 @@ function local_cetambi_course_tool(string $route, string $title, string $capabil
     $context = context_course::instance($course->id);
     require_capability('moodle/course:manageactivities', $context);
     require_capability($capability, $context);
-    $url = new moodle_url('/local/cetambi/' . $route . '.php', ['id' => $course->id]);
+    $url = new moodle_url('/local/portal/' . $route . '.php', ['id' => $course->id]);
     $PAGE->set_url($url);
     $PAGE->set_pagelayout('incourse');
     $PAGE->set_title($title);

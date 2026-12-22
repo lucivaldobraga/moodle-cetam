@@ -1,8 +1,8 @@
-name: moodle-piloto
+name: moodle-portal
 
 services:
   moodle:
-    image: cetam-piloto-moodle:8.3
+    image: portal-ead-moodle:8.3
     build:
       context: ./piloto
     ports:
@@ -10,16 +10,20 @@ services:
     volumes:
       - moodlecode:/var/www/html
       - ./apache.conf:/etc/apache2/sites-enabled/000-default.conf:ro
-      - ./piloto:/opt/cetam-piloto:ro
-      - ./piloto/assets:/var/www/html/public/cetam-assets:ro
-      - ./piloto/inicio.php:/var/www/html/public/cetam-inicio.php:ro
-      - ./piloto/tutor.php:/var/www/html/public/local/cetam-tutor.php:ro
-      - ./piloto/certificados.php:/var/www/html/public/local/cetam-certificados.php:ro
-      - ./piloto/suporte.php:/var/www/html/public/local/cetam-suporte.php:ro
-      - ./piloto/orientacoes.php:/var/www/html/public/local/cetam-orientacoes.php:ro
-      - ./piloto/biblioteca.php:/var/www/html/public/local/cetam-biblioteca.php:ro
-      - ./piloto/espaco-tutor.php:/var/www/html/public/local/cetam-espaco-tutor.php:ro
+      - ./piloto:/opt/portal-ead:ro
+      - ./piloto/assets:/var/www/html/public/portal-assets:ro
+      - ./piloto/inicio.php:/var/www/html/public/portal-inicio.php:ro
+      - ./piloto/tutor.php:/var/www/html/public/local/tutor.php:ro
+      - ./piloto/certificados.php:/var/www/html/public/local/certificados.php:ro
+      - ./piloto/suporte.php:/var/www/html/public/local/suporte.php:ro
+      - ./piloto/orientacoes.php:/var/www/html/public/local/orientacoes.php:ro
+      - ./piloto/biblioteca.php:/var/www/html/public/local/biblioteca.php:ro
+      - ./piloto/espaco-tutor.php:/var/www/html/public/local/espaco-tutor.php:ro
+      - ./piloto/secretaria.php:/var/www/html/public/local/secretaria.php:ro
+      - ./piloto/financeiro.php:/var/www/html/public/local/financeiro.php:ro
+      - ./piloto/estudos.php:/var/www/html/public/local/estudos.php:ro
       - ./piloto/recuperar.php:/var/www/html/public/login/forgot_password.php:ro
+      - ./piloto/cadastrar.php:/var/www/html/public/login/signup.php:ro
       - moodledata:/var/www/moodledata
     depends_on:
       banco:
@@ -49,7 +53,7 @@ services:
       - "127.0.0.1:8025:8025"
 
   tarefas:
-    image: moodlehq/moodle-php-apache:8.3
+    image: portal-ead-moodle:8.3
     user: www-data
     depends_on:
       moodle:

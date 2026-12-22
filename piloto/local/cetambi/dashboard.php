@@ -84,13 +84,13 @@ $params = ['cohort' => $cohortid, 'course' => $courseid, 'category' => $category
     'inactive' => $inactive, 'enrolment' => $enrolment, 'group' => $group, 'search' => $search,
     'tab' => $tab, 'coursestatus' => $coursestatus];
 $filters = compact('period', 'inactive', 'enrolment');
-$PAGE->set_url('/local/cetambi/dashboard.php', $params);
+$PAGE->set_url('/local/portal/dashboard.php', $params);
 $PAGE->set_context($courseid ? context_course::instance($courseid) : context_system::instance());
 $PAGE->set_pagelayout('standard');
 $PAGE->set_title('BI Acadêmico');
 $PAGE->set_heading('BI Acadêmico');
 $PAGE->add_body_class('cetam-bi-page');
-$PAGE->requires->css(new moodle_url('/local/cetambi/styles.css', ['v' => 2026110604]));
+$PAGE->requires->css(new moodle_url('/local/portal/styles.css', ['v' => 2026113001]));
 
 $csv = null;
 if ($export) {
@@ -167,8 +167,10 @@ if ($csv) {
 
 echo $OUTPUT->header();
 echo html_writer::start_div('cetam-bi');
+
+echo html_writer::tag('p','Acompanhe os indicadores acadêmicos e os serviços da plataforma.',['class'=>'portal-page-description']);
 echo tabs::navigation($tab, $params, $siteaccess);
-if (!in_array($tab, ['security', 'passwords'], true)) {
+if (!in_array($tab, ['security', 'passwords','operations'], true)) {
 echo html_writer::start_tag('details', ['class' => 'cetam-bi-filter-panel']);
 $filterlabel = ($courseid ? 'Curso selecionado' : 'Todos os cursos')
     . ($categoryid ? ' · Categoria selecionada' : '')
@@ -218,14 +220,14 @@ if ($tab === 'courses') {
             ['id' => 'bi-coursestatus', 'class' => 'form-select']), 'cetam-bi-filter');
 }
 echo html_writer::tag('button', 'Aplicar filtros', ['type' => 'submit', 'class' => 'btn btn-primary']);
-echo html_writer::link(new moodle_url('/local/cetambi/dashboard.php', ['tab' => $tab]), 'Limpar filtros', ['class' => 'btn btn-link']);
+echo html_writer::link(new moodle_url('/local/portal/dashboard.php', ['tab' => $tab]), 'Limpar filtros', ['class' => 'btn btn-link']);
 echo html_writer::end_tag('form');
 echo html_writer::end_tag('details');
 }
 $modelslink = '';
 if ($tab === 'accesses') {
     $modelkey = isset(\local_cetambi\email_templates::DEFAULTS[$group]) ? $group : 'never';
-    $modelslink = html_writer::link(new moodle_url('/local/cetambi/modelos.php',
+    $modelslink = html_writer::link(new moodle_url('/local/portal/modelos.php',
         ['course' => $courseid, 'group' => $modelkey]),
         html_writer::span('', 'fa fa-envelope-o', ['aria-hidden' => 'true']) . ' Modelos de e-mail',
         ['class' => 'btn btn-outline-primary']);

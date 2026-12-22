@@ -1,0 +1,48 @@
+/* Academic self-service: quiet hierarchy and consistent actions. */
+body:is(.portal-secretaria-page,.portal-financeiro-page){--service-ink:#142347;--service-muted:#5c6b80;--service-border:#dde5ef;background:#f3f6fb;color:var(--service-ink)}
+body:is(.portal-secretaria-page,.portal-financeiro-page) #page-header .userpicture{display:none}
+body:is(.portal-secretaria-page,.portal-financeiro-page) #page-header{max-width:1180px;margin-inline:auto}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service{max-width:1180px;font-size:15px;line-height:1.6}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service-hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 24px;padding:clamp(22px,2.8vw,30px);margin-bottom:24px;background:linear-gradient(135deg,#ffffff 0%,#eef6f3 100%);border:1px solid var(--service-border);border-radius:18px;box-shadow:0 4px 18px rgba(20,35,71,.05)}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service-hero-icon{display:grid;place-items:center}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service-eyebrow{display:inline-flex}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service-hero h2{font-size:clamp(22px,3vw,28px);margin:0 0 8px;color:var(--service-ink)}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service-hero p{max-width:70ch;font-size:15px;line-height:1.6;color:var(--service-muted)}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-support-actions{gap:10px;align-items:center}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 14px;font-family:inherit;font-size:14px;font-weight:600;line-height:1.35;border-radius:8px;white-space:normal;box-shadow:none;margin-top:0}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .btn-primary{background:#224b75;border-color:#224b75;color:#fff}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .btn-outline-primary,body:is(.portal-secretaria-page,.portal-financeiro-page) .btn-secondary{background:#fff;color:#294866;border:1px solid #b8c7d5}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .btn:hover{filter:brightness(.96)}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .btn:focus-visible{outline:3px solid #168372;outline-offset:3px}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-ticket-kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:#fff;border:1px solid var(--service-border);border-radius:12px;overflow:hidden;margin-bottom:28px!important}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-ticket-kpi{background:#fff;border:0;border-right:1px solid var(--service-border);border-radius:0;padding:18px 20px}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-ticket-kpi:last-child{border:0}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-ticket-kpi dt{font-size:13px;font-weight:500;color:var(--service-muted)}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-ticket-kpi dd{font-size:20px;font-weight:650;line-height:1.4;margin-top:6px}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service-section{border:1px solid var(--service-border);padding:24px;margin-top:24px;border-radius:12px;box-shadow:none}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service-section h2{font-size:20px;color:var(--service-ink);margin-bottom:8px}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service-card{padding:22px;gap:12px;border:1px solid var(--service-border);border-radius:10px;box-shadow:none;background:#fff}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service-card h3{font-size:16px;font-weight:650;color:var(--service-ink)}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service-card p{font-size:14px;color:var(--service-muted);flex:1;margin:0 0 6px}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service-icon{width:36px;height:36px;font-size:17px;background:#f0f4f8;color:#385a7a;border-radius:8px}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service-card>.btn{margin-top:auto}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service table{font-size:14px;border:0;table-layout:auto}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service th{background:#f5f7fa!important;color:#526477;padding:14px 12px;font-size:12px;font-weight:600;white-space:nowrap}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service td{padding:16px 12px;vertical-align:middle;border-color:#e6ebf0;line-height:1.5}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .ticket-status{font-size:12px;background:#f0f4f7;color:#38536c;white-space:normal}
+body:is(.portal-secretaria-page,.portal-financeiro-page) code{color:#38536c;background:#f4f6f8}
+body.portal-financeiro-page .cetam-service table td:last-child{min-width:220px}
+body.portal-financeiro-page .cetam-service table td:nth-child(4){white-space:nowrap}
+body.portal-financeiro-page .cetam-service table td:last-child .d-flex{display:grid!important;grid-template-columns:1fr;gap:8px!important}
+body.portal-financeiro-page .cetam-service table .singlebutton,body.portal-financeiro-page .cetam-service table .singlebutton form{width:100%;margin:0}
+body.portal-financeiro-page .cetam-service table .singlebutton button{width:100%}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .alert-info{background:#f2f5f8;color:#42586c;border-color:#d9e2ea}
+@media(max-width:767px){body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-ticket-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-ticket-kpi{border-bottom:1px solid var(--service-border)}body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service-grid{grid-template-columns:1fr}body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service-section{padding:18px}body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-support-actions{display:grid;grid-template-columns:1fr}body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-support-actions .btn{width:100%}body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service table{min-width:650px}body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service-card .d-flex{align-items:stretch}body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service-card .d-flex .btn{flex:1}}
+
+body:is(.portal-secretaria-page,.portal-financeiro-page) #page-header :is(.page-header-image,.header-button-group){display:none!important}
+body:is(.portal-secretaria-page,.portal-financeiro-page) #page-header .page-header-headings{padding:0}
+body:is(.portal-secretaria-page,.portal-financeiro-page) #page-header h1{font-size:clamp(26px,3vw,34px)}
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service-card .d-flex .btn{margin-top:0}
+
+body:is(.portal-secretaria-page,.portal-financeiro-page) .cetam-service .btn{min-height:44px!important}

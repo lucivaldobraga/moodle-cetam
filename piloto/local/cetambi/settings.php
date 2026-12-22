@@ -1,16 +1,16 @@
 <?php
 defined('MOODLE_INTERNAL') || die();
 $ADMIN->add('reports', new admin_externalpage('local_cetambi_tickets', 'Chamados de suporte',
-    new moodle_url('/local/cetambi/chamados.php'), 'local/cetambi:managetickets'));
+    new moodle_url('/local/portal/chamados.php'), 'local/cetambi:managetickets'));
 if ($hassiteconfig) {
     $ADMIN->add('users', new admin_externalpage('local_cetambi_google', 'Cadastro com Google',
-        new moodle_url('/local/cetambi/google.php'), 'moodle/site:config'));
+        new moodle_url('/local/portal/google.php'), 'moodle/site:config'));
 
     $ADMIN->add('reports', new admin_externalpage('local_cetambi_dashboard', 'BI Acadêmico',
-        new moodle_url('/local/cetambi/dashboard.php'), 'local/cetambi:view'));
+        new moodle_url('/local/portal/dashboard.php'), 'local/cetambi:view'));
     $emailsettings = new admin_settingpage('local_cetambi_emailtemplates', 'Modelos de e-mail do BI');
     $emailsettings->add(new admin_setting_heading('local_cetambi_emailhelp', 'Personalização dos modelos',
-        'Use {{nome}}, {{curso}}, {{link_curso}}, {{link_certificados}}, {{link_recuperacao}}, {{link_suporte}}, {{inicio_curso}} e {{fim_curso}}. O texto é formatado automaticamente no padrão azul CETAM.'));
+        'Use {{nome}}, {{curso}}, {{link_curso}}, {{link_certificados}}, {{link_recuperacao}}, {{link_suporte}}, {{inicio_curso}} e {{fim_curso}}. O texto é formatado automaticamente no padrão visual do Portal EaD.'));
     foreach (\local_cetambi\email_templates::DEFAULTS as $key => $template) {
         $emailsettings->add(new admin_setting_heading('local_cetambi_email_' . $key, $template['label'], ''));
         $emailsettings->add(new admin_setting_configtext('local_cetambi/email_' . $key . '_subject',

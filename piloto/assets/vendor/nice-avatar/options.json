@@ -1,0 +1,115 @@
+{
+  "version": "1.5.0",
+  "defaults": {
+    "sex": "man",
+    "faceColor": "#D49B76",
+    "earSize": "small",
+    "hairColor": "#593529",
+    "hairStyle": "normal",
+    "hatColor": "#007F6C",
+    "hatStyle": "none",
+    "eyeBrowStyle": "up",
+    "eyeStyle": "circle",
+    "glassesStyle": "none",
+    "noseStyle": "short",
+    "mouthStyle": "smile",
+    "shirtStyle": "polo",
+    "shirtColor": "#007F6C",
+    "bgColor": "#D4F2E8"
+  },
+  "options": {
+    "sex": {
+      "man": "Traço 1",
+      "woman": "Traço 2"
+    },
+    "earSize": {
+      "small": "Pequena",
+      "big": "Grande"
+    },
+    "hairStyle": {
+      "normal": "Curto",
+      "thick": "Volume",
+      "mohawk": "Moicano",
+      "womanLong": "Longo",
+      "womanShort": "Chanel"
+    },
+    "hatStyle": {
+      "none": "Sem chapéu",
+      "beanie": "Gorro",
+      "turban": "Turbante"
+    },
+    "eyeBrowStyle": {
+      "up": "Arqueada",
+      "upWoman": "Suave"
+    },
+    "eyeStyle": {
+      "circle": "Redondos",
+      "oval": "Alongados",
+      "smile": "Sorridentes"
+    },
+    "glassesStyle": {
+      "none": "Sem óculos",
+      "round": "Redondo",
+      "square": "Quadrado"
+    },
+    "noseStyle": {
+      "short": "Curto",
+      "long": "Alongado",
+      "round": "Arredondado"
+    },
+    "mouthStyle": {
+      "laugh": "Sorriso aberto",
+      "smile": "Sorriso",
+      "peace": "Sereno"
+    },
+    "shirtStyle": {
+      "hoody": "Moletom",
+      "short": "Camiseta",
+      "polo": "Polo"
+    },
+    "faceColor": {
+      "#F9C9B6": "Clara",
+      "#E8B69B": "Pêssego",
+      "#D49B76": "Dourada",
+      "#AC6651": "Morena",
+      "#754D3A": "Escura",
+      "#4A3027": "Retinta"
+    },
+    "hairColor": {
+      "#161C29": "Preto",
+      "#593529": "Castanho",
+      "#AD6E38": "Caramelo",
+      "#E6C27E": "Loiro",
+      "#D8DCE3": "Grisalho",
+      "#8947B6": "Violeta"
+    },
+    "shirtColor": {
+      "#007F6C": "Verde",
+      "#1B315E": "Marinho",
+      "#5790C6": "Azul",
+      "#8F72C9": "Violeta",
+      "#E4A643": "Âmbar",
+      "#D36D87": "Rosa",
+      "#E9EEF4": "Branco",
+      "#3E4B60": "Grafite"
+    },
+    "bgColor": {
+      "#D4F2E8": "Menta",
+      "#DCE8FA": "Azul",
+      "#EBE0F8": "Lavanda",
+      "#F8EACC": "Areia",
+      "#F5DBE4": "Rosa",
+      "#DEE5ED": "Cinza"
+    },
+    "hatColor": {
+      "#007F6C": "Verde",
+      "#1B315E": "Marinho",
+      "#5790C6": "Azul",
+      "#8F72C9": "Violeta",
+      "#E4A643": "Âmbar",
+      "#D36D87": "Rosa",
+      "#E9EEF4": "Branco",
+      "#3E4B60": "Grafite"
+    }
+  }
+}

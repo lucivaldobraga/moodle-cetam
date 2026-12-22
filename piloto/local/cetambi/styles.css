@@ -1,11 +1,11 @@
 .cetam-bi-page,
 .cetam-bi-page #page {
-    background: #102b56;
+    background: #f3f7fb;
 }
 .cetam-bi-page #page.drawers .main-inner {
     max-width: 100rem;
-    border-radius: 1.25rem;
-    background: #f3f6fb;
+    border-radius: 1.1rem;
+    background: transparent;
 }
 .cetam-bi-page #page-header {
     max-width: none;
@@ -16,6 +16,75 @@
 }
 .cetam-bi-intro {
     color: #4b6078;
+}
+.cetam-bi-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding: clamp(1.1rem, 2.5vw, 1.65rem);
+    margin-bottom: 1.15rem;
+    border: 1px solid #c9daf0;
+    border-radius: 1.05rem;
+    background: linear-gradient(125deg, #ffffff 0%, #eef4fc 100%);
+    box-shadow: 0 4px 16px rgba(16, 45, 87, .05);
+}
+.cetam-bi-eyebrow {
+    display: inline-block;
+    margin-bottom: .3rem;
+    font-size: .72rem;
+    font-weight: 750;
+    letter-spacing: .08em;
+    color: #1e4b8f;
+    text-transform: uppercase;
+}
+.cetam-bi-hero h2 {
+    margin: 0 0 .3rem;
+    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+    font-weight: 750;
+    color: #102d57;
+}
+.cetam-bi-hero p {
+    color: #455e7c;
+    font-size: .93rem;
+}
+.cetam-bi-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+}
+.cetam-bi-funnel {
+    display: grid;
+    gap: .85rem;
+}
+.cetam-bi-funnel-row {
+    display: grid;
+    gap: .35rem;
+}
+.cetam-bi-funnel-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    font-size: .9rem;
+    color: #172e4d;
+}
+.cetam-bi-funnel-track {
+    width: 100%;
+    height: .65rem;
+    border-radius: 999px;
+    background: #e9f0f8;
+    overflow: hidden;
+}
+.cetam-bi-funnel-track span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    transition: width .35s ease;
+}
+.cetam-bi-filters select.form-select {
+    padding-right: 2.35rem !important;
 }
 .cetam-bi-tabs {
     display: flex;
@@ -641,3 +710,88 @@
 
 .cetam-email-frame { min-height:86rem; }
 @media(max-width:575.98px) { .cetam-email-frame { min-height:110rem; } }
+
+/* Refined CETAM BI visual system & teacher AI badges */
+.cetam-bi-tabs {
+    background: #fff;
+    border: 1px solid #dde5ef;
+    border-radius: 14px;
+    padding: 6px;
+    box-shadow: 0 2px 10px rgba(20, 35, 71, 0.04);
+}
+.cetam-bi-tabs a {
+    border-radius: 10px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.cetam-bi-tabs a.active {
+    background: linear-gradient(135deg, #142347, #1d396e);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(20, 35, 71, 0.18);
+}
+.cetam-bi-kpi {
+    border-top: 3px solid var(--kpi-color, #142347);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.cetam-bi-kpi:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(20, 35, 71, 0.08);
+}
+.cetam-bi-kpi-tone-0 { --kpi-color: #142347; --kpi-soft: #eef3fa; }
+.cetam-bi-kpi-tone-1 { --kpi-color: #007f6c; --kpi-soft: #eaf6f1; }
+.cetam-bi-kpi-tone-2 { --kpi-color: #2457a6; --kpi-soft: #edf4ff; }
+.cetam-bi-kpi-tone-3 { --kpi-color: #9a630d; --kpi-soft: #fff6e6; }
+.cetam-bi-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+.cetam-bi-pill--approved { background: #e6f6ef; color: #006b58; border: 1px solid #bce4d4; }
+.cetam-bi-pill--pending { background: #edf4fc; color: #1f4884; border: 1px solid #cdddf3; }
+.cetam-bi-pill--changes { background: #fff6e5; color: #93570c; border: 1px solid #f0d8a8; }
+.cetam-bi-pill--rejected { background: #fef1f1; color: #a6261d; border: 1px solid #f3c8c5; }
+.cetam-bi-pill--kind { background: #f1f5f9; color: #364960; border: 1px solid #dce4ee; }
+.cetam-bi-breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+    margin-block: 16px;
+}
+.cetam-bi-breakdown-card {
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #dde5ef;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(20, 35, 71, 0.04);
+}
+.cetam-bi-breakdown-card h3 {
+    margin: 0 0 14px;
+    font-size: 16px;
+    color: #142347;
+}
+.cetam-bi-mini-bars {
+    display: grid;
+    gap: 10px;
+}
+.cetam-bi-mini-bar-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+.cetam-bi-mini-bar-track {
+    height: 8px;
+    border-radius: 999px;
+    background: #eaf0f6;
+    overflow: hidden;
+}
+.cetam-bi-mini-bar-track span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #142347, #007f6c);
+}

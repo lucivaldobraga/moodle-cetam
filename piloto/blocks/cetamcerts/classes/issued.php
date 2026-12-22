@@ -28,6 +28,6 @@ final class issued {
     }
 
     public static function download_url(int $id): \moodle_url {
-        return new \moodle_url('/local/cetam-certificados.php', ['emissao' => $id, 'sesskey' => sesskey()]);
+        return new \moodle_url('/local/certificados.php', ['emissao' => $id, 'sesskey' => sesskey()]);
     }
 }

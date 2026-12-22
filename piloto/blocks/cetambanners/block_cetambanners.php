@@ -15,7 +15,7 @@ class block_cetambanners extends block_base {
     }
 
     public function get_content() {
-        global $USER;
+        global $USER, $OUTPUT;
 
         if ($this->page->pagelayout === 'mycourses') {
             return $this->content = (object) ['text' => '', 'footer' => ''];
@@ -28,18 +28,27 @@ class block_cetambanners extends block_base {
         $config = get_config('block_cetambanners');
         $slides = [];
         $highlights = [
-            ['Provas e simulados', 'Confira as avaliações da sua turma e reserve tempo para revisar.', '/my/courses.php', 'curso-matematica.jpg', 'Ver meus cursos'],
-            ['Calendário do curso', 'Acompanhe datas de entrega, avaliações e encontros da turma.', '/calendar/view.php', 'curso-estudos.jpg', 'Abrir calendário'],
-            ['Materiais de estudo', 'Volte às aulas, consulte as apostilas e pratique o que aprendeu.', '/my/courses.php', 'curso-planilhas.jpg', 'Consultar meus cursos'],
+            ['Continue aprendendo', 'Aulas e materiais da sua turma, em um só lugar.', '/my/courses.php', 'banner-aulas.jpg', 'Seus cursos'],
+            ['Provas e atividades', 'Confira as atividades e organize sua revisão.', '/my/courses.php', 'banner-estudos.jpg', 'Sua aprendizagem'],
+            ['Seu calendário', 'Consulte aulas e prazos para planejar sua semana.', '/calendar/view.php', 'banner-cursos.jpg', 'Sua agenda'],
         ];
-        foreach ($highlights as [$title, $description, $destination, $photo, $action]) {
+        foreach ($highlights as $idx => [$title, $description, $destination, $photo, $kicker]) {
             $image = html_writer::empty_tag('img', [
-                'src' => new moodle_url('/cetam-assets/' . $photo), 'alt' => '', 'decoding' => 'async',
+                'src' => new moodle_url('/portal-assets/' . $photo),
+                'alt' => '',
+                'decoding' => 'async',
             ]);
-            $content = html_writer::tag('h3', s($title)) . html_writer::tag('p', s($description))
-                . html_writer::link(new moodle_url($destination), s($action), ['class' => 'btn btn-light']);
-            $slides[] = html_writer::div($image . html_writer::div($content, 'ead-banner-content'),
-                'cetam-banner-slide ead-dashboard-banner', $slides ? ['hidden' => 'hidden'] : []);
+            $content = html_writer::tag('span', s($kicker), ['class' => 'ead-banner-kicker'])
+                . html_writer::tag('h3', s($title))
+                . html_writer::tag('p', s($description))
+                . html_writer::link(new moodle_url($destination), $idx === 2 ? 'Abrir calendário' : 'Acessar meus cursos', [
+                    'class' => 'home-button home-button-light ead-banner-action',
+                ]);
+            $inner = $image . html_writer::div($content, 'ead-banner-content');
+            $link = html_writer::div($inner, 'ead-banner-link');
+            $classes = 'cetam-banner-slide ead-dashboard-banner' . ($idx === 0 ? ' is-active' : '');
+            $attrs = $idx === 0 ? ['aria-hidden' => 'false'] : ['aria-hidden' => 'true', 'hidden' => 'hidden'];
+            $slides[] = html_writer::div($link, $classes, $attrs);
         }
         $customslots = !empty($config->showcustom) ? range(1, 5) : [];
         foreach ($customslots as $slot) {
@@ -54,19 +63,27 @@ class block_cetambanners extends block_base {
             $link = $config->{'link' . $slot} ?? '';
             $image = html_writer::empty_tag('img', ['src' => $src->out(false), 'alt' => $title, 'decoding' => 'async']);
             $slides[] = html_writer::div(preg_match('~^https?://~i', $link)
-                ? html_writer::link($link, $image) : $image, 'cetam-banner-slide', ['hidden' => 'hidden']);
+                ? html_writer::link($link, $image) : $image, 'cetam-banner-slide cetam-custom-banner', ['aria-hidden' => 'true', 'hidden' => 'hidden']);
         }
+        $settings = '';
         if (has_capability('moodle/site:config', $context)) {
-            $this->content->footer = html_writer::link(
-                new moodle_url('/admin/settings.php', ['section' => 'blocksettingcetambanners']), 'Configurar banners'
+            $settings = html_writer::link(
+                new moodle_url('/admin/settings.php', ['section' => 'blocksettingcetambanners']),
+                $OUTPUT->pix_icon('i/settings', ''),
+                ['class' => 'cetam-banner-settings', 'title' => 'Configurar banners', 'aria-label' => 'Configurar banners']
             );
         }
-        $this->content->text = html_writer::tag('h2', s('Olá, ' . $USER->firstname . '!'), ['class' => 'cetam-dashboard-greeting']);
+        $this->content->text = '';
         if (!$slides) {
             return $this->content;
         }
-        $this->page->requires->js(new moodle_url('/cetam-assets/banners.js?v=2'));
-        $this->content->text .= html_writer::div(implode('', $slides), 'cetam-banners', ['data-cetam-banners' => '1']);
+        $this->page->requires->css(new moodle_url('/portal-assets/dashboard-banners.css?v=20261204r3'));
+        $this->page->requires->js(\local_cetambi\assets::url('banners.js'));
+        $this->content->text .= html_writer::div(
+            html_writer::div(implode('', $slides), 'cetam-banners-stage') . $settings,
+            'cetam-banners',
+            ['data-cetam-banners' => '1', 'data-interval' => '5000', 'role' => 'region', 'aria-label' => 'Destaques do painel', 'aria-roledescription' => 'carrossel']
+        );
         return $this->content;
     }
 }

@@ -1,0 +1,13 @@
+body.portal-video-editor{background:#f3f6fa;color:#253650;font-family:var(--portal-font,system-ui,-apple-system,"Segoe UI",sans-serif)}
+.portal-video-editor #page-header,.portal-video-editor .secondary-navigation,.portal-video-editor #page-footer{display:none}
+.portal-video-editor #page{margin-top:60px;padding:32px 20px;height:auto;min-height:calc(100dvh - 60px)}
+.portal-video-editor #topofscroll{max-width:940px;width:100%;margin:0 auto;padding:32px;background:#fff;border:1px solid #dce4ee;border-radius:12px;box-shadow:none}
+.portal-video-editor #region-main{border:0;padding:0;overflow:visible}
+.portal-video-editor h1{font-family:inherit;font-size:28px;font-weight:650;color:#19234b;margin:18px 0 10px}
+.portal-video-editor .video-editor-back{font-size:14px;color:#245798;text-decoration:none}
+.portal-video-editor .video-editor-intro{color:#64758d;margin-bottom:28px}
+.portal-video-editor .mform .fitem{margin-bottom:22px}
+.portal-video-editor .form-control,.portal-video-editor .custom-select,.portal-video-editor .form-select{font-family:inherit;min-height:44px;border-radius:7px}
+.portal-video-editor .btn{min-height:42px;border-radius:7px;font-family:inherit}
+.portal-video-editor .btn-primary{background:#007f6c;border-color:#007f6c;color:#fff}
+@media(max-width:600px){.portal-video-editor #page{padding:18px 10px}.portal-video-editor #topofscroll{padding:22px 16px}.portal-video-editor h1{font-size:25px}}

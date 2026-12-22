@@ -83,12 +83,8 @@ window.cetamVideo = {
         let tracking = true;
         let player;
         let timer;
+        let ended = false;
 
-        const hideCaptions = () => {
-            if (typeof player.unloadModule === 'function' && player.getOptions().includes('captions')) {
-                player.unloadModule('captions');
-            }
-        };
         const updateRates = () => {
             const rates = player.getAvailablePlaybackRates();
             rate.replaceChildren(...rates.map(value => {
@@ -106,7 +102,7 @@ window.cetamVideo = {
             if (saveFailed) {
                 status.textContent = 'Falha ao salvar o progresso. Confira sua conexão. Tentando novamente…';
             } else if (!tracking) {
-                status.textContent = 'O progresso é registrado para estudantes matriculados neste curso.';
+                status.textContent = 'Prévia de professor: a conclusão é registrada no acesso de aluno.';
             } else if (required > 0 && saved >= required) {
                 status.textContent = 'Meta de visualização atingida e salva no Moodle (' + required + '%).';
             } else {
@@ -135,6 +131,7 @@ window.cetamVideo = {
                 } else if (result.status === 'ok') {
                     saved = next;
                     saveFailed = false;
+                    parent.postMessage({type:'portal-video-progress',cmid:Number(root.dataset.cmid)},location.origin);
                 } else {
                     throw new Error('Progress not saved');
                 }
@@ -156,6 +153,15 @@ window.cetamVideo = {
                 lastState = state;
                 return;
             }
+            // A completed watch stays at 100% while playback can start anywhere.
+            if (saved >= 100 || covered >= duration) {
+                lastPosition = position;
+                lastTick = now;
+                lastState = state;
+                showStatus(100);
+                if (saved < 100 && required > 0) save(100);
+                return;
+            }
             if (!resumed) {
                 resumed = true;
                 covered = duration * Math.min(saved, 100) / 100;
@@ -170,7 +176,7 @@ window.cetamVideo = {
             const elapsed = Math.min((now - lastTick) / 1000, 2);
             const delta = position - lastPosition;
             // Only accept continuous playback at the selected rate. A seek cannot add progress.
-            if (position > covered + Math.max(.8, elapsed * lastRate + .5) || delta < -.8) {
+            if (position > covered + Math.max(.8, elapsed * lastRate + .5)) {
                 player.seekTo(covered, true);
                 lastPosition = covered;
                 lastState = -1;
@@ -183,6 +189,9 @@ window.cetamVideo = {
             }
             lastTick = now;
             lastRate = player.getPlaybackRate();
+            // YouTube can finish a fraction of a second before its reported duration.
+            // Count that final fraction only after continuous playback reached the end.
+            if (ended && duration - covered <= Math.max(1, lastRate * .5)) covered = duration;
             const percent = Math.min(100, Math.floor(covered * 100 / duration));
             showStatus(percent);
             save(percent);
@@ -193,21 +202,24 @@ window.cetamVideo = {
                 width: '100%',
                 height: '100%',
                 playerVars: {
-                    controls: 0, disablekb: 1, autoplay: 0, playsinline: 1,
-                    cc_load_policy: 0, rel: 0, origin: window.location.origin
+                    controls: 1, disablekb: 0, autoplay: 0, playsinline: 1,
+                    rel: 0, origin: window.location.origin
                 },
                 events: {
                     onReady() {
-                        hideCaptions();
+                        // Preserve captions and keyboard accessibility.
                         play.disabled = false;
                         mute.disabled = false;
                         updateRates();
                         timer = setInterval(tick, 250);
                         showStatus(saved);
                     },
-                    onApiChange: hideCaptions,
+
                     onStateChange(event) {
-                        play.textContent = event.data === YT.PlayerState.PLAYING ? 'Pausar' : 'Reproduzir';
+                        const isplaying = event.data === YT.PlayerState.PLAYING;
+                        play.textContent = isplaying ? 'Pausar' : (event.data === YT.PlayerState.ENDED ? 'Rever vídeo' : 'Reproduzir');
+                        play.setAttribute('aria-pressed',String(isplaying));
+                        ended = event.data === YT.PlayerState.ENDED;
                         if (event.data === YT.PlayerState.PLAYING) {
                             updateRates();
                         }
@@ -227,9 +239,11 @@ window.cetamVideo = {
             });
         };
         play.addEventListener('click', () => {
-            if (player.getPlayerState() === YT.PlayerState.PLAYING) {
+            const state = player.getPlayerState();
+            if (state === YT.PlayerState.PLAYING) {
                 player.pauseVideo();
             } else {
+                if (state === YT.PlayerState.ENDED) player.seekTo(0, true);
                 player.playVideo();
             }
         });

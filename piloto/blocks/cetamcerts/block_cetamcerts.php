@@ -25,7 +25,7 @@ class block_cetamcerts extends block_base {
         $this->content = (object) [
             'text' => $links ? html_writer::div(implode('', $links), 'list-group mb-3')
                 : html_writer::tag('p', 'Seus certificados emitidos aparecerão aqui.'),
-            'footer' => html_writer::link(new moodle_url('/local/cetam-certificados.php'), 'Ver todos os certificados',
+            'footer' => html_writer::link(new moodle_url('/local/certificados.php'), 'Ver todos os certificados',
                 ['class' => 'btn btn-outline-primary']),
         ];
         return $this->content;

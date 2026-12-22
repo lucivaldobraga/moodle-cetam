@@ -243,7 +243,7 @@ body:not(.notloggedin):is(.uses-drawers, .pagelayout-mydashboard, .pagelayout-co
 
     #page {
         background: linear-gradient(112deg, #102b56, rgba(16, 43, 86, .72)),
-            url('/cetam-assets/painel-cetam.webp?v=2') center 40% / cover no-repeat, #102b56;
+            url('/portal-assets/painel-cetam.webp?v=2') center 40% / cover no-repeat, #102b56;
     }
 
     #page.drawers:not(.show-drawer-right) .main-inner {
@@ -485,7 +485,7 @@ body:not(.notloggedin):is(.uses-drawers, .pagelayout-mydashboard, .pagelayout-co
         flex-wrap: wrap;
         align-items: center;
 
-        a {
+        a:not(.dropdown-item) {
             display: inline-flex;
             min-width: 2.25rem;
             min-height: 2.25rem;
@@ -748,7 +748,7 @@ body:not(.notloggedin).uses-drawers:has(#theme_boost-drawers-courseindex) {
 }
 
 body.path-course-view {
-    background: #102b56 url('/cetam-assets/painel-cetam.webp?v=2') center top / cover fixed no-repeat;
+    background: #f3f7fb;
 
     #page-wrapper,
     #page {

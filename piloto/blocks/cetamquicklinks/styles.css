@@ -1,0 +1,74 @@
+.cetam-dashboard-links .cetam-classes-shortcut {
+    min-width: 0;
+}
+
+.cetam-classes-shortcut > summary.cetam-dashboard-card {
+    box-sizing: border-box;
+    height: 100%;
+    position: relative;
+    cursor: pointer;
+    list-style: none;
+}
+
+.cetam-classes-shortcut > summary::-webkit-details-marker {
+    display: none;
+}
+
+.cetam-classes-shortcut > summary::after {
+    content: "";
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    width: .5rem;
+    height: .5rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.cetam-classes-shortcut > summary:focus-visible {
+    outline: 3px solid #225e9c;
+    outline-offset: 2px;
+}
+
+.cetam-classes-shortcut[open] {
+    grid-column: 1 / -1;
+}
+
+.cetam-classes-shortcut[open] > summary.cetam-dashboard-card {
+    display: flex;
+    height: auto;
+    align-items: center;
+    flex-direction: row;
+    gap: .75rem;
+    justify-content: flex-start;
+    padding-inline: 1.25rem 3rem;
+}
+
+.cetam-classes-shortcut[open] .portal-my-classes-card {
+    margin-top: .5rem;
+    background: #f5f8fc;
+    box-shadow: none;
+}
+
+.cetam-classes-shortcut[open] > summary::after {
+    transform: rotate(225deg);
+    top: 50%;
+}
+
+.cetam-classes-shortcut .portal-my-classes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+}
+
+.cetam-classes-shortcut .portal-class-item {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.cetam-classes-shortcut .portal-class-item-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}

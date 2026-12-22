@@ -75,5 +75,38 @@ function xmldb_local_cetambi_upgrade($oldversion): bool {
         }
         upgrade_plugin_savepoint(true, 2026110904, 'local', 'cetambi');
     }
+    if ($oldversion < 2026113001) {
+        require_once dirname(__DIR__) . '/aula-video.php';
+        local_cetambi_ensure_attendance_table();
+        upgrade_plugin_savepoint(true, 2026113001, 'local', 'cetambi');
+    }
+    if ($oldversion < 2026120900) {
+        require_once dirname(__DIR__).'/classes/school_schema.php';
+        \local_cetambi\school_schema::install();
+        upgrade_plugin_savepoint(true,2026120900,'local','cetambi');
+    }
+    if($oldversion<2026120901){\local_cetambi\guardians::setup();upgrade_plugin_savepoint(true,2026120901,'local','cetambi');}
+    if($oldversion<2026120902){\local_cetambi\school_schema::install();upgrade_plugin_savepoint(true,2026120902,'local','cetambi');}
+    if($oldversion<2026121000){\local_cetambi\game_identity::install();upgrade_plugin_savepoint(true,2026121000,'local','cetambi');}
+    if($oldversion<2026121001){\local_cetambi\game_identity::install();upgrade_plugin_savepoint(true,2026121001,'local','cetambi');}
+    if($oldversion<2026121002){\local_cetambi\lesson_discussion::install();upgrade_plugin_savepoint(true,2026121002,'local','cetambi');}
+    if ($oldversion < 2026121601) {
+        require_once $GLOBALS['CFG']->dirroot . '/course/lib.php';
+        $courses = [];
+        $items = $DB->get_recordset('local_cetambi_ai_items', ['status' => 'approved'], '', 'id,courseid,cmid');
+        try {
+            foreach ($items as $item) {
+                if (\local_cetambi\classroom_materials::clear_review_notice($item)) {
+                    $courses[$item->courseid] = true;
+                }
+            }
+        } finally {
+            $items->close();
+        }
+        foreach (array_keys($courses) as $courseid) {
+            rebuild_course_cache($courseid, true);
+        }
+        upgrade_plugin_savepoint(true, 2026121601, 'local', 'cetambi');
+    }
     return true;
 }

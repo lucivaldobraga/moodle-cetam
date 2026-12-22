@@ -2,7 +2,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 require_capability('moodle/course:manageactivities', $context);
-$PAGE->set_url('/local/cetam-tutor.php', ['id' => $course->id, 'fontes' => 1]);
+$PAGE->set_url('/local/tutor.php', ['id' => $course->id, 'fontes' => 1]);
 $PAGE->set_title('Fontes do assistente');
 $storage = get_file_storage();
 $preview = [];
@@ -76,7 +76,7 @@ if (data_submitted()) {
 
 echo $OUTPUT->header();
 echo $OUTPUT->heading('Fontes do assistente');
-echo html_writer::link(new moodle_url('/local/cetam-tutor.php', ['id' => $course->id]), 'Voltar ao tutor');
+echo html_writer::link(new moodle_url('/local/tutor.php', ['id' => $course->id]), 'Voltar ao tutor');
 if ($sourceerror !== '') {
     echo $OUTPUT->notification(s($sourceerror), 'error');
 }

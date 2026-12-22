@@ -8,20 +8,22 @@ if (isguestuser()) {
 $context = context_system::instance();
 $mine = optional_param('meus', false, PARAM_BOOL);
 if (!$mine) {
-    require_capability('local/cetambi:managetickets', $context);
+    if (!\local_cetambi\sector_access::can_manage()) {require_capability('local/cetambi:managetickets', $context);}
 }
 $owner = $mine ? ['userid' => $USER->id, 'timedeleted' => 0] : [];
 $view = $mine ? '' : optional_param('acao', '', PARAM_ALPHA);
 $archived = !$mine && optional_param('excluidos', false, PARAM_BOOL);
 $table = 'local_cetambi_tickets';
-$url = new moodle_url('/local/cetambi/chamados.php', $mine ? ['meus' => 1] : []);
+$url = new moodle_url('/local/portal/chamados.php', $mine ? ['meus' => 1] : []);
 $statuses = \local_cetambi\ticket_service::STATUSES;
-$topics = ['acesso' => 'Acesso à plataforma', 'curso' => 'Curso ou atividade',
-    'certificado' => 'Certificado', 'outro' => 'Outro problema técnico'];
+$topics = \local_cetambi\ticket_service::topic_labels();
+if (!$mine) {$topics = array_intersect_key($topics,array_flip(\local_cetambi\sector_access::topics()));}
 $mailstatuses = \local_cetambi\ticket_service::DELIVERY;
-$assignees = $mine ? [] : [0 => 'Sem responsável'] + \local_cetambi\ticket_service::assignees();
+
 $id = optional_param('id', 0, PARAM_INT);
 $ticket = $id ? $DB->get_record($table, ['id' => $id] + $owner, '*', MUST_EXIST) : null;
+if ($ticket && !$mine) {\local_cetambi\sector_access::require_ticket($ticket);}
+$assignees = $mine ? [] : [0 => 'Sem responsável'] + \local_cetambi\ticket_service::assignees($ticket);
 $detail = new moodle_url($url, ['id' => $id]);
 $editable = !$mine && $ticket && !$ticket->timedeleted;
 $replydraft = '';
@@ -57,7 +59,7 @@ if (data_submitted()) {
         $message = 'Responsável atualizado.';
     } elseif ($action === 'edit') {
         $editdata = [
-            'topic' => required_param('topic', PARAM_ALPHA),
+            'topic' => required_param('topic', PARAM_ALPHANUMEXT),
             'course' => optional_param('course', '', PARAM_TEXT),
             'description' => required_param('description', PARAM_RAW_TRIMMED),
         ];
@@ -113,7 +115,7 @@ $PAGE->set_pagelayout('standard');
 $PAGE->set_title($mine ? 'Meus chamados' : 'Chamados de suporte');
 $PAGE->set_heading($mine ? 'Meus chamados' : 'Chamados de suporte');
 $PAGE->add_body_class('cetam-service-page cetam-ticket-page');
-$PAGE->requires->css(new moodle_url('/cetam-assets/servicos.css?v=10'));
+$PAGE->requires->css(new moodle_url('/portal-assets/servicos.css?v=14'));
 $PAGE->requires->js_init_code(<<<'JS'
     document.querySelectorAll('.cetam-ticket-actions-links[popover]').forEach((menu) => {
         const button = document.getElementById(menu.getAttribute('aria-labelledby'));
@@ -162,12 +164,15 @@ if ($ticket) {
 echo $OUTPUT->header();
 ?>
 <div class="cetam-service">
+    <div class="portal-page-intro"><p><?= $mine ? 'Acompanhe o andamento e as respostas das suas solicitações.' : 'Organize a fila, acompanhe os prazos e responda às solicitações do seu setor.' ?></p>
+    <?php if ($mine): ?><a href="<?= (new moodle_url('/local/suporte.php'))->out() ?>" class="btn btn-primary">Nova solicitação</a><?php endif; ?></div>
+
 <?php if ($ticket): ?>
     <a href="<?= $url->out() ?>">← Voltar aos chamados</a>
     <section class="cetam-service-section">
         <h2><?= s($ticket->protocol) ?></h2>
         <dl class="row">
-            <dt class="col-sm-4">Assunto</dt><dd class="col-sm-8"><?= s($topics[$ticket->topic]) ?></dd>
+            <dt class="col-sm-4">Assunto</dt><dd class="col-sm-8"><?= s($topics[$ticket->topic] ?? $ticket->topic) ?></dd>
             <?php if (!$mine): ?>
             <dt class="col-sm-4">Solicitante</dt><dd class="col-sm-8"><?= s($ticket->contactname) ?></dd>
             <dt class="col-sm-4">CPF</dt><dd class="col-sm-8"><?= s($ticket->cpf) ?></dd>
@@ -296,7 +301,7 @@ echo $OUTPUT->header();
                     <li>
                         <?= s(userdate($event->timecreated, '', 'America/Manaus')) ?> · <?= s($actorname($event->actorid)) ?>
                         <?php if ($event->kind === 'notification'): ?>
-                            · E-mail da resposta #<?= (int) $event->replyid ?> · <?= s($mailstatuses[$event->mailstatus]) ?>
+                            · Notificação por e-mail · <?= s($mailstatuses[$event->mailstatus] ?? $event->mailstatus) ?>
                         <?php elseif ($event->kind === 'edit'): ?>
                             · Chamado editado (<?= s($event->content) ?>)
                         <?php elseif ($event->kind === 'delete'): ?>
@@ -306,6 +311,7 @@ echo $OUTPUT->header();
                             para <?= s($assignees[$event->toassignee] ?? ('Usuário #' . $event->toassignee)) ?>
                         <?php else: ?>
                             <?php if ($event->kind === 'reply'): ?>· Resposta #<?= (int) $event->id ?> registrada<?php endif; ?>
+                            <?php if ($event->kind === 'status' && $event->tostatus === 'resolved' && $event->mailstatus): ?> · <?= s($mailstatuses[$event->mailstatus] ?? $event->mailstatus) ?><?php endif; ?>
                             <?php if ($event->fromstatus !== $event->tostatus): ?>
                                 · <?= s($statuses[$event->fromstatus]) ?> → <?= s($statuses[$event->tostatus]) ?>
                             <?php endif; ?>
@@ -318,7 +324,7 @@ echo $OUTPUT->header();
 <?php else:
     $protocol = strtoupper(trim(optional_param('protocol', '', PARAM_TEXT)));
     $status = optional_param('status', '', PARAM_ALPHA);
-    $topic = optional_param('topic', '', PARAM_ALPHA);
+    $topic = optional_param('topic', '', PARAM_ALPHANUMEXT);
     $page = max(0, optional_param('page', 0, PARAM_INT));
     $filters = array_filter([
         'protocol' => substr($protocol, 0, 20),
@@ -338,6 +344,7 @@ echo $OUTPUT->header();
     $clauses = array_map(static fn($field) => "{$field} = :{$field}", array_keys($filters));
     $clauses[] = $archived ? 'timedeleted > 0' : 'timedeleted = 0';
     $params = $filters;
+    if (!$mine) {[$scope,$scopeparams] = \local_cetambi\sector_access::topic_scope();$clauses[]=$scope;$params += $scopeparams;}
     if ($waiting) {
         $clauses[] = "status <> :waitingresolved AND id NOT IN (
             SELECT ticketid FROM {local_cetambi_ticket_events} WHERE kind = :waitingreply)";
@@ -448,7 +455,7 @@ echo $OUTPUT->header();
                     <?php foreach ($tickets as $item): ?>
                         <tr>
                             <th scope="row"><a href="<?= (new moodle_url($url, ['id' => $item->id]))->out() ?>"><?= s($item->protocol) ?></a></th>
-                            <td><?= s($topics[$item->topic]) ?></td>
+                            <td><?= s($topics[$item->topic] ?? $item->topic) ?></td>
                             <td><span class="ticket-status ticket-status--<?= s($item->status) ?>"><?= s($statuses[$item->status]) ?></span>
                                 <?php if (!$mine && !$archived && $item->status !== 'resolved' && !isset($answered[$item->id])): ?>
                                     <span class="badge bg-warning text-dark d-block mt-1 text-wrap">Aguardando há <?= s(format_time(max(0, time() - $item->timecreated))) ?></span>

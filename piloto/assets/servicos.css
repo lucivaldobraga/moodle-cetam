@@ -1,13 +1,13 @@
 .cetam-service-page,
 .cetam-service-page #page {
-    background: #102b56;
+    background: #f3f7fb;
 }
 .cetam-service-page #page.drawers:not(.show-drawer-right) .main-inner {
     max-width: 100rem;
 }
 .cetam-service-page #page.drawers .main-inner {
-    border-radius: 1.25rem;
-    background: #f1f5fb;
+    border-radius: 1.1rem;
+    background: transparent;
 }
 .cetam-service-page #page-header {
     max-width: none;
@@ -405,46 +405,239 @@
 .cetam-ticket-actions-links[popover]:not(:popover-open) { display: none; }
 .cetam-ticket-actions-links[popover]:popover-open:not([data-positioned]) { visibility: hidden; }
 
-/* Support uses the full content column, with labels above their fields. */
+/* Support page: modern 2-column layout with paired inputs and dynamic subtopic */
 body.cetam-support-page .cetam-service {
     width: 100%;
-    max-width: 84rem;
+    max-width: 86rem;
+}
+.cetam-support-page .portal-support-hero {
+    margin-bottom: 1.5rem;
+}
+.cetam-support-page .portal-support-hero-body {
+    flex: 1 1 20rem;
+    min-width: 0;
+}
+.cetam-support-page .cetam-service-hero h2 {
+    font-size: clamp(1.55rem, 3vw, 2.35rem);
+    margin-bottom: .4rem;
+}
+.portal-support-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.35rem;
+    align-items: start;
+}
+.cetam-support-page .cetam-service {
+    container-type: inline-size;
+}
+.portal-support-layout > * {
+    min-width: 0;
+}
+@container (max-width: 48rem) {
+    .cetam-support-page .portal-support-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .portal-support-hero .cetam-support-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+    }
+}
+@media (min-width: 992px) {
+    .portal-support-layout {
+        grid-template-columns: minmax(0, 1.85fr) minmax(17rem, 1fr);
+    }
 }
 body.cetam-support-page .cetam-support-form {
     width: 100%;
     max-width: none;
-    padding: clamp(1.15rem, 3vw, 2.5rem);
+    margin: 0;
+    padding: clamp(1.25rem, 2.8vw, 2.25rem);
+    border: 1px solid #dce5f1;
+    border-radius: 1.1rem;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(16, 45, 87, .05);
     scroll-margin-top: 6rem;
 }
-.cetam-support-page .cetam-service-hero h2 { font-size: clamp(1.8rem, 3.6vw, 3rem); }
-.cetam-support-page .cetam-support-form h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
-.cetam-support-page .cetam-support-guidance { max-width: 72ch; color: #3e5774; }
+.portal-support-form-head {
+    padding-bottom: 1.15rem;
+    margin-bottom: 1.35rem;
+    border-bottom: 1px solid #e7eef7;
+}
+.cetam-support-page .cetam-support-form h2 {
+    font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+    margin: 0 0 .35rem;
+    color: #102d57;
+}
+.cetam-support-page .cetam-support-guidance {
+    max-width: 68ch;
+    color: #506680;
+    font-size: .94rem;
+}
 .cetam-support-page .cetam-support-form .mform {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 1rem 1.4rem;
+    gap: 1.05rem 1.35rem;
+    margin: 0;
     padding: 0;
     background: transparent;
     border: 0;
 }
-.cetam-support-page .cetam-support-form .mform > * { grid-column: 1 / -1; min-width: 0; }
-.cetam-support-page .cetam-support-form .mform > .fitem {
-    display: flex;
-    flex-direction: column;
+.cetam-support-page .cetam-support-form .mform > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+.cetam-support-page .cetam-support-form .mform > .fitem,
+.cetam-support-page .cetam-support-form .mform > .fitem.row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
     gap: .35rem;
     margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
 }
-.cetam-support-page .cetam-support-form .fitem > [class*="col-"] {
-    width: 100%;
-    padding-inline: 0;
+.cetam-support-page .cetam-support-form .fitem > [class*="col-"],
+.cetam-support-page .cetam-support-form .fitem > .col-form-label,
+.cetam-support-page .cetam-support-form .fitem > .felement {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 auto !important;
+    padding-inline: 0 !important;
+    margin-inline: 0 !important;
+    min-width: 0 !important;
 }
-.cetam-support-page .cetam-support-form .felement :is(input:not([type="submit"]), select, textarea) { width: 100%; }
-.cetam-support-page .cetam-support-form textarea { min-height: 11rem; resize: vertical; }
+.cetam-support-page .cetam-support-form .col-form-label {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 0 .15rem !important;
+    margin-bottom: 0 !important;
+    font-size: .9rem;
+    font-weight: 650;
+    color: #172e4d;
+    text-align: start !important;
+}
+.cetam-support-page .cetam-support-form .col-form-label .form-label-addon {
+    margin-left: .4rem;
+}
+.cetam-support-page .cetam-support-form .felement :is(input:not([type="submit"]), select, textarea) {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 46px;
+    box-sizing: border-box;
+}
+.cetam-support-page .cetam-support-form .felement select.form-select,
+.cetam-support-page .cetam-support-form .felement select.custom-select,
+.cetam-support-page .cetam-support-form .felement select {
+    padding-right: 2.35rem !important;
+}
+.cetam-support-page .cetam-support-form textarea {
+    min-height: 9.5rem;
+    resize: vertical;
+}
+.cetam-support-page #fitem_id_subtopic.is-subtopic-hidden {
+    display: none !important;
+}
+.portal-upload-box {
+    padding: 1rem 1.1rem;
+    border: 1px dashed #b6c9e1;
+    border-radius: .85rem;
+    background: #f7faff;
+}
+.portal-upload-box .form-label {
+    font-weight: 650;
+    color: #172e4d;
+    margin-bottom: .45rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+}
+.cetam-support-page #fitem_id_submitbutton {
+    padding-top: .35rem;
+}
+.cetam-support-page #id_submitbutton {
+    min-height: 48px;
+    padding-inline: 1.75rem;
+    font-size: .96rem;
+    font-weight: 700;
+}
 @media (min-width: 768px) {
-    .cetam-support-page .cetam-support-form .mform { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .cetam-support-page .cetam-support-form .mform > :is(#fitem_id_contactname, #fitem_id_cpf, #fitem_id_contactemail, #fitem_id_topic) {
+    .cetam-support-page .cetam-support-form .mform {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cetam-support-page .cetam-support-form .mform > :is(
+        #fitem_id_contactname,
+        #fitem_id_cpf,
+        #fitem_id_contactemail,
+        #fitem_id_course,
+        #fitem_id_category,
+        #fitem_id_subtopic
+    ) {
         grid-column: auto;
     }
+}
+.portal-support-sidebar {
+    display: grid;
+    gap: 1rem;
+}
+.portal-sidebar-card {
+    padding: 1.35rem;
+    border: 1px solid #dce5f1;
+    border-radius: 1.05rem;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(16, 45, 87, .04);
+    display: grid;
+    gap: .65rem;
+    align-content: start;
+}
+.portal-sidebar-card h3 {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 750;
+    color: #102d57;
+}
+.portal-sidebar-card p {
+    color: #4b627d;
+    font-size: .92rem;
+    line-height: 1.55;
+}
+.portal-sidebar-tip {
+    background: linear-gradient(155deg, #ffffff 0%, #eef4fc 100%);
+    border-color: #c9daf0;
+}
+.portal-receipt-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-bottom: .9rem;
+    border-radius: 50%;
+    background: #e4f6ee;
+    color: #126e5b;
+    font-size: 1.35rem;
+}
+.portal-protocol-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .9rem 1.15rem;
+    border: 1px solid #c9daf0;
+    border-radius: .85rem;
+    background: #f5f9fe;
+}
+.portal-hours-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .65rem .95rem;
+    border-radius: .75rem;
+    background: #eef4fc;
+    color: #172e4d;
+    font-size: .92rem;
 }
 
 .cetam-ticket-page .cetam-ticket-kpis { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); }

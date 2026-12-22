@@ -1,0 +1,242 @@
+body.cetam-signup-page,
+.cetam-signup-page #page {
+    background: #f3f7fb;
+    color: #172e4d;
+}
+
+.cetam-signup-page #page.drawers .main-inner {
+    max-width: 76rem;
+    background: transparent;
+}
+
+.cetam-signup-page #page-header {
+    max-width: none;
+    padding-inline: 0;
+}
+
+.cetam-signup-page #region-main {
+    padding: 0;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+}
+
+.cetam-signup-page .navbar-brand {
+    font-size: 0;
+}
+
+.cetam-signup-page .navbar-brand::before {
+    content: 'Moodle EaD';
+    font-size: 1.15rem;
+    font-weight: 750;
+    color: #102d57;
+}
+
+.cetam-signup-shell {
+    max-width: 74rem;
+    margin: 0 auto 2.5rem;
+}
+
+.cetam-signup-grid {
+    display: grid;
+    gap: 1.25rem;
+    align-items: start;
+}
+
+@media (min-width: 900px) {
+    .cetam-signup-grid {
+        grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    }
+}
+
+.cetam-signup-card,
+.cetam-signup-help {
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border: 1px solid #dce5f1;
+    border-radius: 1.1rem;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(16, 45, 87, .05);
+}
+
+.cetam-signup-help {
+    background: linear-gradient(160deg, #ffffff 0%, #eef4fc 100%);
+}
+
+.cetam-signup-kicker {
+    margin: 0 0 .4rem;
+    color: #1e4b8f;
+    font-size: .78rem;
+    font-weight: 750;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.cetam-signup-card h2 {
+    margin: 0 0 .5rem;
+    color: #102d57;
+    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+    font-weight: 750;
+}
+
+.cetam-signup-lead {
+    margin: 0 0 1.35rem;
+    color: #506680;
+    font-size: .95rem;
+}
+
+#cetam-signup-form .fitem {
+    flex-direction: column;
+    margin-inline: 0;
+    margin-bottom: 1rem;
+}
+
+#cetam-signup-form .fitem > [class*="col-"] {
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 100%;
+    padding-inline: 0;
+}
+
+#cetam-signup-form .col-form-label {
+    padding-bottom: .3rem;
+    color: #172e4d;
+    font-size: .9rem;
+    font-weight: 650;
+}
+
+#cetam-signup-form .form-control,
+#cetam-signup-form .form-select {
+    width: 100%;
+    min-height: 46px;
+}
+
+#cetam-signup-form #id_submitbutton {
+    width: 100%;
+    min-height: 52px;
+    margin-top: .5rem;
+    font-size: .98rem;
+    font-weight: 700;
+}
+
+.cetam-signup-policy {
+    padding: .7rem .9rem;
+    border: 1px solid #d5e2f2;
+    border-radius: .65rem;
+    background: #f6f9fe;
+    color: #3f5877;
+    font-size: .85rem;
+    line-height: 1.5;
+}
+
+.cetam-password-toggle-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.cetam-password-toggle-wrap input {
+    padding-right: 3.1rem;
+}
+
+.cetam-password-toggle {
+    position: absolute;
+    right: .45rem;
+    min-height: 36px !important;
+    min-width: 36px;
+    padding: .3rem .55rem !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #466284 !important;
+    box-shadow: none !important;
+}
+
+.cetam-password-toggle:hover {
+    color: #102d57 !important;
+    background: #eef4fc !important;
+    transform: none !important;
+}
+
+.cetam-signup-login-link {
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e4ecf6;
+    text-align: center;
+    font-size: .94rem;
+    color: #506680;
+}
+
+.cetam-signup-login-link a {
+    font-weight: 700;
+    color: #1e4b8f;
+}
+
+.cetam-signup-legal {
+    margin: .85rem 0 0;
+    text-align: center;
+    font-size: .82rem;
+    color: #5a708a;
+}
+
+.cetam-signup-help h3 {
+    margin: 0 0 1rem;
+    font-size: 1.15rem;
+    font-weight: 750;
+    color: #102d57;
+}
+
+.cetam-signup-steps {
+    margin: 0 0 1.4rem;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: .9rem;
+}
+
+.cetam-signup-steps li {
+    line-height: 1.5;
+}
+
+.cetam-signup-steps li::marker {
+    color: #1e4b8f;
+    font-weight: 750;
+}
+
+.cetam-signup-steps strong {
+    display: block;
+    color: #172e4d;
+    margin-bottom: .15rem;
+}
+
+.cetam-signup-steps span {
+    color: #506680;
+    font-size: .9rem;
+}
+
+.cetam-signup-support-box {
+    padding: 1rem;
+    border: 1px solid #d5e2f2;
+    border-radius: .85rem;
+    background: #fff;
+}
+
+.cetam-signup-success {
+    max-width: 44rem;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.cetam-signup-success .d-flex {
+    justify-content: center;
+}
+
+.cetam-signup-badge-ok {
+    display: inline-grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    background: #e4f6ee;
+    color: #126e5b;
+    font-size: 1.5rem;
+}

@@ -1,0 +1,13 @@
+body #page-wrapper .portal-category-icon-selector{min-width:0;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:8px 0 26px!important;background:transparent!important}
+body #page-wrapper .portal-category-icon-selector legend{float:none!important;font-size:14px!important;font-weight:600!important;color:var(--portal-navy)!important;margin:0 0 7px!important;padding:0!important;border:0!important}
+body #page-wrapper .portal-category-icon-selector>p{font-size:13px;color:var(--portal-muted);margin:0 0 16px;line-height:1.6}
+.portal-category-icon-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:760px}
+body #page-wrapper .portal-category-icon-option{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:96px;padding:14px 10px;border:1px solid var(--portal-line-strong);border-radius:10px;background:white;font-size:12px;font-weight:500;color:var(--portal-ink);text-align:center;cursor:pointer;margin:0;transition:border-color .15s,background-color .15s}
+body #page-wrapper .portal-category-icon-option input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+body #page-wrapper .portal-category-icon-option:has(input:checked){border:2px solid var(--portal-green);background:var(--portal-green-soft);padding:13px 9px;color:var(--portal-green)}
+body #page-wrapper .portal-category-icon-option:hover{border-color:var(--portal-green);background:#f7fbf9}
+body #page-wrapper .portal-category-icon-option:focus-within{outline:3px solid #007f6c55;outline-offset:3px}
+.portal-category-icon-preview{display:flex;align-items:center;justify-content:center;color:var(--portal-green)}.portal-category-icon-preview svg{width:26px;height:26px}
+@media(max-width:700px){.portal-category-icon-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.portal-category-icon-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.portal-category-icon-option{transition:none!important}}

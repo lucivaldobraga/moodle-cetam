@@ -1,71 +1,323 @@
-/* Portal EaD shared interface */
-body { --portal-navy:#19355b; --portal-green:#126e5b; --portal-line:#dce6eb; font-family:"Inter","Segoe UI",Arial,sans-serif; color:#24384d; }
-body :is(h1,h2,h3,h4) { font-family:inherit; letter-spacing:-.025em; color:#173251; line-height:1.25; }
-body h1 { font-size:clamp(1.65rem,3vw,2.25rem); }
-body .btn { border-radius:.65rem; font-weight:600; line-height:1.35; padding:.65rem 1rem; min-height:44px; transition:background-color .15s,border-color .15s; }
-body .btn-primary { background:#193f68; border-color:#193f68; color:#fff; }
-body .btn-primary:hover, body .btn-primary:focus { background:#12304f; border-color:#12304f; color:#fff; }
-body .btn-outline-primary { background:#fff; border-color:#698298; color:#193f68; }
-body .btn-outline-primary:hover { background:#eaf2f7; border-color:#193f68; color:#193f68; }
-body .btn-secondary { background:#edf2f5; color:#243e54; border-color:#c8d6df; }
-body .btn:focus-visible,body a:focus-visible { outline:3px solid #278875; outline-offset:3px; }
-body :is(.form-control,.custom-select,.form-select) { border-color:#b9cbd7; border-radius:.6rem; min-height:44px; color:#24384d; background-color:#fff; }
-body :is(.form-control,.custom-select,.form-select):focus { border-color:#287c70; box-shadow:0 0 0 .18rem #287c7026; }
-body .card { border-color:var(--portal-line); border-radius:1rem; }
-body .icon { vertical-align:middle; }
-body .login-container { border-radius:1.1rem; }
-body .login-identityprovider-btn { display:flex;align-items:center;justify-content:center;gap:.7rem;background:#fff;color:#23384c;border:1px solid #b9cbd7;border-radius:.65rem;padding:.8rem;min-height:48px; }
-body .login-identityprovider-btn img { width:22px;height:22px; }
-body .login-identityprovider-btn:hover { background:#eef5f7; }
-body .login-divider { border-color:#d6e3e9; }
-.portal-workspace { max-width:1100px;margin:0 auto; }
-.cetam-class-intro,.cetam-course-tools { background:#edf6f3;border:1px solid #c6dfd6;border-radius:1rem;color:#244c44;margin-block:.5rem 1.5rem;padding:clamp(1rem,2.5vw,1.6rem); }
-.cetam-class-intro p:last-child { margin-bottom:0; }
-#cetam-class-form fieldset { background:white;border:1px solid #dce6eb;border-radius:1rem;margin-bottom:1.1rem;padding:clamp(1rem,2.5vw,1.75rem);box-shadow:0 4px 18px #18365006; }
-#cetam-class-form legend { width:auto;max-width:100%;font-size:1.12rem;font-weight:700; }
-#cetam-class-form .fcontainer { padding-top:.75rem; }
-#cetam-class-form textarea { min-height:8rem;width:100%;font-size:.95rem;line-height:1.6; }
-#cetam-class-form .fitem { margin-bottom:1.1rem; }
-#cetam-class-form .col-form-label { font-size:.9rem;font-weight:600; }
-#cetam-class-form .felement .form-control { max-width:100%; }
-#cetam-class-form #fgroup_id_buttonar { padding:1.2rem;background:#f4f8fa;border:1px solid #dce6eb;border-radius:1rem; }
-#cetam-class-form [name=suggest] { background:#e7f4ef;color:#12624e;border:1px solid #7eaf9f;box-shadow:none; }
-#cetam-class-status:not(:empty) { padding:.8rem;background:#eff5f8;border-radius:.6rem; }
-.cetam-course-tools .btn { display:inline-flex;align-items:center;gap:.4rem; }
-.portal-ebook-preview { width:100%;height:70vh;min-height:420px;border:1px solid #c9d9e2;border-radius:.8rem;background:#f3f7f9;margin:1rem 0; }
-@media(max-width:767px) {
- body .btn { white-space:normal; }
- #cetam-class-form .fitem { margin-inline:0; }
- #cetam-class-form :is(.col-md-3,.col-md-9) { padding-inline:0;max-width:100%;flex-basis:100%; }
- #cetam-class-form .fdate_time_selector { gap:.3rem; }
- #cetam-class-form #fgroup_id_buttonar .felement { gap:.65rem; }
- #cetam-class-form #fgroup_id_buttonar .btn { width:100%; }
- .portal-ebook-preview { min-height:330px; }
- .cetambi-course-tools,.cetam-course-tools .d-flex { gap:.6rem; }
+@import url("/portal-assets/design-tokens.css?v=20261210r9");
+/* Portal EaD — Design System compartilhado */
+
+
+body {
+    font-family: var(--portal-font);
+    color: var(--portal-ink);
+    -webkit-font-smoothing: antialiased;
 }
 
-.portal-section-nav {display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1.25rem;}
-.portal-section-link {padding:.65rem .9rem;border:1px solid #c6d6df;border-radius:.65rem;color:#193f68;background:#fff;font-weight:600;text-decoration:none;}
-.portal-section-link:hover {background:#edf6f3;color:#12624e;}
-#cetam-class-form fieldset {scroll-margin-top:90px;}
-
-#cetam-class-form input:is([name=fullname],[name=shortname],[name=livetitle]) {width:100%;max-width:44rem;}
-#cetam-class-form .dndupload-message {font-size:.9rem;line-height:1.45;padding:.65rem;}
-#cetam-class-form .filepicker-filelist {min-height:150px;}
-#cetam-class-form .filemanager.fm-empty .filemanager-container {min-height:150px;}
-
-/* Keep Google sign-in aligned with the other login actions. */
-body#page-login-index .login-identityprovider-btn {
- display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;
- min-height:52px;padding:.8rem 1rem;border:1px solid #849dc4;border-radius:.65rem;
- background:#fff;color:#143d76;font-family:inherit;font-size:.95rem;font-weight:700;line-height:1.35;
- text-decoration:none;box-shadow:none;white-space:normal;
+body :is(h1, h2, h3, h4) {
+    font-family: inherit;
+    letter-spacing: -.022em;
+    color: var(--portal-navy);
+    line-height: 1.25;
 }
-body#page-login-index .login-identityprovider-btn img {width:20px;height:20px;margin:0;flex:0 0 20px;}
-body#page-login-index .login-identityprovider-btn:hover {background:#edf3fc;border-color:#294f94;color:#143d76;}
-body#page-login-index .login-identityprovider-btn:focus-visible {outline:3px solid #278875;outline-offset:3px;background:#edf3fc;color:#143d76;}
-body#page-login-index .login-identityproviders {margin:1rem 0;}
 
-body#page-login-index .login-separator {margin-block:1.1rem!important;}
-body#page-login-index .login-identityproviders {margin:.75rem 0 .85rem;}
-body#page-login-index .login-identityproviders .login-identityprovider-btn {margin-bottom:0!important;}
+body h1 {
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+}
+
+/* Sistema unificado de botões */
+body .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    border-radius: var(--portal-radius-sm);
+    font-weight: 650;
+    font-size: .94rem;
+    line-height: 1.35;
+    padding: .62rem 1.2rem;
+    min-height: 44px;
+    text-decoration: none;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .14s ease;
+}
+
+body .btn.btn-sm {
+    min-height: 38px;
+    padding: .42rem .9rem;
+    font-size: .875rem;
+}
+
+body .btn.btn-icon,
+body .btn-close {
+    min-height: 0;
+    padding: .35rem;
+}
+
+body .btn-primary {
+    background: var(--portal-blue);
+    border: 1px solid var(--portal-blue);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(30, 75, 143, .18);
+}
+
+body .btn-primary:hover,
+body .btn-primary:focus {
+    background: var(--portal-blue-hover);
+    border-color: var(--portal-blue-hover);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(22, 58, 114, .24);
+}
+
+body .btn-outline-primary {
+    background: var(--portal-surface);
+    border: 1px solid #96b0d1;
+    color: var(--portal-blue);
+}
+
+body .btn-outline-primary:hover,
+body .btn-outline-primary:focus {
+    background: var(--portal-blue-soft);
+    border-color: var(--portal-blue);
+    color: var(--portal-navy);
+}
+
+body .btn-secondary {
+    background: #eaf0f8;
+    color: #203b5d;
+    border: 1px solid #cfdceb;
+}
+
+body .btn-secondary:hover,
+body .btn-secondary:focus {
+    background: #dce7f5;
+    border-color: #b4c8e0;
+    color: var(--portal-navy);
+}
+
+body .btn-link {
+    color: var(--portal-blue);
+    font-weight: 600;
+}
+
+body .btn-link:hover {
+    color: var(--portal-navy);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    body .btn:not(.btn-icon, .btn-link, :disabled):hover {
+        transform: translateY(-1px);
+    }
+    body .btn:not(.btn-icon, .btn-link, :disabled):active {
+        transform: translateY(0);
+    }
+}
+
+body .btn:focus-visible,
+body a:focus-visible,
+body summary:focus-visible {
+    outline: 3px solid var(--portal-focus);
+    outline-offset: 2px;
+}
+
+/* Campos de formulário e cartões */
+body .form-control {
+    border-color: var(--portal-line-strong);
+    border-radius: var(--portal-radius-sm);
+    min-height: 44px;
+    padding: .58rem .85rem;
+    color: var(--portal-ink);
+    background-color: var(--portal-surface);
+    transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+
+body :is(.custom-select, .form-select, select.form-control) {
+    border-color: var(--portal-line-strong);
+    border-radius: var(--portal-radius-sm);
+    min-height: 44px;
+    padding: .55rem 2.35rem .55rem .85rem !important;
+    background-position: right .7rem center !important;
+    color: var(--portal-ink);
+    background-color: var(--portal-surface);
+    transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+
+body :is(.fdate_selector, .fdate_time_selector, [data-fieldtype="date"], [data-fieldtype="date_time"], [data-fieldtype="duration"]) select {
+    width: auto !important;
+    min-width: 4.5rem;
+    padding-right: 2.25rem !important;
+}
+
+body :is(.form-control, .custom-select, .form-select):focus {
+    border-color: var(--portal-blue);
+    box-shadow: 0 0 0 .2rem rgba(30, 75, 143, .16);
+}
+
+body .card {
+    border-color: var(--portal-line);
+    border-radius: var(--portal-radius-lg);
+    box-shadow: var(--portal-shadow-sm);
+}
+
+body .icon {
+    vertical-align: middle;
+}
+
+/* Login: botão "Entrar com Google" e botão "Cadastrar" com exatamente o mesmo tamanho e peso visual */
+body#page-login-index .login-container {
+    border-radius: var(--portal-radius-lg);
+}
+
+body#page-login-index .login-identityprovider-btn,
+body#page-login-index .cetam-login-register-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    width: 100%;
+    min-height: 52px;
+    padding: .8rem 1rem;
+    border: 1.5px solid #8ea8cc;
+    border-radius: var(--portal-radius-sm);
+    background: #fff;
+    color: var(--portal-navy);
+    font-family: inherit;
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-decoration: none;
+    box-shadow: 0 1px 3px rgba(16, 45, 87, .06);
+    white-space: normal;
+    box-sizing: border-box;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .14s ease;
+}
+
+body#page-login-index .cetam-login-register-btn {
+    border-color: var(--portal-blue);
+    background: var(--portal-blue-soft);
+    color: var(--portal-navy);
+}
+
+body#page-login-index .login-identityprovider-btn img {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    flex: 0 0 20px;
+}
+
+body#page-login-index .cetam-login-register-btn .fa {
+    font-size: 1.05rem;
+    color: var(--portal-blue);
+}
+
+body#page-login-index .login-identityprovider-btn:hover {
+    background: #f2f7fd;
+    border-color: var(--portal-blue);
+    color: var(--portal-navy);
+    box-shadow: 0 4px 12px rgba(16, 45, 87, .1);
+}
+
+body#page-login-index .cetam-login-register-btn:hover {
+    background: var(--portal-blue);
+    border-color: var(--portal-blue);
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(30, 75, 143, .22);
+}
+
+body#page-login-index .cetam-login-register-btn:hover .fa {
+    color: #fff;
+}
+
+body#page-login-index .login-identityprovider-btn:focus-visible,
+body#page-login-index .cetam-login-register-btn:focus-visible {
+    outline: 3px solid var(--portal-focus);
+    outline-offset: 2px;
+}
+
+body#page-login-index .login-separator {
+    margin-block: 1rem !important;
+    color: var(--portal-muted);
+    font-size: .88rem;
+    font-weight: 600;
+}
+
+body#page-login-index .login-identityproviders {
+    margin: .65rem 0 .75rem;
+}
+
+body#page-login-index .login-identityproviders .login-identityprovider-btn {
+    margin-bottom: 0 !important;
+}
+
+/* Workspace de criação de turma, aula ao vivo e e-book */
+.portal-workspace {
+    max-width: 1060px;
+    margin: 0 auto;
+}
+
+.cetam-class-intro,
+.cetam-course-tools {
+    background: linear-gradient(125deg, #ffffff 0%, var(--portal-blue-soft) 100%);
+    border: 1px solid #c9daf0;
+    border-radius: var(--portal-radius-lg);
+    color: var(--portal-ink);
+    margin-block: .5rem 1.35rem;
+    padding: clamp(1rem, 2.4vw, 1.5rem);
+    box-shadow: var(--portal-shadow-sm);
+}
+
+.cetam-class-intro p:last-child,
+.cetam-course-tools p:last-child {
+    margin-bottom: 0;
+}
+
+.cetam-course-tools h2 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--portal-navy);
+    margin-bottom: .75rem;
+}
+
+.cetam-course-tools .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+}
+
+.portal-ebook-preview {
+    width: 100%;
+    height: 70vh;
+    min-height: 420px;
+    border: 1px solid #c9d9e2;
+    border-radius: var(--portal-radius-md);
+    background: #f3f7f9;
+    margin: 1rem 0;
+}
+
+@media (max-width: 767px) {
+    body .btn {
+        white-space: normal;
+    }
+    .portal-ebook-preview {
+        min-height: 330px;
+    }
+    .cetambi-course-tools,
+    .cetam-course-tools .d-flex {
+        gap: .6rem;
+    }
+}
+
+/* Category actions must remain a vertical menu, independent of toolbar icon styles. */
+#page-course-management .item-actions .dropdown-menu {
+ width:22rem;min-width:14rem;max-width:calc(100vw - 2rem);
+ max-height:min(70vh,36rem);overflow-y:auto;overflow-x:hidden;
+ padding:.4rem;border:1px solid #d6e2ef;border-radius:.8rem;
+ background:#fff;box-shadow:0 .5rem 1.5rem #17325124;text-align:start;
+}
+#page-course-management .item-actions .dropdown-menu .dropdown-item {
+ display:flex;width:100%;min-width:0;min-height:44px;
+ align-items:center;justify-content:flex-start;gap:.65rem;
+ padding:.65rem .75rem;border-radius:.45rem;white-space:normal;
+ text-align:start;line-height:1.4;color:#193f68;
+}
+#page-course-management .item-actions .dropdown-menu .dropdown-item .icon {
+ flex:0 0 1.1rem;width:1.1rem;margin:0;text-align:center;
+}
+#page-course-management .item-actions .dropdown-menu .menu-action-text {min-width:0;overflow-wrap:anywhere;}
+#page-course-management .item-actions .dropdown-menu .dropdown-item:hover,
+#page-course-management .item-actions .dropdown-menu .dropdown-item:focus {background:#edf4ff;color:#173f78;}
+#page-course-management .listitem:has(.dropdown-menu.show) {position:relative;z-index:5;}

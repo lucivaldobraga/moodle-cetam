@@ -23,7 +23,7 @@ if ($courseid && !isset($courses[$courseid])) {
     throw new invalid_parameter_exception('Curso indisponível');
 }
 $matches = static fn(string $text) => $search === '' || str_contains(core_text::strtolower($text), core_text::strtolower($search));
-$catalogue = require '/opt/cetam-piloto/biblioteca-acervos.php';
+$catalogue = require '/opt/portal-ead/biblioteca-acervos.php';
 $catalogue = array_filter($catalogue, static fn($entry) => $matches($entry[0] . ' ' . $entry[1]));
 $materials = [];
 if ($scope !== 'public') {
@@ -54,12 +54,12 @@ if ($scope !== 'public') {
     }
 }
 $PAGE->set_context(context_system::instance());
-$PAGE->set_url('/local/cetam-biblioteca.php', ['q' => $search, 'course' => $courseid, 'scope' => $scope]);
+$PAGE->set_url('/local/biblioteca.php', ['q' => $search, 'course' => $courseid, 'scope' => $scope]);
 $PAGE->set_pagelayout('standard');
 $PAGE->set_title('Biblioteca');
 $PAGE->set_heading('Biblioteca');
 $PAGE->add_body_class('cetam-service-page');
-$PAGE->requires->css(new moodle_url('/cetam-assets/servicos.css?v=2'));
+$PAGE->requires->css(new moodle_url('/portal-assets/servicos.css?v=12'));
 echo $OUTPUT->header();
 echo html_writer::start_div('cetam-service');
 echo html_writer::div(html_writer::span(html_writer::span('', 'fa fa-book', ['aria-hidden' => 'true']), 'cetam-service-hero-icon')
@@ -71,7 +71,7 @@ echo html_writer::div(html_writer::span(html_writer::span('', 'fa fa-book', ['ar
     'cetam-service-hero cetam-service-hero-with-icon');
 echo html_writer::start_tag('nav', ['class' => 'cetam-library-tabs', 'aria-label' => 'Coleções da biblioteca']);
 foreach (['materials' => 'Materiais dos meus cursos', 'public' => 'Acervos públicos', 'all' => 'Todos os materiais'] as $key => $label) {
-    echo html_writer::link(new moodle_url('/local/cetam-biblioteca.php', ['scope' => $key, 'q' => $search,
+    echo html_writer::link(new moodle_url('/local/biblioteca.php', ['scope' => $key, 'q' => $search,
         'course' => $key === 'public' ? 0 : $courseid]), $label, ['aria-current' => $scope === $key ? 'page' : null]);
 }
 echo html_writer::end_tag('nav');
@@ -88,7 +88,7 @@ echo html_writer::div(html_writer::tag('label', 'Curso', ['for' => 'library-cour
         'disabled' => $scope === 'public' ? true : null]));
 echo html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'scope', 'value' => $scope]);
 echo html_writer::tag('button', 'Buscar', ['type' => 'submit', 'class' => 'btn btn-primary']);
-echo html_writer::link(new moodle_url('/local/cetam-biblioteca.php'), 'Limpar filtros', ['class' => 'btn btn-link']);
+echo html_writer::link(new moodle_url('/local/biblioteca.php'), 'Limpar filtros', ['class' => 'btn btn-link']);
 echo html_writer::end_tag('form');
 if ($scope !== 'public') {
     echo html_writer::start_tag('section', ['class' => 'cetam-service-section']);

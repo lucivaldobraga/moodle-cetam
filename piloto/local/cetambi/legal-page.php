@@ -23,10 +23,10 @@ function local_cetambi_legal_page(string $document): void {
     header('Cache-Control: private, no-store');
     header('X-Content-Type-Options: nosniff');
     header('X-Robots-Tag: ' . ($published ? 'index,follow' : 'noindex,nofollow'));
-    $assets = new moodle_url('/cetam-assets');
+    $assets = new moodle_url('/portal-assets');
     $home = new moodle_url('/');
-    $privacy = new moodle_url('/local/cetambi/privacidade.php');
-    $terms = new moodle_url('/local/cetambi/termos.php');
+    $privacy = new moodle_url('/local/portal/privacidade.php');
+    $terms = new moodle_url('/local/portal/termos.php');
     ?>
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

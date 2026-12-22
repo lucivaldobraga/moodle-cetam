@@ -26,22 +26,42 @@ set_config('brandcolor', '#294d94', 'theme_boost');
 set_config('scss', file_get_contents(__DIR__ . '/visual.scss') . "\n" . file_get_contents(__DIR__ . '/login.scss') . "\n" . file_get_contents(__DIR__ . '/refino.scss'), 'theme_boost');
 set_config('lang', 'pt_br');
 set_config('langmenu', 0);
+$enabledauth = array_filter(explode(',', (string) get_config('core', 'auth')));
+if (!in_array('email', $enabledauth, true)) {
+    $enabledauth[] = 'email';
+    set_config('auth', implode(',', array_unique($enabledauth)));
+}
+set_config('registerauth', 'email');
+set_config('authpreventaccountcreation', 0);
+
+$signupurl = (new moodle_url('/login/signup.php'))->out_as_local_url(false);
+$forgoturl = (new moodle_url('/login/forgot_password.php'))->out_as_local_url(false);
+$supporturl = (new moodle_url('/local/suporte.php'))->out_as_local_url(false);
+
+$registercta = html_writer::div(
+    html_writer::link(
+        $signupurl,
+        html_writer::span('', 'fa fa-user-plus', ['aria-hidden' => 'true'])
+        . html_writer::span('Cadastrar'),
+        ['class' => 'cetam-login-register-btn']
+    ),
+    'cetam-login-register-wrap'
+);
+
 $loginactions = [
-    ['Primeiro acesso', 'https://www.youtube.com/watch?v=-375vISJwN8', 'fa-compass nomediaplugin'],
-    ['Esqueci a senha', new moodle_url('/login/forgot_password.php'), 'fa-key'],
-    ['Obter Suporte', new moodle_url('/local/cetam-suporte.php'), 'fa-life-ring'],
+    ['Esqueci a senha', $forgoturl, 'fa-key'],
+    ['Obter Suporte', $supporturl, 'fa-life-ring'],
 ];
 $loginhelp = html_writer::start_div('cetam-login-actions', ['role' => 'navigation', 'aria-label' => 'Ajuda para acessar']);
 foreach ($loginactions as [$label, $href, $icon]) {
-    $class = 'cetam-login-action' . ($label === 'Primeiro acesso' ? ' nomediaplugin' : '');
     $loginhelp .= html_writer::link($href, html_writer::span('', 'fa ' . $icon, ['aria-hidden' => 'true'])
-        . html_writer::span(s($label)), ['class' => $class]);
+        . html_writer::span(s($label)), ['class' => 'cetam-login-action']);
 }
 $loginhelp .= html_writer::end_div();
 set_config('auth_instructions', '<div class="cetam-welcome">'
     . '<div class="cetam-login-story"><p class="cetam-login-kicker">Educação a distância</p>'
     . '<h2>Aprenda no seu ritmo</h2><p>Acesse seus cursos, acompanhe seu progresso e encontre seus certificados.</p></div>'
-    . $loginhelp . '</div>');
+    . $registercta . $loginhelp . '</div>');
 set_config('protectusernames', 1);
 
 $langdir = $CFG->dataroot . '/lang/pt_br_local';
@@ -78,7 +98,7 @@ if ((!is_file($langfile) || file_get_contents($langfile) !== $languagephp)
 }
 get_string_manager()->reset_caches();
 set_config('smtphosts', 'correio:1025');
-set_config('noreplyaddress', 'nao-responda@cetam-piloto.test');
+set_config('noreplyaddress', 'naoresponda@moodleead.com.br');
 set_config('custommenuitems', '');
 set_config('rememberusername', 0);
 require __DIR__ . '/aplicar-acessibilidade.php';
@@ -183,7 +203,7 @@ foreach (array_filter([$course, $advanced]) as $tutorcourse) {
         'section' => 1,
         'name' => $name,
         'intro' => '<p>Tire uma dúvida sobre o material da aula.</p>',
-        'externalurl' => (new moodle_url('/local/cetam-tutor.php', ['id' => $tutorcourse->id]))->out(false),
+        'externalurl' => (new moodle_url('/local/tutor.php', ['id' => $tutorcourse->id]))->out(false),
         'display' => RESOURCELIB_DISPLAY_OPEN,
     ]);
 }

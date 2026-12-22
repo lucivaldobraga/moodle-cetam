@@ -1,6 +1,6 @@
 <?php
 require '/var/www/html/config.php';
-require_once '/opt/cetam-piloto/tutor-fontes.php';
+require_once '/opt/portal-ead/tutor-fontes.php';
 
 use core_ai\aiactions\generate_text;
 use core_ai\manager;
@@ -11,7 +11,7 @@ require_capability('mod/page:view', context_course::instance($course->id));
 
 $context = context_course::instance($course->id);
 $PAGE->set_context($context);
-$PAGE->set_url('/local/cetam-tutor.php', ['id' => $course->id]);
+$PAGE->set_url('/local/tutor.php', ['id' => $course->id]);
 $PAGE->set_title('Tutor de estudos');
 $PAGE->set_heading($course->fullname);
 $settingskey = 'curso_' . $course->id;
@@ -22,16 +22,16 @@ $settings = (json_decode(get_config('local_cetamtutor', $settingskey) ?: '{}', t
 ];
 $canmanage = has_capability('moodle/course:manageactivities', $context);
 if (optional_param('ajustes', 0, PARAM_BOOL)) {
-    require '/opt/cetam-piloto/tutor-ajustes.php';
+    require '/opt/portal-ead/tutor-ajustes.php';
     exit;
 }
 if (optional_param('fontes', 0, PARAM_BOOL)) {
-    require '/opt/cetam-piloto/tutor-gerenciar.php';
+    require '/opt/portal-ead/tutor-gerenciar.php';
     exit;
 }
 
-$PAGE->requires->css(new moodle_url('/cetam-assets/tutor.css?v=2'));
-$PAGE->requires->js(new moodle_url('/cetam-assets/tutor.js?v=1'));
+$PAGE->requires->css(new moodle_url('/portal-assets/tutor.css?v=3'));
+$PAGE->requires->js(new moodle_url('/portal-assets/tutor.js?v=1'));
 $manager = \core\di::get(manager::class);
 $providerready = !empty($manager->get_providers_for_actions([generate_text::class], true)[generate_text::class]);
 $enabled = $settings['enabled'] && $providerready;
@@ -106,7 +106,7 @@ if (!$fragment) {
 echo $OUTPUT->header();
 echo html_writer::start_div('cetam-tutor');
 echo html_writer::div(html_writer::span('', 'cetam-tutor-icon', ['aria-hidden' => 'true'])
-    . html_writer::div(html_writer::div('ASSISTENTE DE ESTUDOS · CETAM', 'cetam-tutor-kicker')
+    . html_writer::div(html_writer::div('ASSISTENTE DE ESTUDOS · PORTAL EAD', 'cetam-tutor-kicker')
         . $OUTPUT->heading(format_string($course->fullname), 2)
         . html_writer::tag('p', 'Olá, ' . s($USER->firstname) . '! Tire suas dúvidas com apoio nos materiais deste curso.')
         . html_writer::tag('small', 'Cada pergunta é processada separadamente.')),

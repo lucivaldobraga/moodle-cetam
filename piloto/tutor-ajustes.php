@@ -4,7 +4,7 @@ require_capability('moodle/course:manageactivities', $context);
 $back = $PAGE->url;
 $PAGE->set_url(new moodle_url($back, ['ajustes' => 1]));
 $PAGE->set_title('Configurações do assistente');
-$PAGE->requires->css(new moodle_url('/cetam-assets/tutor.css?v=1'));
+$PAGE->requires->css(new moodle_url('/portal-assets/tutor.css?v=3'));
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     require_sesskey();

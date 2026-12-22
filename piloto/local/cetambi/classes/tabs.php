@@ -6,14 +6,14 @@ use moodle_url;
 
 final class tabs {
     public const LABELS = ['general' => 'Geral', 'accesses' => 'Acessos', 'engagement' => 'Engajamento',
-        'courses' => 'Cursos', 'security' => 'Segurança', 'passwords' => 'Recuperação de senhas', 'devices' => 'Dispositivos'];
-    public const PRIVATE = ['security', 'passwords', 'devices'];
+        'courses' => 'Cursos', 'security' => 'Segurança', 'passwords' => 'Recuperação de senhas', 'devices' => 'Dispositivos', 'operations'=>'Atendimento e serviços','teachers'=>'Docentes e IA'];
+    public const PRIVATE = ['security', 'passwords', 'devices','operations','teachers'];
     public const STATUS = ['all' => 'Todos os status', 'active' => 'Ativos', 'future' => 'Não iniciados',
         'ended' => 'Encerrados', 'hidden' => 'Ocultos'];
 
     public static function navigation(string $tab, array $params, bool $site): string {
         $icons = ['general' => 'fa-home', 'accesses' => 'fa-users', 'engagement' => 'fa-line-chart',
-            'courses' => 'fa-graduation-cap', 'security' => 'fa-shield', 'passwords' => 'fa-key', 'devices' => 'fa-mobile'];
+            'courses' => 'fa-graduation-cap', 'security' => 'fa-shield', 'passwords' => 'fa-key', 'devices' => 'fa-mobile', 'operations'=>'fa-inbox','teachers'=>'fa-graduation-cap'];
         $out = html::start_tag('nav', ['class' => 'cetam-bi-tabs', 'aria-label' => 'Áreas do BI Acadêmico']);
         foreach (self::LABELS as $key => $label) {
             if (!$site && in_array($key, self::PRIVATE, true)) {
@@ -27,7 +27,7 @@ final class tabs {
             if ($key === $tab) {
                 $attrs['aria-current'] = 'page';
             }
-            $out .= html::link(new moodle_url('/local/cetambi/dashboard.php', $linkparams),
+            $out .= html::link(new moodle_url('/local/portal/dashboard.php', $linkparams),
                 html::span('', 'fa ' . $icons[$key], ['aria-hidden' => 'true']) . s($label), $attrs);
         }
         return $out . html::end_tag('nav');
@@ -138,6 +138,8 @@ final class tabs {
             'general' => self::general($courses, $total, $params),
             'engagement' => self::engagement($courses, $total, $params),
             'courses' => self::courses($courses, $summaries, $total, $params),
+            'teachers' => teacher_analytics::render($courses,(int)$params['period']),
+            'operations' => operations::render((int)$params['period']),
             'security' => self::security(), 'passwords' => self::passwords(), 'devices' => self::devices($params['period']),
             default => '',
         };
@@ -178,6 +180,38 @@ final class tabs {
         }
         $out .= html::div(html::tag('h2', 'Usuários com atividade recente') . self::table(['Janela', 'Usuários distintos'], $rows, 'Atividade recente'), 'cetam-bi-chart');
         $out .= html::end_div();
+
+        // Funil visual de percurso acadêmico
+        $tot = max(1, (int) $total['total']);
+        $participated = max(0, (int) $total['accessed'] - (int) $total['access_no_activity']);
+        $certified = max(0, (int) $total['completed'] - (int) $total['completed_no_certificate']);
+        $funnelSteps = [
+            ['Matrículas ativas no recorte', (int) $total['total'], 100, '#1e4b8f'],
+            ['Acessaram a plataforma', (int) $total['accessed'], round(100 * $total['accessed'] / $tot, 1), '#2962b8'],
+            ['Realizaram atividades avaliativas', $participated, round(100 * $participated / $tot, 1), '#17657b'],
+            ['Concluíram o curso', (int) $total['completed'], round(100 * $total['completed'] / $tot, 1), '#126e5b'],
+            ['Certificado emitido', $certified, round(100 * $certified / $tot, 1), '#20835e'],
+        ];
+        $funnelHtml = html::tag('h2', 'Funil de percurso e certificação dos estudantes');
+        $funnelHtml .= html::start_div('cetam-bi-funnel');
+        foreach ($funnelSteps as [$flabel, $fcount, $fpct, $fcolor]) {
+            $pct = $total['total'] ? $fpct : 0;
+            $funnelHtml .= html::div(
+                html::div(
+                    html::tag('span', s($flabel), ['class' => 'fw-semibold'])
+                    . html::tag('strong', number_format($fcount, 0, ',', '.') . ' (' . number_format((float) $pct, 1, ',', '.') . '%)'),
+                    'cetam-bi-funnel-meta'
+                )
+                . html::div(
+                    html::tag('span', '', ['style' => 'width:' . min(100, max(2, (float) $pct)) . '%;background:' . $fcolor]),
+                    'cetam-bi-funnel-track'
+                ),
+                'cetam-bi-funnel-row'
+            );
+        }
+        $funnelHtml .= html::end_div();
+        $out .= html::div($funnelHtml, 'cetam-bi-chart');
+
         return $out . html::tag('p', 'Atividade por hora conta eventos web nos cursos selecionados. Tempo médio é uma estimativa: '
             . 'intervalos de até 20 minutos entre eventos formam uma sessão; intervalos maiores iniciam outra. '
             . 'Não mede atenção nem tempo exato assistindo a vídeos. O período escolhido limita essa estimativa.', ['class' => 'cetam-bi-method']);
@@ -195,7 +229,7 @@ final class tabs {
         $out .= self::chart('Acessos por mês · últimos 12 meses', analytics::timeline($courses, 'month', 12, '\\core\\event\\course_viewed'), 'line', 'Aberturas de curso');
         $out .= html::tag('p', 'O gráfico mensal mostra uma janela fixa de 12 meses. Os KPIs e a classificação abaixo usam o período escolhido. '
             . 'Risco de desistência é um sinal para acompanhamento, não uma previsão nem confirmação de evasão.', ['class' => 'cetam-bi-method']);
-        $out .= html::link(new moodle_url('/local/cetambi/dashboard.php', array_replace($params, ['tab' => 'accesses', 'group' => 'inactive'])),
+        $out .= html::link(new moodle_url('/local/portal/dashboard.php', array_replace($params, ['tab' => 'accesses', 'group' => 'inactive'])),
             'Ver estudantes que precisam de acompanhamento', ['class' => 'btn btn-primary']);
         $rows = [];
         foreach (array_slice($ranking, 0, 10) as $r) {
@@ -231,7 +265,8 @@ final class tabs {
         foreach (array_slice($summaries, $page * 25, 25) as $summary) {
             $course = $summary['course'];
             $context = \context_course::instance($course->id);
-            $actions = html::link(new moodle_url('/local/cetambi/dashboard.php', ['tab' => 'accesses', 'course' => $course->id]), 'Relatório do curso', ['class' => 'btn btn-sm btn-outline-primary'])
+            $actions = html::link(new moodle_url('/local/portal/dashboard.php', ['tab' => 'accesses', 'course' => $course->id]), 'Relatório do curso', ['class' => 'btn btn-sm btn-outline-primary'])
+                . html::link(new moodle_url('/local/portal/presenca-aula.php', ['id' => $course->id]), 'Lista de presença', ['class' => 'btn btn-sm btn-outline-primary'])
                 . html::link(new moodle_url('/course/view.php', ['id' => $course->id]), 'Visualizar o curso', ['class' => 'btn btn-sm btn-outline-primary']);
             if (has_capability('moodle/course:update', $context)) {
                 $actions .= html::link(new moodle_url('/course/edit.php', ['id' => $course->id]), 'Configurações do curso', ['class' => 'btn btn-sm btn-outline-primary']);
@@ -243,7 +278,7 @@ final class tabs {
         global $OUTPUT;
         return $out . html::div(html::tag('h2', 'Catálogo de cursos')
             . self::table(['Curso', 'Nome breve', 'Inscritos', 'Status', 'Início', 'Término', 'Ações'], $rows, 'Catálogo de cursos')
-            . $OUTPUT->paging_bar(count($summaries), $page, 25, new moodle_url('/local/cetambi/dashboard.php', $params)), 'cetam-bi-section');
+            . $OUTPUT->paging_bar(count($summaries), $page, 25, new moodle_url('/local/portal/dashboard.php', $params)), 'cetam-bi-section');
     }
 
     private static function security(): string {

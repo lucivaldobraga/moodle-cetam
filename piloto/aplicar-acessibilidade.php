@@ -5,8 +5,9 @@ if (!defined('MOODLE_INTERNAL')) {
 }
 
 $accessibilityparts = [
-    'additionalhtmlhead' => '<link rel="stylesheet" href="' . (new moodle_url('/cetam-assets/acessibilidade.css', ['v' => 4]))->out() . '">'
-        . '<script defer src="' . (new moodle_url('/cetam-assets/acessibilidade.js', ['v' => 4]))->out() . '"></script>',
+    'additionalhtmlhead' => '<link rel="stylesheet" href="' . (new moodle_url('/portal-assets/portal-design.css', ['v' => 5]))->out() . '">'
+        . '<link rel="stylesheet" href="' . (new moodle_url('/portal-assets/acessibilidade.css', ['v' => 6]))->out() . '">'
+        . '<script defer src="' . (new moodle_url('/portal-assets/acessibilidade.js', ['v' => 4]))->out() . '"></script>',
     'additionalhtmltopofbody' => file_get_contents(__DIR__ . '/acessibilidade.html'),
 ];
 $accessibilitymarker = '~\n?<!-- cetam-a11y:start -->.*?<!-- cetam-a11y:end -->~s';

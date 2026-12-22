@@ -1,0 +1,460 @@
+@import url("/portal-assets/design-tokens.css?v=20261210r9");
+/* Portal EaD — refined shared visual language: CETAM navy, emerald teal, and elevated neutral surfaces. */
+
+body {
+  font-family: var(--portal-font) !important;
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--portal-ink);
+  background-color: var(--portal-bg) !important;
+}
+
+:is(h1, h2, h3, h4, h5, h6) {
+  font-family: inherit !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em;
+  line-height: 1.24;
+  color: var(--portal-navy);
+}
+
+#page-header h1 {
+  font-size: clamp(26px, 3vw, 34px) !important;
+}
+
+h2 { font-size: 22px; }
+h3 { font-size: 18px; }
+a { color: #1d5771; text-underline-offset: 3px; }
+a:hover { color: var(--portal-green); }
+
+:is(.btn, input, select, textarea, .form-control, .form-select) {
+  font-family: inherit !important;
+  font-size: 14px;
+}
+
+.btn {
+  border-radius: var(--portal-radius-sm) !important;
+  min-height: 42px;
+  padding: 10px 18px;
+  font-weight: 600 !important;
+  line-height: 1.38;
+  text-decoration: none;
+  white-space: normal;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #1b3261 0%, var(--portal-navy) 100%) !important;
+  border-color: var(--portal-navy) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(20, 35, 71, 0.18) !important;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(180deg, #24427c 0%, #1a305d 100%) !important;
+  border-color: #24427c !important;
+  box-shadow: 0 4px 14px rgba(20, 35, 71, 0.24) !important;
+}
+
+:is(.btn-outline-primary, .btn-secondary) {
+  background: #fff !important;
+  border: 1px solid var(--portal-line-strong) !important;
+  color: var(--portal-navy) !important;
+  box-shadow: var(--portal-shadow-xs) !important;
+}
+
+:is(.btn-outline-primary, .btn-secondary):hover {
+  background: var(--portal-green-soft) !important;
+  border-color: #97c7b5 !important;
+  color: var(--portal-navy) !important;
+}
+
+.btn-link {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  min-height: auto;
+}
+
+:is(.form-control, .form-select, select.custom-select) {
+  border-color: var(--portal-line-strong) !important;
+  border-radius: var(--portal-radius-sm) !important;
+  min-height: 44px;
+  background-color: #fff;
+  color: var(--portal-ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+:is(input, textarea, select, .btn, a, summary):focus-visible {
+  outline: 3px solid var(--portal-focus) !important;
+  outline-offset: 2px;
+  box-shadow: none !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--portal-green) !important;
+  box-shadow: 0 0 0 3px rgba(0, 127, 108, 0.15) !important;
+}
+
+.form-label, .col-form-label { font-weight: 600; color: var(--portal-ink); }
+.form-text, .text-body-secondary { color: var(--portal-muted) !important; }
+.form-required, .text-danger { color: var(--portal-danger); }
+
+.navbar {
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--portal-line) !important;
+  box-shadow: 0 1px 8px rgba(20, 35, 71, 0.04) !important;
+}
+
+.navbar .nav-link {
+  font-size: 14px !important;
+  font-weight: 550 !important;
+  border-radius: 8px;
+}
+
+.navbar .nav-link.active {
+  background: var(--portal-green-soft) !important;
+  color: var(--portal-navy) !important;
+}
+
+.cetam-service,
+.portal-workspace,
+.portal-sector-workspace {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+.cetam-service-hero,
+.cetam-class-intro,
+.cetam-flow-header {
+  background: linear-gradient(135deg, #ffffff 0%, #f1f7f5 100%) !important;
+  border: 1px solid var(--portal-line) !important;
+  border-radius: var(--portal-radius-lg) !important;
+  box-shadow: var(--portal-shadow-sm) !important;
+  padding: clamp(20px, 2.5vw, 28px) !important;
+  margin-bottom: 24px !important;
+  gap: 16px !important;
+}
+
+.cetam-service-hero-icon {
+  background: linear-gradient(135deg, var(--portal-navy), var(--portal-green)) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 16px rgba(20, 35, 71, 0.16) !important;
+}
+
+.cetam-service-eyebrow,
+.cetam-flow-kicker {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--portal-green-soft);
+  color: var(--portal-green) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.cetam-service-hero h2 { font-size: clamp(22px, 2.6vw, 28px) !important; }
+.cetam-service-hero p,
+.cetam-flow-header p { color: var(--portal-muted); font-size: 15px; max-width: 70ch; }
+.cetam-support-actions { gap: 10px; align-items: center; }
+
+.cetam-service-section,
+.portal-panel {
+  background: #fff;
+  border: 1px solid var(--portal-line) !important;
+  border-radius: var(--portal-radius-lg) !important;
+  padding: clamp(20px, 2.4vw, 28px);
+  box-shadow: var(--portal-shadow-sm) !important;
+  margin-block: 24px;
+}
+
+.cetam-service-card,
+.cetam-bi-action {
+  background: #fff !important;
+  border: 1px solid var(--portal-line) !important;
+  border-radius: var(--portal-radius-md) !important;
+  box-shadow: var(--portal-shadow-xs) !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.cetam-service-card:hover {
+  border-color: #a9cfc0 !important;
+  box-shadow: var(--portal-shadow-hover) !important;
+  transform: translateY(-2px);
+}
+
+.cetam-service-icon {
+  background: var(--portal-green-soft) !important;
+  color: var(--portal-green) !important;
+  box-shadow: none !important;
+  border-radius: 12px !important;
+}
+
+.cetam-ticket-kpis,
+.cetam-bi-kpis {
+  gap: 14px !important;
+}
+
+.cetam-ticket-kpi,
+.cetam-bi-kpi {
+  background: #fff !important;
+  border: 1px solid var(--portal-line) !important;
+  border-radius: var(--portal-radius-md) !important;
+  box-shadow: var(--portal-shadow-xs) !important;
+}
+
+.cetam-ticket-kpi dt,
+.cetam-bi-kpi-heading { color: var(--portal-muted) !important; font-weight: 600 !important; }
+.cetam-ticket-kpi dd,
+.cetam-bi-kpi-value { color: var(--portal-navy) !important; }
+.cetam-bi-kpi-icon { background: var(--portal-green-soft) !important; color: var(--portal-green) !important; }
+
+.cetam-ticket-filters {
+  padding: 18px;
+  background: var(--portal-surface-alt);
+  border: 1px solid var(--portal-line);
+  border-radius: var(--portal-radius-md);
+  gap: 14px !important;
+}
+
+.cetam-ticket-filters label { font-size: 13px !important; }
+.cetam-ticket-filters :is(.form-control, .form-select) { width: 100% !important; }
+
+:is(.cetam-service, .portal-sector-workspace, .cetam-bi-page) table {
+  font-size: 14px !important;
+  border-color: var(--portal-line) !important;
+}
+
+:is(.cetam-service, .portal-sector-workspace, .cetam-bi-page) th {
+  background: #f5f8fc !important;
+  color: #4b5c73 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 13px 14px !important;
+}
+
+:is(.cetam-service, .portal-sector-workspace, .cetam-bi-page) td {
+  padding: 14px !important;
+  border-color: var(--portal-line) !important;
+  vertical-align: middle;
+}
+
+.portal-page-intro,
+.portal-page-description { color: var(--portal-muted); margin-bottom: 24px; }
+.portal-page-intro { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.portal-page-intro p { margin: 0; max-width: 65ch; }
+.portal-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
+.portal-section-heading h2 { margin: 0; }
+
+.portal-sector-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.portal-stat {
+  padding: 20px 24px;
+  border: 1px solid var(--portal-line);
+  background: #fff;
+  border-radius: var(--portal-radius-md);
+  box-shadow: var(--portal-shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.portal-stat span { color: var(--portal-muted); font-size: 13px; font-weight: 600; }
+.portal-stat strong { font-size: 28px; color: var(--portal-navy); line-height: 1.15; }
+
+.portal-support-layout { display: grid !important; grid-template-columns: minmax(0, 1fr) 280px !important; gap: 28px !important; align-items: start; }
+.portal-support-sidebar { display: grid; gap: 16px; }
+.portal-sidebar-card { padding: 20px !important; }
+.portal-sidebar-card h3 { font-size: 16px !important; }
+.portal-sidebar-card p { font-size: 14px !important; }
+.portal-sidebar-tip { background: var(--portal-green-soft) !important; border: 1px solid var(--portal-green-line) !important; padding: 18px !important; }
+.portal-upload-box { padding: 16px !important; background: #f8fafd !important; border: 1.5px dashed #bfd0e2 !important; border-radius: var(--portal-radius-sm) !important; }
+
+#portal-support-form .fitem { margin-bottom: 20px !important; }
+#portal-support-form .fitem .col-form-label { padding-bottom: 7px; }
+#portal-support-form .fdescription { display: none; }
+#portal-support-form fieldset { border: 0 !important; background: transparent !important; padding: 0 !important; }
+#portal-support-form legend { font-size: 18px !important; margin-bottom: 16px; }
+#portal-support-form .fitem:has([name="submitbutton"]) { margin-top: 28px !important; }
+#portal-support-form .fitem :is(.col-md-3, .col-md-9) { width: 100%; max-width: 100%; flex: 0 0 100%; }
+
+.cetam-certificates-page .cetam-certificate-empty {
+  background: #fff !important;
+  border: 1px solid var(--portal-line) !important;
+  border-radius: var(--portal-radius-lg) !important;
+  box-shadow: var(--portal-shadow-sm) !important;
+  padding: 44px 24px !important;
+  max-width: none !important;
+  text-align: center;
+}
+.cetam-certificate-empty h2 { font-size: 22px !important; }
+.cetam-certificate-card { padding: 24px !important; }
+
+/* Workflow forms: keep step navigation sticky and accessible during scroll! */
+.cetam-workflow-form fieldset {
+  background: #fff !important;
+  border: 1px solid var(--portal-line) !important;
+  box-shadow: var(--portal-shadow-sm) !important;
+  border-radius: var(--portal-radius-lg) !important;
+  margin-bottom: 20px !important;
+}
+.cetam-workflow-form legend { font-size: 20px !important; }
+
+.portal-section-nav {
+  position: sticky !important;
+  top: 66px;
+  z-index: 25;
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--portal-line) !important;
+  border-radius: var(--portal-radius-md) !important;
+  box-shadow: var(--portal-shadow-md) !important;
+}
+
+.portal-section-link {
+  background: #f3f6fb !important;
+  color: var(--portal-muted) !important;
+  border-radius: 9px !important;
+}
+
+.portal-section-link:hover {
+  background: var(--portal-green-soft) !important;
+  color: var(--portal-navy) !important;
+}
+
+.portal-section-link.is-active {
+  background: var(--portal-navy) !important;
+  color: #fff !important;
+  box-shadow: 0 3px 10px rgba(20, 35, 71, 0.2);
+}
+
+.portal-step-num {
+  background: #e1e8f2 !important;
+  color: var(--portal-navy) !important;
+}
+
+.portal-section-link.is-active .portal-step-num {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #fff !important;
+}
+
+.cetam-model-preview { background: #f5f9fc !important; border-color: var(--portal-line) !important; }
+.cetam-model-preview :is(span, .badge) { background: #fff !important; border-color: var(--portal-line) !important; color: var(--portal-navy) !important; }
+
+.cetam-workflow-form #fitem_id_submitbutton {
+  position: sticky !important;
+  bottom: 12px !important;
+  z-index: 18;
+  padding: 16px 20px !important;
+  margin: 16px 0 0 !important;
+  border: 1px solid var(--portal-line) !important;
+  border-radius: var(--portal-radius-md) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--portal-shadow-md) !important;
+}
+.cetam-workflow-form #fitem_id_submitbutton .col-form-label { display: none !important; }
+.cetam-workflow-form #fitem_id_submitbutton [type="submit"] { min-width: 210px; }
+
+.portal-team-access { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--portal-line); font-size: 14px; }
+.portal-team-access summary { cursor: pointer; color: var(--portal-muted); font-weight: 600; }
+.portal-team-access nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; }
+.portal-team-access a { color: var(--portal-navy); font-size: 13px; text-decoration: none; }
+.portal-team-access a:hover { text-decoration: underline; }
+
+#page-login-index .login-container { box-shadow: none !important; border: 1px solid var(--portal-line) !important; border-radius: 12px !important; }
+#page-login-index .loginform { background: #fff !important; }
+#page-login-index .login-heading { font-size: 25px !important; }
+.login-container .login-identityproviders .btn { background: #fff !important; color: var(--portal-ink) !important; border-color: #cbd2dc !important; }
+
+.cetam-signup-shell { max-width: 720px !important; }
+.cetam-signup-shell :is(.cetam-signup-panel, .cetam-signup-card) { box-shadow: var(--portal-shadow-sm) !important; border-color: var(--portal-line) !important; }
+
+.mform #fgroup_id_buttonar { position: static !important; inset: auto !important; width: auto !important; transform: none !important; background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 16px 0 !important; }
+.portal-text-action { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.portal-ops-note { padding: 16px; border-left: 3px solid var(--portal-green); background: var(--portal-green-soft); color: #365063; border-radius: 0 10px 10px 0; }
+.portal-form-section-title { font-size: 17px !important; margin: 24px 0 18px !important; padding-bottom: 12px; border-bottom: 1px solid #edf0f4; }
+
+.cetam-bi-eyebrow { display: none !important; }
+.cetam-bi-funnel-track { background: #e8eef4 !important; }
+.cetam-bi-funnel-track span { background: linear-gradient(90deg, var(--portal-navy), var(--portal-green)) !important; }
+
+/* Ticket overview: centered labels and values, restrained status accents. */
+.cetam-service .cetam-ticket-kpis .cetam-ticket-kpi {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 20px 14px !important;
+  min-height: 122px !important;
+  border: 1px solid var(--kpi-line, #dce4ed) !important;
+  border-top: 3px solid var(--kpi-color, #2b4e84) !important;
+  background: var(--kpi-bg, #ffffff) !important;
+  box-shadow: var(--portal-shadow-xs) !important;
+}
+
+.cetam-service .cetam-ticket-kpis .cetam-ticket-kpi dt {
+  width: 100%;
+  text-align: center !important;
+  margin: 0 0 8px !important;
+  font-size: 13px !important;
+  color: #526073 !important;
+}
+
+.cetam-service .cetam-ticket-kpis .cetam-ticket-kpi dd {
+  width: 100%;
+  text-align: center !important;
+  margin: 0 !important;
+  font-variant-numeric: tabular-nums;
+  color: var(--kpi-color, #2b4e84) !important;
+}
+
+.cetam-service .cetam-ticket-kpis .cetam-ticket-kpi .cetam-ticket-kpi-note {
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  color: var(--portal-muted) !important;
+  margin-top: 6px !important;
+}
+
+.cetam-ticket-kpi--open { --kpi-color: #1f3b6f; --kpi-bg: #f6f9fe; --kpi-line: #d6e1f2; }
+.cetam-ticket-kpi--newtickets { --kpi-color: #2659b5; --kpi-bg: #f3f7ff; --kpi-line: #d7e3fa; }
+.cetam-ticket-kpi--inprogress { --kpi-color: #9a630d; --kpi-bg: #fffaf0; --kpi-line: #f1e1be; }
+.cetam-ticket-kpi--resolved { --kpi-color: #007864; --kpi-bg: #f0faf6; --kpi-line: #cbe7dc; }
+.cetam-ticket-kpi--response { --kpi-color: #465b75; --kpi-bg: #f5f7fa; --kpi-line: #dce3ec; }
+
+@media (max-width: 767px) {
+  body { font-size: 15px; }
+  .portal-support-layout { grid-template-columns: 1fr !important; gap: 16px !important; }
+  .portal-support-sidebar { grid-template-columns: 1fr !important; }
+  .cetam-service-section, .portal-panel { padding: 20px !important; margin-block: 18px; }
+  .portal-page-intro, .portal-section-heading { align-items: flex-start; flex-direction: column; }
+  .portal-sector-summary { grid-template-columns: 1fr; gap: 10px; }
+  .portal-stat { padding: 16px 14px; }
+  .portal-stat span { font-size: 12px; }
+  .portal-stat strong { font-size: 23px; }
+  .cetam-workflow-form #fitem_id_submitbutton { position: static !important; }
+  .cetam-workflow-form #fitem_id_submitbutton .btn { width: 100% !important; }
+  .cetam-workflow-form legend { font-size: 18px !important; }
+  .portal-section-nav { top: 56px; overflow-x: auto; flex-wrap: nowrap !important; }
+  .portal-section-link { white-space: nowrap; }
+  .cetam-ticket-kpis, .cetam-bi-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .portal-panel .btn { max-width: 100%; }
+  .cetam-ticket-filters { grid-template-columns: 1fr !important; }
+  .cetam-certificate-empty p { max-width: 36ch; margin-inline: auto; }
+}
+
+@media (max-width: 600px) {
+  .cetam-ticket-kpis .cetam-ticket-kpi:last-child { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}

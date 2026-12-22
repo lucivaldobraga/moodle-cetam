@@ -1,0 +1,807 @@
+/* Figma-inspired Portal EaD: one semantic palette, shared controls and quiet surfaces. */
+html.portal-ui{--portal-bg:#f5f6f9;--portal-surface:#fff;--portal-surface-alt:#f8fafc;--portal-ink:#24324a;--portal-navy:#142347;--portal-muted:#627087;--portal-line:#e0e6ee;--portal-line-strong:#c8d3e0;--portal-blue:#193160;--portal-blue-hover:#24427c;--portal-blue-soft:#edf2fa;--portal-green:#007f6c;--portal-green-hover:#006657;--portal-green-soft:#e9f5f0;--portal-green-line:#b7dfd1;--portal-link:#007a68;--portal-action:#007f6c;--portal-action-hover:#006657;--portal-on-action:#fff;--portal-radius-sm:12px;--portal-radius-md:18px;--portal-radius-lg:24px;--portal-shadow-sm:0 3px 14px #14234706;--portal-shadow-md:0 12px 35px #1423470c;--portal-danger:#b42318;--portal-danger-soft:#fff1f0;--portal-amber:#875410;--portal-amber-soft:#fff5df;color-scheme:light}
+html.portal-ui[data-portal-theme=dark]{--portal-bg:#101827;--portal-surface:#182438;--portal-surface-alt:#1d2c42;--portal-ink:#edf2fa;--portal-navy:#edf2fa;--portal-muted:#afbed1;--portal-line:#304158;--portal-line-strong:#465c75;--portal-blue:#a6c6ff;--portal-blue-hover:#c1d6ff;--portal-blue-soft:#233853;--portal-green:#8cdec5;--portal-green-hover:#adedd9;--portal-green-soft:#173d37;--portal-green-line:#397e6e;--portal-link:#8cdec5;--portal-action:#007f6c;--portal-action-hover:#006e5d;--portal-on-action:#fff;--portal-danger:#ffb5ae;--portal-danger-soft:#442629;--portal-amber:#efca87;--portal-amber-soft:#3b3324;--portal-shadow-sm:0 3px 14px #0000000c;--portal-shadow-md:0 12px 35px #00000020;color-scheme:dark}
+html.portal-ui body{font-family:var(--portal-font)!important;font-size:15px;line-height:1.65;color:var(--portal-ink)!important;background:var(--portal-bg)!important;-webkit-font-smoothing:antialiased}
+html.portal-ui body :is(input,button,select,textarea,h1,h2,h3,h4,h5,h6){font-family:var(--portal-font)!important}
+html.portal-ui body :is(h1,h2,h3,h4){color:var(--portal-ink);letter-spacing:-.035em;line-height:1.25;font-weight:750!important}
+html.portal-ui body #page-wrapper #page :is(h1,.h1){font-size:clamp(26px,3vw,36px)!important;letter-spacing:-.04em}
+html.portal-ui body #page-wrapper #page :is(h2,.h2){font-size:clamp(21px,2.2vw,27px)}
+html.portal-ui body #page-wrapper :is(#page,.main-inner,#page-content){background-color:transparent!important}
+html.portal-ui body #page-wrapper .main-inner{border:0!important;box-shadow:none!important}
+html.portal-ui body #page-wrapper :is(#region-main,.card,.list-group-item,.dropdown-menu,.modal-content,.popover,.drawer){color:var(--portal-ink);border-color:var(--portal-line);background-color:var(--portal-surface)}
+html.portal-ui body #page-wrapper #page :is(.text-muted,.text-body-secondary,.dimmed_text,.form-text,.description){color:var(--portal-muted)!important}
+html.portal-ui body #page-wrapper #page a:not(.btn):not(.ld-button):not(.home-button):not(.cetam-dashboard-card):not(.dropdown-item):not(.nav-link):not(.ld-lesson){color:var(--portal-link);text-underline-offset:4px}
+html.portal-ui body #page-wrapper :is(.btn,.ld-button,.home-button){font:650 14px/1.35 var(--portal-font)!important;min-height:44px;border-radius:12px!important;padding:11px 18px;gap:8px;text-decoration:none!important;box-shadow:none!important;transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease}
+html.portal-ui body #page-wrapper #page :is(.btn-primary,.ld-primary,.home-button,.ld-completion-toggle),html.portal-ui body#page-login-index #page-wrapper #loginbtn{background:var(--portal-action)!important;border:1px solid var(--portal-action)!important;color:var(--portal-on-action)!important;box-shadow:0 5px 14px #007f6c18!important}
+html.portal-ui body #page-wrapper #page :is(.btn-primary,.ld-primary,.home-button,.ld-completion-toggle):hover,html.portal-ui body#page-login-index #page-wrapper #loginbtn:hover{background:var(--portal-action-hover)!important;border-color:var(--portal-action-hover)!important}
+html.portal-ui body #page-wrapper #page :is(.btn-secondary,.btn-outline-primary,.btn-outline-secondary,.ld-button:not(.ld-primary):not(.ld-completion-toggle)){background:var(--portal-surface)!important;border:1px solid var(--portal-line-strong)!important;color:var(--portal-ink)!important}
+html.portal-ui body #page-wrapper #page :is(.btn-secondary,.btn-outline-primary,.btn-outline-secondary,.ld-button:not(.ld-primary):not(.ld-completion-toggle)):hover{background:var(--portal-green-soft)!important;border-color:var(--portal-green-line)!important;color:var(--portal-link)!important}
+html.portal-ui body #page-wrapper :is(.btn-link,.ld-edit-lesson){color:var(--portal-link)!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+html.portal-ui body #page-wrapper :is(.btn:disabled,.btn.disabled,.ld-button:disabled){opacity:.5;transform:none!important;box-shadow:none!important;cursor:not-allowed}
+html.portal-ui body #page-wrapper :is(.btn-danger,.btn-outline-danger){color:var(--portal-danger)!important;background:var(--portal-danger-soft)!important;border-color:var(--portal-danger)!important}
+html.portal-ui body #page-wrapper :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--portal-green)!important;outline-offset:3px;box-shadow:none!important}
+html.portal-ui body #page-wrapper #page :is(input.form-control,textarea.form-control,select.form-select,select.custom-select,.custom-select,.form-autocomplete-selection),html.portal-ui body#page-login-index #page-wrapper .login-form .form-control,html.portal-ui body.cetam-signup-page #page-wrapper #cetam-signup-form :is(.form-control,.form-select){background:var(--portal-surface)!important;color:var(--portal-ink)!important;border:1px solid var(--portal-line-strong)!important;border-radius:12px!important;min-height:46px;font-size:15px;box-shadow:none!important}
+html.portal-ui body #page-wrapper :is(input,textarea)::placeholder{color:var(--portal-muted)!important;opacity:.85}
+html.portal-ui body #page-wrapper #page :is(input.form-control,textarea.form-control,select.form-select):focus{border-color:var(--portal-green)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--portal-green) 16%,transparent)!important}
+html.portal-ui body #page-wrapper #page :is(.form-label,.col-form-label,legend,label){color:var(--portal-ink);font-weight:600}
+html.portal-ui body #page-wrapper #page :is(.fdescription,.form-text){font-size:12px;line-height:1.65;color:var(--portal-muted)!important}
+html.portal-ui body #page-wrapper #page :is(.invalid-feedback,.text-danger){color:var(--portal-danger)!important}
+html.portal-ui body #page-wrapper #page input:is([type=checkbox],[type=radio]){accent-color:var(--portal-action)}
+html.portal-ui body #page-wrapper :is(.dropdown-menu,.modal-content,.popover){border:1px solid var(--portal-line)!important;border-radius:16px!important;background:var(--portal-surface)!important;box-shadow:var(--portal-shadow-md)!important;color:var(--portal-ink)!important}
+html.portal-ui body #page-wrapper :is(.dropdown-item,.popover-region-content,.popover-region-header-container,.popover-region-footer-container,.notification-message){color:var(--portal-ink)!important;background:var(--portal-surface)!important;border-color:var(--portal-line)!important}
+html.portal-ui body #page-wrapper .dropdown-item:hover{background:var(--portal-green-soft)!important;color:var(--portal-link)!important}
+html.portal-ui body #page-wrapper nav.navbar{background:var(--portal-surface)!important;border-bottom:1px solid var(--portal-line)!important;box-shadow:none!important;backdrop-filter:none;color:var(--portal-ink)!important}
+html.portal-ui body #page-wrapper nav.navbar :is(.nav-link,.popover-region-toggle,.popover-region-toggle .icon,#user-menu-toggle,.editmode-switch-form,label,.navbar-toggler){color:var(--portal-ink)!important;font:600 13px/1.4 var(--portal-font)!important}
+html.portal-ui body #page-wrapper nav.navbar :is(.nav-link.active,.nav-link:hover){color:var(--portal-link)!important;background:var(--portal-green-soft)!important;border-radius:10px}
+html.portal-ui body #page-wrapper nav.navbar .icon{font-family:'Font Awesome 6 Free','Font Awesome 6 Brands',FontAwesome!important}
+html.portal-ui body #page-wrapper .portal-theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-shrink:0;min-height:40px;height:40px;padding:9px 12px;border:1px solid var(--portal-line);border-radius:12px;background:var(--portal-surface-alt);color:var(--portal-ink);font-size:12px;font-weight:650;cursor:pointer}
+.portal-motion-icon{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;vertical-align:middle;pointer-events:none}.portal-motion-icon svg{display:block;overflow:visible}.portal-motion-icon [data-portal-glyph]{transform-origin:center}
+html.portal-ui body #page-wrapper :is(.card,.cetam-service-section,.cetam-service-card,.cetam-bi-kpi,.cetam-ticket-kpi,.school-job,.school-course-card,.cetam-dashboard-resume,.cetam-dashboard-card,.cetam-classes-panel,.cetam-cert-card){border:1px solid var(--portal-line)!important;border-radius:20px!important;box-shadow:var(--portal-shadow-sm)!important;background:var(--portal-surface)!important;color:var(--portal-ink)!important}
+html.portal-ui body #page-wrapper :is(.card-header,.card-footer){background:var(--portal-surface)!important;border-color:var(--portal-line)!important;color:var(--portal-ink)}
+html.portal-ui body #page-wrapper :is(.cetam-service-hero,.cetam-class-intro,.cetam-flow-header){background:linear-gradient(115deg,var(--portal-surface),var(--portal-green-soft))!important;border:1px solid var(--portal-line)!important;border-radius:24px!important;box-shadow:none!important;padding:28px!important}
+html.portal-ui body #page-wrapper :is(.cetam-service-hero h2,.cetam-service-section h2,.cetam-bi-kpi-value,.cetam-ticket-kpi dd,.school-course-card h3){color:var(--portal-ink)!important}
+html.portal-ui body #page-wrapper :is(.cetam-service-hero p,.cetam-service-section p,.cetam-bi-kpi-heading,.cetam-ticket-kpi dt,.school-course-card p){color:var(--portal-muted)!important}
+html.portal-ui body #page-wrapper :is(.cetam-service-icon,.cetam-bi-kpi-icon,.cetam-dashboard-card>.fa){background:var(--portal-green-soft)!important;color:var(--portal-link)!important;border-radius:14px!important;box-shadow:none!important}
+html.portal-ui body #page-wrapper #page :is(.alert-info,.alert-success){background:var(--portal-green-soft)!important;color:var(--portal-link)!important;border-color:var(--portal-green-line)!important;border-radius:14px}
+html.portal-ui body #page-wrapper #page .alert-warning{background:var(--portal-amber-soft)!important;color:var(--portal-amber)!important;border-color:color-mix(in srgb,var(--portal-amber) 30%,var(--portal-surface))!important;border-radius:14px}
+html.portal-ui body #page-wrapper #page .alert-danger{background:var(--portal-danger-soft)!important;color:var(--portal-danger)!important;border-color:color-mix(in srgb,var(--portal-danger) 30%,var(--portal-surface))!important;border-radius:14px}
+html.portal-ui body #page-wrapper #page :is(.table,.generaltable){--bs-table-bg:var(--portal-surface);--bs-table-color:var(--portal-ink);--bs-table-striped-bg:var(--portal-surface-alt);--bs-table-striped-color:var(--portal-ink);--bs-table-border-color:var(--portal-line);color:var(--portal-ink)!important;background:var(--portal-surface)!important}
+html.portal-ui body #page-wrapper #page :is(th,td){background-color:transparent!important;color:var(--portal-ink)!important;border-color:var(--portal-line)!important}
+html.portal-ui body #page-wrapper #page thead th{background:var(--portal-surface-alt)!important;color:var(--portal-muted)!important;font-size:12px;font-weight:650}
+html.portal-ui body #page-wrapper #page .progress{background:var(--portal-line)!important;border-radius:99px;height:6px}
+html.portal-ui body #page-wrapper #page .progress-bar{background:var(--portal-action)!important;border-radius:99px}
+/* Dashboard: same photographic language as the home, without concealing uploaded artwork. */
+html.portal-ui body#page-my-index #page-wrapper .block_cetambanners{border:0!important;box-shadow:none!important;background:transparent!important}
+html.portal-ui body#page-my-index #page-wrapper .block_cetambanners .cetam-banners{border-radius:24px!important;overflow:hidden;border:1px solid var(--portal-line)!important;background:var(--portal-surface)!important}
+html.portal-ui body#page-my-index #page-wrapper .block_cetambanners .ead-banner-link::before{background:linear-gradient(90deg,var(--portal-surface) 0%,var(--portal-surface) 38%,transparent 76%)!important}
+html.portal-ui body#page-my-index #page-wrapper .block_cetambanners .ead-banner-content{width:64%!important;max-width:740px!important;padding:36px 44px!important}
+html.portal-ui body#page-my-index #page-wrapper .block_cetambanners .ead-banner-kicker{color:var(--portal-link)!important;background:var(--portal-green-soft);border-radius:30px;padding:5px 10px;font-size:10px!important;font-weight:750;letter-spacing:.1em}
+html.portal-ui body#page-my-index #page-wrapper .block_cetambanners .ead-banner-content h3{color:var(--portal-ink)!important;font-size:clamp(26px,3vw,42px)!important;line-height:1.1!important;letter-spacing:-.045em!important;max-width:17ch}
+html.portal-ui body#page-my-index #page-wrapper .block_cetambanners .ead-banner-content p{color:var(--portal-muted)!important;max-width:44ch;font-size:15px!important}
+html.portal-ui body#page-my-index #page-wrapper .block_cetambanners .ead-banner-action{background:var(--portal-action)!important;color:white!important;border-color:var(--portal-action)!important;border-radius:12px!important;font-weight:650!important}
+html.portal-ui body#page-my-index #page-wrapper .block_cetambanners :is(.cetam-banner-toggle,.cetam-banner-indicator){color:var(--portal-ink)!important}
+html.portal-ui body#page-my-index #page-wrapper .block_cetambanners .cetam-banner-settings{background:var(--portal-surface)!important;color:var(--portal-link)!important;border-color:var(--portal-line)!important}
+/* Learning rooms, native activities, gamification: semantic aliases avoid competing palettes. */
+html.portal-ui body:is(.portal-lesson-demo,.portal-classroom-frame){--room-bg:var(--portal-bg);--room-surface:var(--portal-surface);--room-editor:var(--portal-surface);--room-raised:var(--portal-surface-alt);--room-line:var(--portal-line);--room-text:var(--portal-ink);--room-muted:var(--portal-muted);--room-green:var(--portal-link);--room-link:var(--portal-link);--room-blue:var(--portal-action);--room-selected:var(--portal-green-soft);--room-selected-line:var(--portal-green-line);--cf-bg:var(--portal-bg);--cf-surface:var(--portal-surface);--cf-text:var(--portal-ink);--cf-muted:var(--portal-muted);--cf-line:var(--portal-line);--cf-link:var(--portal-link)}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-topbar{background:var(--portal-surface)!important;border-color:var(--portal-line);padding-block:18px}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-heading h1{font-size:clamp(25px,2.6vw,34px)!important;font-weight:750!important;letter-spacing:-.04em!important}
+html.portal-ui body.portal-lesson-demo .ld-shell :is(.ld-sidebar,.ld-panel,.ld-tab-panel,.ld-notes-panel,.ld-mission,.ld-game-summary,.ld-badge-card){border-radius:20px!important;border:1px solid var(--portal-line)!important;background:var(--portal-surface)!important;box-shadow:var(--portal-shadow-sm);color:var(--portal-ink)!important}
+html.portal-ui body.portal-lesson-demo .ld-shell :is(.ld-content-page,.ld-native-player){border-radius:20px!important;border-color:var(--portal-line)!important;background:var(--portal-surface)!important;color:var(--portal-ink)!important}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-player:not(.ld-content-page):not(.ld-native-player){border-radius:20px}
+html.portal-ui body.portal-lesson-demo .ld-shell :is(.ld-sidebar-header,.ld-notes-header-row){padding:22px!important;border-bottom:1px solid var(--portal-line)}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-sidebar-header h2{font-weight:750!important;font-size:17px!important;margin-bottom:14px!important}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-section-title{background:var(--portal-surface-alt)!important;color:var(--portal-muted)!important;padding:16px 20px!important;font-weight:650}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-lesson{margin:6px 10px;padding:14px!important;border-radius:13px!important;gap:12px!important;border:1px solid transparent;color:var(--portal-ink)!important}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-lesson.is-active{background:var(--portal-green-soft)!important;border-color:var(--portal-green-line)!important;color:var(--portal-link)!important;box-shadow:none!important}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-lesson:hover{background:var(--portal-surface-alt)!important}
+html.portal-ui body.portal-lesson-demo .ld-shell :is(.ld-lesson-title,.ld-lesson strong){font-size:13px!important;line-height:1.5;font-weight:650!important}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-actions{gap:10px;padding-block:18px}
+html.portal-ui body.portal-lesson-demo .ld-shell :is(.ld-tabs-bar,.ld-note-toolbar,.ld-rich-toolbar){border-color:var(--portal-line)!important;background:var(--portal-surface-alt)!important}
+html.portal-ui body.portal-lesson-demo .ld-shell :is(.ld-tab-btn,.ld-note-toolbar button,.ld-note-toolbar select,.ld-rich-toolbar button){font-family:var(--portal-font)!important;color:var(--portal-muted)!important}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-tab-btn.is-active{color:var(--portal-link)!important;border-color:var(--portal-green)!important}
+html.portal-ui body.portal-lesson-demo .ld-shell :is(.ld-note-editor,.ld-rich-editor){font-family:var(--portal-font)!important;color:var(--portal-ink)!important;background:var(--portal-surface)!important;font-size:15px;line-height:1.8}
+html.portal-ui body.portal-lesson-demo .ld-shell :is(.ld-mission header){background:var(--portal-surface-alt)!important;color:var(--portal-ink)}
+html.portal-ui body.portal-classroom-frame #region-main{padding:16px!important}
+html.portal-ui body.portal-classroom-frame #page-wrapper :is(.que .info,.que .formulation,.que .outcome,.activity-information,.quizattemptsummary,.quizreviewsummary,.quizattempt,.generalbox){border-color:var(--portal-line)!important;border-radius:16px!important;color:var(--portal-ink)!important;background:var(--portal-surface)!important}
+html.portal-ui body.portal-classroom-frame #page-wrapper .que .info{background:var(--portal-surface-alt)!important}
+html.portal-ui body.portal-classroom-frame #page-wrapper .que .answer :is(label,p){color:var(--portal-ink)!important;font-size:15px;line-height:1.7}
+/* Login keeps its native form; the hero photo and framing mirror the Figma home. */
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper #page-content{background:var(--portal-bg)!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper .login-layout-left{background:linear-gradient(180deg,#0b1e2d08 0%,#0b292342 48%,#0b2923ed 100%),url('/portal-assets/redesign/hero-learning.jpg') 55% center/cover no-repeat!important;padding:64px 56px!important;align-items:flex-end!important;min-height:100svh!important}
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper .login-layout-left-content{position:relative;min-height:0!important;max-width:500px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;justify-content:flex-end!important;padding:0!important;align-items:flex-start!important;text-align:left!important}
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper .portal-login-side-brand{display:none!important;position:absolute;top:24px;left:24px;background:white;padding:10px 14px;border-radius:14px;margin:0!important}
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper .portal-login-side-brand img{width:150px!important;filter:none!important}
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper .login-layout-left .cetam-login-story{background:transparent!important;border:0!important;padding:0!important;text-align:left!important}
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper .login-layout-left .cetam-login-story h2{font-size:34px!important;letter-spacing:-.04em!important;color:white!important;text-align:left!important}
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper .login-layout-left .cetam-login-story p{text-align:left!important;color:#edf3fa!important;font-size:15px!important}
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper .portal-login-features{display:none!important}
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper #region-main.login-layout-right{background:var(--portal-surface)!important;padding:56px clamp(28px,5vw,88px)!important}
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper #region-main-box{max-width:420px!important}
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper #loginlogo{justify-content:flex-start!important;padding:10px 14px!important;background:white!important;border-radius:12px!important;width:max-content!important;margin-bottom:32px!important}
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper #logoimage{width:180px!important}
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper .portal-login-tagline{color:var(--portal-ink)!important;font-size:32px!important;font-weight:750!important;letter-spacing:-.035em;text-align:left!important;margin-bottom:28px!important}
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper .login-form label{font-weight:650!important;color:var(--portal-ink)!important;font-size:13px!important}
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper :is(.login-form .form-control,#loginbtn,.login-identityproviders .btn){min-height:48px!important;height:48px!important;border-radius:12px!important;font-size:15px!important}
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper .login-identityproviders .btn{border-color:var(--portal-line-strong)!important;background:var(--portal-surface)!important;color:var(--portal-ink)!important;font-weight:600!important}
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper :is(.portal-login-signup,.portal-login-help a,.login-cookiesnotice .btn,.portal-team-access summary,.portal-team-access nav a){color:var(--portal-muted)!important}
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper :is(.portal-forgot-row a,.portal-login-signup a){color:var(--portal-link)!important;font-weight:650!important}
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper .login-container{position:relative!important;padding-top:38px!important}
+html.portal-ui body#page-login-index #page-wrapper .portal-theme-toggle{position:absolute;right:0;top:-18px}
+html.portal-ui body.cetam-signup-page #page-wrapper .cetam-signup-card{background:var(--portal-surface)!important;border-color:var(--portal-line)!important;border-radius:24px!important;box-shadow:var(--portal-shadow-md)!important}
+html.portal-ui body.cetam-signup-page .portal-access-header{background:var(--portal-surface)!important;border-color:var(--portal-line)!important}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){html.portal-ui body #page-wrapper :is(.btn-primary,.ld-primary,.home-button):hover{transform:translateY(-1px);box-shadow:0 8px 20px #007f6c26!important}html.portal-ui body #page-wrapper :is(.cetam-dashboard-card,.school-course-card):hover{transform:translateY(-3px);box-shadow:var(--portal-shadow-md)!important;border-color:var(--portal-green-line)!important}}
+@media(max-width:1050px){html.portal-ui body#page-login-index.pagelayout-login #page-wrapper .login-layout-left{padding:40px 7%!important}html.portal-ui body#page-login-index.pagelayout-login #page-wrapper .login-layout-left-content{min-height:0!important;padding:0!important}}
+@media(max-width:767px){html.portal-ui body #page-wrapper #page :is(input.form-control,textarea.form-control,select.form-select){font-size:16px!important}html.portal-ui body #page-wrapper #page :is(.btn,.ld-button){min-height:44px}html.portal-ui body #page-wrapper :is(.cetam-service-hero,.cetam-flow-header){padding:22px!important;border-radius:18px!important}html.portal-ui body#page-login-index.pagelayout-login #page-wrapper .login-layout-left{display:none!important}html.portal-ui body#page-login-index.pagelayout-login #page-wrapper #page-content{display:block!important}html.portal-ui body#page-login-index.pagelayout-login #page-wrapper #region-main.login-layout-right{padding:50px 24px 30px!important;min-height:100svh!important}html.portal-ui body#page-login-index.pagelayout-login #page-wrapper .portal-login-tagline{font-size:27px!important}html.portal-ui body #page-wrapper .portal-theme-toggle-label{display:none}html.portal-ui body #page-wrapper nav.navbar .portal-theme-toggle{width:38px;height:38px;min-height:38px;padding:8px}html.portal-ui body.portal-lesson-demo .ld-shell .ld-heading h1{font-size:25px!important}html.portal-ui body.portal-lesson-demo .ld-shell .ld-topbar{padding:16px!important}html.portal-ui body.portal-lesson-demo .ld-shell .ld-lesson{min-height:58px}}
+@container portal-banner (max-width:600px){html.portal-ui body#page-my-index #page-wrapper .block_cetambanners .ead-banner-content{width:82%!important;padding:18px 20px 32px!important}html.portal-ui body#page-my-index #page-wrapper .block_cetambanners .ead-banner-content h3{font-size:clamp(20px,5cqw,27px)!important;max-width:15ch}html.portal-ui body#page-my-index #page-wrapper .block_cetambanners .ead-banner-link::before{background:linear-gradient(90deg,var(--portal-surface) 0%,color-mix(in srgb,var(--portal-surface) 90%,transparent) 36%,transparent 100%)!important}}
+@media(prefers-reduced-motion:reduce){html.portal-ui *,html.portal-ui *::before,html.portal-ui *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html.portal-ui[data-cetam-motion] *,html.portal-ui[data-cetam-motion] *::before{animation:none!important;transition:none!important;transform:none!important}
+
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper :is(input,select,button,label,a,p,h1,h2,h3,summary){font-family:var(--portal-font)!important}
+html.portal-ui body.portal-lesson-demo .ld-trail.ld-shell .ld-topbar{padding:28px!important}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-completion-toggle.is-complete{background:var(--portal-green-soft)!important;border-color:var(--portal-green-line)!important;color:var(--portal-link)!important}
+html.portal-ui body #page-wrapper nav.navbar .popover-region-toggle>.icon[hidden]{display:none!important}
+html.portal-ui body #page-wrapper nav.navbar .popover-region-toggle{display:flex;align-items:center;justify-content:center}
+@media(max-width:767px){html.portal-ui body.portal-lesson-demo .ld-trail.ld-shell .ld-topbar{padding:20px!important}}
+
+/* Native editing and service screens use the same colors as the classroom. */
+html.portal-ui body{--service-ink:var(--portal-ink);--service-muted:var(--portal-muted);--service-border:var(--portal-line)}
+html.portal-ui body #page-wrapper :is(.text-muted,.text-body-secondary,.video-editor-intro,.form-text,.col-form-label,.form-label,.cetam-page-subtitle){color:var(--portal-muted)!important}
+html.portal-ui body #page-wrapper nav.navbar .navbar-brand{background:white!important;border-radius:12px;padding:5px 9px!important;align-self:center;max-height:48px}
+html.portal-ui body.portal-video-editor #page-wrapper #topofscroll{max-width:960px!important;padding:32px!important;border:1px solid var(--portal-line)!important;border-radius:24px!important;background:var(--portal-surface)!important;box-shadow:var(--portal-shadow-sm)!important}
+html.portal-ui body.portal-video-editor #page-wrapper #id_name{width:100%!important}
+html.portal-ui body.portal-video-editor #page-wrapper :is(.mform,.fitem,.felement){min-width:0}
+html.portal-ui body.portal-video-editor #page-wrapper :is(.col-form-label,label,h1){color:var(--portal-ink)!important}
+html.portal-ui body.portal-classroom-frame #page-wrapper .activity-header{background:var(--portal-surface)!important;color:var(--portal-ink)!important;border-color:var(--portal-line)!important;border-radius:16px!important}
+html.portal-ui body #page-wrapper .block_myoverview :is(.course-info-container,.dashboard-card-footer,.dashboard-card){background:var(--portal-surface)!important;color:var(--portal-ink)!important;border-color:var(--portal-line)!important;border-radius:18px}
+html.portal-ui body #page-wrapper .block_myoverview .coursename{color:var(--portal-ink)!important}
+@media(max-width:767px){html.portal-ui body.portal-video-editor #page-wrapper #topofscroll{padding:24px 18px!important;border-radius:18px!important}}
+
+html.portal-ui body #page-wrapper #page :is(.cetam-workflow-form fieldset,.portal-section-nav,.cetam-model-pill,.cetam-ebook-preview-card,.school-guardian-tab,.cetam-ticket-kpis){background:var(--portal-surface)!important;color:var(--portal-ink)!important;border-color:var(--portal-line)!important;border-radius:18px!important;box-shadow:var(--portal-shadow-sm)!important}
+html.portal-ui body #page-wrapper #page .nav-tabs .nav-link.active{background:var(--portal-green-soft)!important;border-color:var(--portal-green-line)!important;color:var(--portal-link)!important;border-radius:12px 12px 0 0}
+html.portal-ui body #page-wrapper #page .portal-section-nav a{color:var(--portal-muted)!important}
+html.portal-ui body #page-wrapper #page .portal-section-nav a.active{background:var(--portal-action)!important;color:white!important}
+html.portal-ui body.portal-lesson-demo #page-wrapper nav.navbar .dropdown-menu :is(.dropdown-item,.nav-link){background:var(--portal-surface)!important;color:var(--portal-ink)!important}
+html.portal-ui body.portal-lesson-demo #page-wrapper nav.navbar :is(.popover-region-container,.popover-region-content-container,.popover-region-header-container,.popover-region-footer-container,.notification-message){background:var(--portal-surface)!important;color:var(--portal-ink)!important;border-color:var(--portal-line)!important}
+
+/* The native theme paints the outer wrapper separately from body. */
+html.portal-ui body #page-wrapper{background:var(--portal-bg)!important;color:var(--portal-ink)!important}
+html.portal-ui body #page-wrapper #page :is(h1,h2,h3,h4,h5,h6,.card-title,.page-header-headings){color:var(--portal-ink)!important}
+html.portal-ui body #page-wrapper #page .page-header-headings :is(p,span){color:var(--portal-muted)!important}
+html.portal-ui body #page-wrapper .col-form-label span.d-inline-block{color:var(--portal-ink)!important}
+html.portal-ui body #page-wrapper :is(.drawer,.drawerheader,.drawercontent){background:var(--portal-surface)!important;color:var(--portal-ink)!important;border-color:var(--portal-line)!important}
+
+html.portal-ui body#page-login-index #page-wrapper .portal-theme-toggle-label{display:none!important}
+html.portal-ui body#page-login-index #page-wrapper .portal-theme-toggle{width:42px;height:42px;padding:10px}
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper .login-layout-left .cetam-login-story h2{font-size:clamp(34px,3.4vw,48px)!important;line-height:1.1!important;max-width:12ch;margin-bottom:18px!important}
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper .login-layout-left .cetam-login-story p{font-size:16px!important;max-width:35ch!important;line-height:1.7!important}
+
+/* Home visual language for Moodle controls, course cards and learning rooms. */
+@font-face {
+  font-family: Manrope;
+  src: url("redesign/manrope-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+html.portal-ui {
+  --portal-font: Manrope, system-ui, sans-serif;
+  --portal-bg: #fbfaf8;
+  --portal-ink: #17233c;
+  --portal-navy: #14203a;
+  --portal-blue: #243b8f;
+  --portal-blue-hover: #1b2d72;
+  --portal-blue-soft: #eef1fb;
+  --portal-link: #243b8f;
+  --portal-line: #dfe3ea;
+  --portal-focus: #bd4936;
+  --portal-action: #ec684e;
+  --portal-action-hover: #f07c65;
+  --portal-on-action: #14203a;
+  --home-card-shadow: 0 8px 25px #1b284a0a;
+  --home-card-lift: 0 22px 45px #1b284a1f;
+  --home-cover-blue: linear-gradient(135deg, #304ca9, #6680da);
+  --home-cover-violet: linear-gradient(135deg, #6e49a2, #a978c8);
+  --home-cover-coral: linear-gradient(135deg, #da624a, #f29a6d);
+}
+
+html.portal-ui[data-portal-theme=dark] {
+  --portal-font: Manrope, system-ui, sans-serif;
+  --portal-blue: #b3c1ff;
+  --portal-blue-hover: #d3dbff;
+  --portal-blue-soft: #293654;
+  --portal-link: #c5cfff;
+  --portal-focus: #ffa896;
+  --portal-action: #f18a75;
+  --portal-action-hover: #ffa896;
+  --portal-on-action: #14203a;
+  --home-card-shadow: 0 8px 25px #0002;
+  --home-card-lift: 0 22px 45px #0005;
+}
+
+html.portal-ui body #page-wrapper :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: var(--portal-focus) !important;
+}
+
+html.portal-ui body #page-wrapper :is(.btn-primary, .ld-primary, .ead-banner-action, .ld-completion-toggle),
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper #loginbtn {
+  background: var(--portal-action) !important;
+  border-color: var(--portal-action) !important;
+  color: var(--portal-on-action) !important;
+  font-weight: 800 !important;
+}
+
+html.portal-ui body #page-wrapper :is(.btn-primary, .ld-primary, .ead-banner-action, .ld-completion-toggle):not(.is-complete):hover,
+html.portal-ui body#page-login-index.pagelayout-login #page-wrapper #loginbtn:hover {
+  background: var(--portal-action-hover) !important;
+  border-color: var(--portal-action-hover) !important;
+}
+
+html.portal-ui body #page-wrapper :is(.btn-secondary, .btn-outline-primary, .btn-outline-secondary, .ld-button:not(.ld-primary)):not(.ld-completion-toggle):hover {
+  background: var(--portal-blue-soft) !important;
+  border-color: var(--portal-blue) !important;
+  color: var(--portal-link) !important;
+}
+
+html.portal-ui body #page-wrapper :is(.cetam-dashboard-card, .school-course-card, .dashboard-card, .ld-mission, .ld-game-card, .ld-sidebar, .ld-tab-panel),
+html.portal-ui body#page-login-index #page-wrapper .login-identityproviders .btn {
+  border: 1px solid var(--portal-line) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--home-card-shadow) !important;
+}
+
+html.portal-ui body #page-wrapper .cetam-dashboard-card > .fa,
+html.portal-ui body.portal-lesson-demo .ld-shell :is(.ld-mission-number, .ld-type-icon) {
+  background: var(--portal-blue-soft) !important;
+  color: var(--portal-link) !important;
+  border-color: transparent !important;
+  border-radius: 14px !important;
+}
+
+html.portal-ui body #page-wrapper .cetam-dashboard-links > :nth-child(3n+2) .fa {
+  background: color-mix(in srgb, #a978c8 20%, var(--portal-surface)) !important;
+}
+html.portal-ui body #page-wrapper .cetam-dashboard-links > :nth-child(3n+3) .fa {
+  background: color-mix(in srgb, #f29a6d 20%, var(--portal-surface)) !important;
+}
+
+html.portal-ui body #page-wrapper .school-course-card::before {
+  background: var(--home-cover-blue) !important;
+}
+html.portal-ui body #page-wrapper .school-course-card:nth-child(3n+2)::before {
+  background: var(--home-cover-violet) !important;
+}
+html.portal-ui body #page-wrapper .school-course-card:nth-child(3n+3)::before {
+  background: var(--home-cover-coral) !important;
+}
+
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-mission header {
+  background: linear-gradient(115deg, var(--portal-blue-soft), var(--portal-surface)) !important;
+}
+
+html.portal-ui body #page-wrapper nav.navbar :is(.nav-link.active,.nav-link:hover),
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-lesson.is-active {
+  background: var(--portal-blue-soft) !important;
+  color: var(--portal-link) !important;
+}
+
+html.portal-ui body #page-wrapper :is(.cetam-dashboard-card, .school-course-card, .dashboard-card, .ld-mission) {
+  min-width: 0;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html.portal-ui:not([data-cetam-motion]) body #page-wrapper :is(.cetam-dashboard-card, .school-course-card, .dashboard-card):hover,
+  html.portal-ui:not([data-cetam-motion]) body #page-wrapper .ld-mission:has(a:hover) {
+    transform: translateY(-5px);
+    border-color: var(--portal-line-strong) !important;
+    box-shadow: var(--home-card-lift) !important;
+  }
+  html.portal-ui:not([data-cetam-motion]) body #page-wrapper :is(.btn-primary, .ead-banner-action, .ld-primary):not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px #ec684e32 !important;
+  }
+}
+
+@media (max-width: 767px) {
+  html.portal-ui body #page-wrapper :is(.school-course-links, .ld-actions, .ld-header-actions) {
+    flex-wrap: wrap;
+  }
+  html.portal-ui body #page-wrapper :is(.school-course-links, .ld-actions) :is(a.btn, .ld-button) {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+
+html.portal-ui body#page-login-index.pagelayout-login,
+html.portal-ui body.cetam-signup-page.cetam-signup-page,
+html.portal-ui body.cetam-signup-page #page-wrapper :is(input, select, button, label, a, p, h1, h2, h3, summary) {
+  font-family: var(--portal-font) !important;
+}
+
+/* Same proportions as the public home, with contrast adjusted by theme. */
+html.portal-ui, html.portal-ui[data-portal-theme=dark] {
+  --portal-bg: var(--palette-canvas);
+  --portal-surface: var(--palette-surface);
+  --portal-surface-alt: var(--palette-soft);
+  --portal-ink: var(--palette-ink);
+  --portal-navy: var(--palette-ink);
+  --portal-muted: var(--palette-muted);
+  --portal-line: var(--palette-line);
+  --portal-line-strong: color-mix(in srgb, var(--palette-line) 78%, var(--palette-ink));
+  --portal-blue: var(--palette-blue);
+  --portal-blue-hover: var(--palette-blue-hover);
+  --portal-blue-soft: var(--palette-soft);
+  --portal-action: var(--palette-action);
+  --portal-action-hover: var(--palette-action-hover);
+  --portal-on-action: var(--palette-on-action);
+  --portal-link: var(--palette-blue);
+  --portal-focus: var(--palette-action);
+  --home-cover-blue: linear-gradient(100deg, #233e60, #4c7698);
+  --home-cover-violet: linear-gradient(100deg, #284b65, #638aa6);
+  --home-cover-coral: linear-gradient(100deg, #246458, #58a595);
+}
+html.portal-ui body #page-wrapper :is(.btn-primary, .ead-banner-action, .ld-primary):hover {
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--palette-action) 25%, transparent) !important;
+}
+
+/* Solid, outline and text variants use the same action hue.
+   Destructive controls and completion states keep their semantic colors. */
+html.portal-ui body #page-wrapper #page :is(.btn-secondary, .btn-outline-primary, .btn-outline-secondary, .ld-button:not(.ld-primary):not(.ld-completion-toggle)),
+html.portal-ui body #page-wrapper #page :is(.btn-secondary, .btn-outline-primary, .btn-outline-secondary, .ld-button:not(.ld-primary):not(.ld-completion-toggle)):hover,
+html.portal-ui body#page-login-index #page-wrapper .login-identityproviders .btn {
+  color: var(--palette-action) !important;
+  border-color: color-mix(in srgb, var(--palette-action) 38%, var(--palette-line)) !important;
+  background: var(--palette-tint) !important;
+}
+html.portal-ui body #page-wrapper :is(.btn-link, .ld-edit-lesson) {
+  color: var(--palette-action) !important;
+}
+html.portal-ui body #page-wrapper :is(.btn-primary, .ld-primary, .ead-banner-action) {
+  background: var(--palette-action) !important;
+  border-color: var(--palette-action) !important;
+  color: var(--palette-on-action) !important;
+}
+html.portal-ui body #page-wrapper :is(.btn-primary, .ld-primary, .ead-banner-action):hover {
+  background: var(--palette-action-hover) !important;
+  border-color: var(--palette-action-hover) !important;
+}
+
+/* Align the Moodle navigation without moving its menus or changing their triggers. */
+html.portal-ui body #page-wrapper nav.navbar {
+  align-items: center;
+  padding-inline: clamp(12px, 1.75vw, 28px);
+}
+html.portal-ui body #page-wrapper nav.navbar #usernavigation {
+  align-items: center;
+  gap: 4px;
+}
+html.portal-ui body #page-wrapper nav.navbar #usernavigation :is(.popover-region-toggle, .portal-theme-toggle) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 8px !important;
+  margin: 0 !important;
+  border-radius: 12px;
+  line-height: 1;
+}
+html.portal-ui body #page-wrapper nav.navbar .portal-theme-toggle-label {
+  display: none;
+}
+html.portal-ui body #page-wrapper nav.navbar .portal-theme-toggle {
+  border: 1px solid var(--portal-line);
+  background: var(--palette-tint);
+  color: var(--palette-action);
+  transition: background-color .2s, border-color .2s;
+}
+html.portal-ui body #page-wrapper nav.navbar .portal-theme-toggle:hover {
+  border-color: var(--palette-action);
+}
+html.portal-ui body #page-wrapper nav.navbar .portal-motion-icon {
+  margin: 0;
+}
+@media (max-width: 767px) {
+  html.portal-ui body #page-wrapper nav.navbar #usernavigation { gap: 2px; }
+  html.portal-ui body #page-wrapper nav.navbar { padding-inline: 8px; }
+}
+
+/* Dashboard surfaces and actions must follow the active palette together. */
+html.portal-ui body#page-my-index #page-wrapper .block_cetambanners {
+  margin-block-start: 12px;
+}
+html.portal-ui body#page-my-index #page-wrapper .block_cetambanners .ead-banner-content .ead-banner-action {
+  background: var(--portal-action) !important;
+  border-color: var(--portal-action) !important;
+  color: var(--portal-on-action) !important;
+}
+html.portal-ui body#page-my-index #page-wrapper .block_cetambanners .ead-banner-content .ead-banner-action:is(:hover,:focus-visible) {
+  background: var(--portal-action-hover) !important;
+  border-color: var(--portal-action-hover) !important;
+}
+html.portal-ui body#page-my-index #page-wrapper #page .cetam-dashboard-links .cetam-dashboard-card {
+  background: var(--portal-surface-alt) !important;
+  border-color: var(--portal-line) !important;
+  color: var(--portal-ink) !important;
+  text-decoration: none !important;
+}
+html.portal-ui body#page-my-index #page-wrapper #page .cetam-dashboard-links .cetam-dashboard-card:is(:hover,:focus-visible) {
+  background: var(--palette-tint) !important;
+  border-color: var(--portal-action) !important;
+}
+html.portal-ui body#page-my-index #page-wrapper #page .school-pending li,
+html.portal-ui body#page-my-index #page-wrapper #page .school-course-diary-meta,
+html.portal-ui body#page-my-index #page-wrapper #page .block_myoverview [data-region="filter"] {
+  background: var(--portal-surface-alt) !important;
+  border-color: var(--portal-line) !important;
+}
+html.portal-ui body#page-my-index #page-wrapper #page .school-pending li:is(:hover,:focus-within) {
+  border-color: var(--portal-action) !important;
+}
+html.portal-ui body#page-my-index #page-wrapper #page :is(.school-pending-info a,.block_myoverview .coursename) {
+  color: var(--portal-ink) !important;
+  text-decoration: none !important;
+  overflow-wrap: anywhere;
+}
+html.portal-ui body#page-my-index #page-wrapper #page :is(.school-pending-info a,.block_myoverview .coursename):hover {
+  color: var(--portal-link) !important;
+  text-decoration: underline !important;
+}
+html.portal-ui body#page-my-index #page-wrapper #page .school-badge--pending {
+  background: var(--portal-surface-alt);
+  border-color: var(--portal-line);
+  color: var(--portal-link);
+}
+html.portal-ui body#page-my-index #page-wrapper #page .school-badge--overdue {
+  background: var(--portal-danger-soft);
+  border-color: var(--portal-danger);
+  color: var(--portal-danger);
+}
+html.portal-ui body#page-my-index #page-wrapper #page .school-badge--changes {
+  background: var(--portal-amber-soft);
+  border-color: var(--portal-amber);
+  color: var(--portal-amber);
+}
+html.portal-ui body#page-my-index #page-wrapper #page :is(.school-progress-bar, .school-dashboard progress),
+html.portal-ui body#page-my-index #page-wrapper #page :is(.school-progress-bar, .school-dashboard progress)::-webkit-progress-bar {
+  background: var(--portal-line);
+}
+html.portal-ui body#page-my-index #page-wrapper #page .block_myoverview :is(.dashboard-card, .course-card) .card-img-top {
+  background-color: var(--portal-surface-alt) !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+/* Keep the creation steps and the information around native Moodle inputs legible. */
+html.portal-ui body #page-wrapper #page .portal-workspace .portal-section-nav .portal-section-link {
+  background: var(--portal-surface-alt) !important;
+  border-color: var(--portal-line) !important;
+  color: var(--portal-ink) !important;
+  text-decoration: none !important;
+}
+html.portal-ui body #page-wrapper #page .portal-workspace .portal-section-nav .portal-section-link:is(:hover,.is-active) {
+  background: var(--palette-tint) !important;
+  border-color: var(--portal-action) !important;
+  color: var(--portal-action) !important;
+}
+html.portal-ui body #page-wrapper #page .portal-workspace .portal-step-num {
+  background: var(--portal-surface) !important;
+  color: var(--portal-ink) !important;
+  border: 1px solid var(--portal-line);
+  flex-shrink: 0;
+}
+html.portal-ui body #page-wrapper #page .portal-workspace .portal-section-link.is-active .portal-step-num {
+  background: var(--portal-action) !important;
+  color: var(--portal-on-action) !important;
+}
+html.portal-ui body #page-wrapper #page .portal-workspace :is(.cetam-model-preview, #cetam-class-status:not(:empty), #fgroup_id_buttonar) {
+  background: var(--portal-surface-alt) !important;
+  border-color: var(--portal-line) !important;
+  color: var(--portal-ink) !important;
+}
+html.portal-ui body #page-wrapper #page .portal-workspace .cetam-workflow-form :is(.col-form-label, label, legend, .cetam-model-preview-label) {
+  color: var(--portal-ink) !important;
+}
+html.portal-ui body #page-wrapper #page .portal-workspace .cetam-model-preview-label {
+  background: transparent !important;
+  flex-basis: 100%;
+  margin: 0 0 2px;
+}
+html.portal-ui body #page-wrapper #page .portal-workspace .cetam-workflow-form :is(#fitem_id_submitbutton, #fgroup_id_buttonar) {
+  position: static !important;
+  inset: auto !important;
+  background: var(--portal-surface) !important;
+  border: 1px solid var(--portal-line) !important;
+  border-radius: 14px;
+  padding: 12px 16px !important;
+  box-shadow: none !important;
+}
+
+/* Match the portal palette in the native course management view. */
+html.portal-ui body.path-course-view:not(.portal-lesson-demo) #page-wrapper #page :is(#page-header, .secondary-navigation .navigation, .section-item, .cetam-bi-course-panel, .cetam-bi-panel-body) {
+  background: var(--portal-surface) !important;
+  border-color: var(--portal-line) !important;
+  color: var(--portal-ink) !important;
+}
+html.portal-ui body.path-course-view:not(.portal-lesson-demo) #page-wrapper #page :is(.cetam-bi-course-panel > summary, .section-item .content, .section-item .activity-item) {
+  background: var(--portal-surface-alt) !important;
+  border-color: var(--portal-line) !important;
+  color: var(--portal-ink) !important;
+}
+html.portal-ui body.path-course-view:not(.portal-lesson-demo) #page-wrapper #page :is(.secondary-navigation .nav-link, .sectionname a, .cetam-bi-course-panel > summary > span) {
+  color: var(--portal-ink) !important;
+  text-decoration: none !important;
+}
+html.portal-ui body.path-course-view:not(.portal-lesson-demo) #page-wrapper #page .secondary-navigation .nav-link:is(.active,:hover) {
+  background: var(--palette-tint) !important;
+  color: var(--portal-action) !important;
+}
+html.portal-ui body.path-course-view:not(.portal-lesson-demo) #page-wrapper #page :is(.activity-add .btn, .section-modchooser-link) {
+  background: var(--palette-tint) !important;
+  border-color: var(--portal-line) !important;
+  color: var(--portal-action) !important;
+}
+
+/* Classroom hierarchy with a compact course toolbar and a clear current activity. */
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-topbar {
+  margin-block-start: 12px;
+  background: linear-gradient(105deg, var(--portal-surface), var(--portal-surface-alt)) !important;
+  color: var(--portal-ink);
+  border: 1px solid var(--portal-line);
+  border-radius: 14px;
+  box-shadow: none;
+}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-topbar-inner {
+  min-height: 60px;
+  padding: 7px 20px;
+}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-topbar :is(h1, .ld-breadcrumb) {
+  color: var(--portal-ink) !important;
+  font-weight: 800 !important;
+}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-topbar .ld-breadcrumb {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html.portal-ui body.portal-lesson-demo #page-wrapper #page .ld-topbar .ld-header-actions .ld-button {
+  background: var(--portal-surface) !important;
+  border-color: var(--portal-line) !important;
+  color: var(--portal-ink) !important;
+}
+html.portal-ui body.portal-lesson-demo #page-wrapper #page .ld-topbar .ld-header-actions .ld-button:hover {
+  background: var(--palette-tint) !important;
+  border-color: var(--portal-action) !important;
+}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-heading {
+  padding: clamp(16px, 2vw, 25px);
+  border: 1px solid var(--portal-line);
+  border-inline-start: 4px solid var(--palette-action);
+  border-radius: 16px;
+  background: linear-gradient(115deg, var(--palette-soft), var(--palette-surface) 70%);
+  min-height: 0;
+}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-heading h1 {
+  margin-block: 0;
+  overflow-wrap: anywhere;
+}
+html.portal-ui body.portal-lesson-demo #page-wrapper .ld-heading .ld-edit-lesson {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  border-color: var(--portal-line) !important;
+  border-radius: 10px;
+  text-decoration: none !important;
+}
+html.portal-ui body.portal-lesson-demo #page-wrapper .ld-heading .ld-edit-lesson:hover {
+  background: var(--palette-tint) !important;
+}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-heading .ld-eyebrow {
+  color: var(--portal-link);
+  font-weight: 750;
+  margin-bottom: 6px;
+}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-content-page:not(.ld-native-player) {
+  border-block-start: 3px solid color-mix(in srgb, var(--palette-action) 75%, var(--portal-line)) !important;
+}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-content-page:not(.ld-native-player) :is(h2,h3,h4) {
+  color: var(--portal-link) !important;
+  margin-block: 1.25em .5em !important;
+}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-content-page:not(.ld-native-player) :is(h2,h3,h4):first-child {
+  margin-block-start: 0 !important;
+}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-sidebar-head {
+  padding: 20px 18px;
+  background: linear-gradient(145deg, var(--palette-soft), var(--palette-surface) 82%);
+}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-sidebar-head h2 {
+  display: block;
+  color: var(--portal-link) !important;
+  font-weight: 800 !important;
+  margin-bottom: 12px !important;
+}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-module summary {
+  min-height: 48px;
+  overflow-wrap: anywhere;
+}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-module[open] > summary {
+  color: var(--room-text) !important;
+  background: var(--palette-soft);
+}
+html.portal-ui body.portal-lesson-demo #page-wrapper .ld-sidebar a {
+  text-decoration: none !important;
+}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-sidebar .ld-lesson {
+  min-height: 62px;
+  margin-inline: 3px;
+  padding: 10px;
+}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-sidebar .ld-lesson strong {
+  font-weight: 700;
+}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-sidebar .ld-lesson :is(small, .ld-completion-status) {
+  font-size: 12px;
+  line-height: 1.45;
+}
+html.portal-ui body.portal-lesson-demo #page-wrapper .ld-sidebar :is(a, summary):focus-visible {
+  outline-offset: -3px;
+}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-sidebar .ld-lesson:is(.is-active, [aria-current="page"]) {
+  background: var(--palette-tint) !important;
+  border-color: var(--palette-action) !important;
+  border-inline-start-width: 4px;
+  color: var(--palette-action) !important;
+}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-sidebar .ld-current-label {
+  display: block;
+  margin-block-end: 2px;
+  color: var(--palette-action);
+  font-size: 11px;
+  font-weight: 750;
+}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-sidebar .ld-lesson:is(.is-active, [aria-current="page"]) .ld-type-icon {
+  background: var(--palette-action) !important;
+  color: var(--palette-on-action) !important;
+}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-tab-btn.is-active {
+  background: var(--palette-tint) !important;
+  border-radius: 10px 10px 0 0;
+  color: var(--palette-action) !important;
+}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-player .video-js .vjs-big-play-button {
+  margin: 0;
+}
+html.portal-ui body.portal-lesson-demo .ld-shell .ld-mission.is-mission-complete {
+  border-color: var(--palette-action) !important;
+}
+@media (max-width: 767px) {
+  html.portal-ui body.portal-lesson-demo .ld-shell .ld-grid.ld-grid--two {
+    gap: 16px;
+    padding: 16px 12px 32px;
+  }
+  html.portal-ui body.portal-lesson-demo .ld-shell .ld-topbar {
+    margin: 8px 12px 0;
+    border-radius: 12px;
+  }
+  html.portal-ui body.portal-lesson-demo .ld-shell .ld-topbar-inner {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 6px;
+    padding: 9px 12px;
+  }
+  html.portal-ui body.portal-lesson-demo .ld-shell .ld-topbar .ld-breadcrumb {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  html.portal-ui body.portal-lesson-demo .ld-shell .ld-header-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  html.portal-ui body.portal-lesson-demo .ld-shell .ld-header-actions:has(> :nth-child(4)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  html.portal-ui body.portal-lesson-demo #page-wrapper #page .ld-topbar .ld-header-actions .ld-button {
+    min-width: 0;
+    min-height: 44px !important;
+    padding: 4px 0 !important;
+    text-align: center;
+    white-space: nowrap;
+    font-size: clamp(10.5px, 3.3vw, 11.5px) !important;
+    border-radius: 8px !important;
+    border-color: transparent !important;
+    background: transparent !important;
+  }
+  html.portal-ui body.portal-lesson-demo #page-wrapper #page .ld-topbar .ld-header-actions .ld-button:is(:hover, :focus-visible) {
+    background: var(--palette-tint) !important;
+    border-color: var(--portal-action) !important;
+  }
+  html.portal-ui body.portal-lesson-demo .ld-shell .ld-heading {
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin: 0 0 8px;
+    padding: 4px 2px;
+    border: 0;
+    background: transparent;
+  }
+  html.portal-ui body.portal-lesson-demo #page-wrapper #page .ld-heading h1 {
+    font-size: clamp(19px, 5.65vw, 23px) !important;
+    line-height: 1.2 !important;
+  }
+  html.portal-ui body.portal-lesson-demo .ld-shell .ld-heading .ld-eyebrow {
+    font-size: 11px;
+    margin-bottom: 3px;
+  }
+  html.portal-ui body.portal-lesson-demo .ld-shell .ld-heading .ld-eyebrow > span {
+    padding-inline: 2px;
+  }
+  html.portal-ui body.portal-lesson-demo #page-wrapper .ld-heading .ld-edit-lesson {
+    flex: none;
+    border-color: transparent !important;
+    font-size: 11px !important;
+    padding-inline: 6px !important;
+  }
+  html.portal-ui body.portal-lesson-demo #page-wrapper .ld-heading .ld-edit-lesson :is(svg,.icon) {
+    width: 14px;
+    height: 14px;
+  }
+  html.portal-ui body.portal-lesson-demo .ld-shell .ld-main > .ld-player:is(:not(.ld-content-page), .ld-video-activity):not(.ld-live-player) {
+    width: calc(100% + 16px);
+    margin-inline: -8px;
+    border-radius: 12px;
+  }
+  html.portal-ui body.portal-lesson-demo .ld-shell .ld-actions {
+    padding-block: 8px;
+    margin-block: 0 12px;
+  }
+  html.portal-ui body.portal-lesson-demo .ld-shell .ld-pagination {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 6px;
+  }
+  html.portal-ui body.portal-lesson-demo .ld-shell .ld-actions-left {
+    flex: 1 1 105px;
+    width: auto;
+    min-width: 0;
+  }
+  html.portal-ui body.portal-lesson-demo .ld-shell .ld-actions-left:not(:has(> *)) {
+    display: none;
+  }
+  html.portal-ui body.portal-lesson-demo .ld-shell .ld-actions-left:has(> [data-share-lesson]) {
+    flex-basis: 100%;
+  }
+  html.portal-ui body.portal-lesson-demo .ld-shell .ld-nav-pair {
+    flex: 1.35 1 145px;
+    width: auto;
+    gap: 6px;
+  }
+  html.portal-ui body.portal-lesson-demo .ld-shell .ld-pagination :is(.ld-button, .ld-completion-pill) {
+    min-height: 44px;
+    padding: 5px 7px !important;
+    font-size: 12px !important;
+    border-radius: 9px !important;
+    gap: 4px;
+    text-align: center;
+    white-space: normal;
+  }
+  html.portal-ui body.portal-lesson-demo #page-wrapper #page .ld-pagination .ld-completion-toggle.is-complete {
+    border-color: var(--palette-line) !important;
+    background: var(--palette-tint) !important;
+    color: var(--palette-action) !important;
+    box-shadow: none !important;
+  }
+  html.portal-ui body.portal-lesson-demo #page-wrapper #page .ld-pagination .ld-nav-pair .ld-button:not(:hover) {
+    border-color: var(--palette-line) !important;
+    background: var(--palette-surface) !important;
+    color: var(--room-text) !important;
+  }
+  html.portal-ui body.portal-lesson-demo .ld-shell .ld-tabs-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(125px, 100%), 1fr));
+    gap: 2px;
+    overflow: visible;
+    border-radius: 12px;
+    padding: 4px;
+  }
+  html.portal-ui body.portal-lesson-demo .ld-shell .ld-tabs-bar .ld-tab-btn {
+    justify-content: center;
+    min-width: 0;
+    min-height: 44px;
+    white-space: normal;
+    text-align: center;
+    border-radius: 8px;
+  }
+  html.portal-ui body.portal-lesson-demo .ld-shell .ld-sidebar-head {
+    padding: 16px;
+  }
+  html.portal-ui body.portal-lesson-demo .ld-shell .ld-module ol {
+    max-height: none;
+    overflow: visible;
+  }
+}

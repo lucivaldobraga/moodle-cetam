@@ -1,2 +1,2 @@
 <?php
-$string['pluginname'] = 'Progresso acadêmico CETAM';
+$string['pluginname'] = 'Progresso acadêmico';

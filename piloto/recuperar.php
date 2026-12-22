@@ -53,7 +53,7 @@ $PAGE->set_pagelayout('standard');
 $PAGE->set_title('Recuperação de senha');
 $PAGE->set_heading('Recuperação de senha');
 $PAGE->add_body_class('cetam-password-recovery');
-$PAGE->requires->css(new moodle_url('/cetam-assets/recuperar.css?v=3'));
+$PAGE->requires->css(new moodle_url('/portal-assets/recuperar.css?v=3'));
 
 if (!empty($CFG->forgottenpasswordurl)) {
     redirect($CFG->forgottenpasswordurl);
@@ -93,7 +93,9 @@ if ($data = $form->get_data()) {
         if ($exception->errorcode !== 'cannotmailconfirm') {
             throw $exception;
         }
-        $failure = true;
+        // Keep the response identical even if delivery fails for an existing account.
+        $sent = !empty($CFG->protectusernames);
+        $failure = !$sent;
     }
 }
 
@@ -118,7 +120,7 @@ if ($sent) {
     <h2 id="recovery-help-title">Não conseguiu redefinir sua senha?</h2>
     <p>Confira a caixa de entrada, o spam e o lixo eletrônico.</p>
     <p>Se o link não chegar ou você perdeu o acesso ao e-mail cadastrado, abra um chamado e informe o que aconteceu.</p>
-    <a class="btn btn-outline-primary" href="<?= (new moodle_url('/local/cetam-suporte.php', [], 'abrir-chamado'))->out() ?>">Abrir chamado</a>
+    <a class="btn btn-outline-primary" href="<?= (new moodle_url('/local/suporte.php', [], 'abrir-chamado'))->out() ?>">Falar com o suporte</a>
 </section>
 <?php
 echo html_writer::end_div();

@@ -1,0 +1,73 @@
+/* Portal EaD — canonical tokens shared by the public site and Moodle. */
+:root {
+  --portal-font: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --portal-navy: #142347;
+  --portal-blue: #193160;
+  --portal-blue-hover: #24427c;
+  --portal-blue-soft: #eef4fb;
+  --portal-green: #007f6c;
+  --portal-green-hover: #006657;
+  --portal-green-soft: #eaf6f1;
+  --portal-green-line: #c2e3d6;
+  --portal-amber: #b4690e;
+  --portal-amber-soft: #fff6e6;
+  --portal-danger: #b42318;
+  --portal-danger-soft: #fef2f2;
+  --portal-ink: #1e2c42;
+  --portal-muted: #5c6b80;
+  --portal-line: #dde5ef;
+  --portal-line-strong: #c5d1e0;
+  --portal-surface: #ffffff;
+  --portal-surface-alt: #f7f9fc;
+  --portal-bg: #f3f6fb;
+  --portal-focus: #007f6c;
+  --portal-radius-sm: 10px;
+  --portal-radius-md: 14px;
+  --portal-radius-lg: 18px;
+  --portal-shadow-xs: 0 1px 2px rgba(20, 35, 71, 0.04);
+  --portal-shadow-sm: 0 2px 6px rgba(20, 35, 71, 0.04), 0 8px 22px rgba(20, 35, 71, 0.045);
+  --portal-shadow-md: 0 6px 18px rgba(20, 35, 71, 0.07), 0 14px 36px rgba(20, 35, 71, 0.06);
+  --portal-shadow-hover: 0 10px 28px rgba(20, 35, 71, 0.1), 0 2px 6px rgba(0, 127, 108, 0.06);
+  --portal-control-height: 44px;
+  --portal-control-font: 14px;
+  --portal-control-weight: 600;
+  --portal-control-padding: 10px 20px;
+  --portal-card-padding: 24px;
+  --portal-hero-bg: #123947;
+  --portal-hero-gradient: linear-gradient(95deg, #102a46 0%, #143b49f2 32%, #007364d6 56%, #0073641c 80%);
+}
+
+/* 60% neutral canvas/surfaces, 30% mineral blue structure, 10% jade actions.
+   The ratios guide visual hierarchy. Status colors retain their own meaning. */
+:root {
+  --palette-canvas: #f5f6f3;
+  --palette-surface: #fff;
+  --palette-soft: #edf2f7;
+  --palette-ink: #192a3e;
+  --palette-muted: #526478;
+  --palette-line: #dbe3e9;
+  --palette-blue: #233e60;
+  --palette-blue-hover: #18324f;
+  --palette-deep: #172d47;
+  --palette-on-deep: #fff;
+  --palette-on-deep-muted: #d6e4f2;
+  --palette-action: #087767;
+  --palette-action-hover: #056357;
+  --palette-on-action: #fff;
+  --palette-tint: #e0f2eb;
+}
+:root[data-portal-theme=dark] {
+  --palette-canvas: #111a26;
+  --palette-surface: #1a2838;
+  --palette-soft: #26394f;
+  --palette-ink: #eef4fa;
+  --palette-muted: #b8c8d9;
+  --palette-line: #354a60;
+  --palette-blue: #b5ceec;
+  --palette-blue-hover: #d6e6fa;
+  --palette-deep: #213952;
+  --palette-action: #80dfc5;
+  --palette-action-hover: #a5ebd9;
+  --palette-on-action: #102b25;
+  --palette-tint: #1e433f;
+}

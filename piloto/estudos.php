@@ -14,12 +14,12 @@ if ($courseid) {
     $courses = enrol_get_users_courses($USER->id, true, 'id,fullname,shortname,enablecompletion,enddate', 'visible DESC,fullname ASC');
 }
 $PAGE->set_context($context);
-$PAGE->set_url('/local/cetam-estudos.php', $courseid ? ['course' => $courseid] : []);
+$PAGE->set_url('/local/estudos.php', $courseid ? ['course' => $courseid] : []);
 $PAGE->set_pagelayout('standard');
 $PAGE->set_heading($courseid ? $course->fullname : 'Seu acompanhamento');
 $PAGE->set_title('Retornar aos estudos');
 $PAGE->add_body_class('cetam-studies-page');
-$PAGE->requires->css(new moodle_url('/cetam-assets/estudos.css?v=1'));
+$PAGE->requires->css(new moodle_url('/portal-assets/estudos.css?v=1'));
 $summaries = [];
 $counts = ['courses' => 0, 'pending' => 0, 'overdue' => 0, 'upcoming' => 0];
 foreach ($courses as $course) {

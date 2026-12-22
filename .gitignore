@@ -32,3 +32,10 @@ node_modules/
 **/.cache/
 Thumbs.db
 .DS_Store
+
+# Bundles may carry the complete repository history and private references.
+*.bundle
+
+# Compiled Python caches
+**/__pycache__/
+*.pyc

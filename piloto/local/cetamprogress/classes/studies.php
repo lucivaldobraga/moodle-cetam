@@ -45,7 +45,7 @@ final class studies {
         $nextitem = null;
         foreach ($tracked as $cmid => $unused) {
             $cm = $modinfo->get_cm($cmid);
-            if ((int) $completion->get_data($cm, true, $userid)->completionstate !== COMPLETION_INCOMPLETE) {
+            if (in_array((int)$completion->get_data($cm,true,$userid)->completionstate,[COMPLETION_COMPLETE,COMPLETION_COMPLETE_PASS],true)) {
                 $done++;
                 continue;
             }

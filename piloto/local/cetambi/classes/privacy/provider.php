@@ -4,7 +4,8 @@ defined('MOODLE_INTERNAL') || die();
 class provider implements \core_privacy\local\metadata\provider,
         \core_privacy\local\request\plugin\provider,
         \core_privacy\local\request\core_userlist_provider {
-    private const TABLES = ['local_cetambi_devices', 'local_cetambi_resets', 'local_cetambi_tickets'];
+    private const PRIVATE_AREAS = ['issued_documents', 'lesson_notes', 'lesson_note_images','school_requests'];
+    private const TABLES = ['local_cetambi_game_profiles','local_cetambi_comment_likes','local_cetambi_devices', 'local_cetambi_resets', 'local_cetambi_tickets','local_cetambi_ai_jobs','local_cetambi_ai_items','local_cetambi_ai_audit','local_cetambi_lesson_use','local_cetambi_diary','local_cetambi_requests'];
 
     public static function get_metadata(\core_privacy\local\metadata\collection $collection): \core_privacy\local\metadata\collection {
         $collection->add_database_table('local_cetambi_devices', [
@@ -27,15 +28,26 @@ class provider implements \core_privacy\local\metadata\provider,
             'fromassignee' => 'privacy:userid', 'toassignee' => 'privacy:userid',
             'mailstatus' => 'privacy:ticket', 'replyid' => 'privacy:ticket', 'timecreated' => 'privacy:time',
         ], 'privacy:ticket');
+        foreach(['ai_jobs','ai_items','ai_audit','lesson_use','diary','requests'] as $table){$collection->add_database_table('local_cetambi_'.$table,['userid'=>'privacy:userid','courseid'=>'privacy:metadata','timecreated'=>'privacy:time'],'privacy:metadata');}
+        $collection->add_database_table('local_cetambi_diary',['actualcontent'=>'privacy:metadata','actualstart'=>'privacy:time'],'privacy:metadata');
+        $collection->add_database_table('local_cetambi_game_profiles',['userid'=>'privacy:userid','courseid'=>'privacy:metadata','nickname'=>'privacy:gameprofile','nicknamekey'=>'privacy:gameprofile','emote'=>'privacy:gameprofile','color'=>'privacy:gameprofile','avatarconfig'=>'privacy:gameprofile','timecreated'=>'privacy:time','timemodified'=>'privacy:time'],'privacy:gameprofile');
+        $collection->add_database_table('local_cetambi_comment_likes',['userid'=>'privacy:userid','courseid'=>'privacy:metadata','postid'=>'privacy:metadata','timecreated'=>'privacy:time'],'privacy:metadata');
+        $collection->add_subsystem_link('core_role',[],'privacy:metadata');
         $collection->add_external_location_link('cetam_support_mailbox', [
             'ticket' => 'privacy:ticket',
         ], 'privacy:ticketmail');
+        $collection->add_subsystem_link('core_files', [], 'privacy:documents');
+        $collection->add_subsystem_link('core_files', [], 'privacy:lessonnotes');
         return $collection;
     }
 
     public static function get_contexts_for_userid(int $userid): \core_privacy\local\request\contextlist {
         global $DB;
         $list = new \core_privacy\local\request\contextlist();
+        $list->add_from_sql("SELECT ctx.id FROM {context} ctx JOIN {files} f ON f.contextid = ctx.id
+            WHERE ctx.contextlevel = :level AND ctx.instanceid = :userid
+                AND f.component = :component AND f.filearea IN (:area, :notes, :images, :requests)",
+            ['level' => CONTEXT_USER, 'userid' => $userid, 'component' => 'local_cetambi', 'area' => 'issued_documents', 'notes' => 'lesson_notes', 'images' => 'lesson_note_images','requests'=>'school_requests']);
         foreach (self::TABLES as $table) {
             if ($DB->record_exists($table, ['userid' => $userid])) {
                 $list->add_user_context($userid);
@@ -52,6 +64,11 @@ class provider implements \core_privacy\local\metadata\provider,
         global $DB;
         $context = $userlist->get_context();
         if ($context instanceof \context_user) {
+            if ($DB->record_exists_select('files', 'contextid = :ctx AND component = :component AND filearea IN (:area, :notes, :images, :requests)',
+                ['ctx'=>$context->id, 'component'=>'local_cetambi', 'area'=>'issued_documents', 'notes'=>'lesson_notes', 'images'=>'lesson_note_images','requests'=>'school_requests'])) {
+                $userlist->add_user($context->instanceid);
+                return;
+            }
             if ($DB->record_exists('local_cetambi_ticket_events', ['actorid' => $context->instanceid])) {
                 $userlist->add_user($context->instanceid);
                 return;
@@ -74,6 +91,11 @@ class provider implements \core_privacy\local\metadata\provider,
                     \core_privacy\local\request\writer::with_context($context)->export_data(['BI Acadêmico', $table], (object) ['records' => $records]);
                 }
                 $writer = \core_privacy\local\request\writer::with_context($context);
+                foreach (self::PRIVATE_AREAS as $area) {
+                    foreach (get_file_storage()->get_area_files($context->id, 'local_cetambi', $area, false, 'id', false) as $file) {
+                        $writer->export_file([$area === 'issued_documents' ? 'Secretaria Digital' : 'Anotações de aula', $area], $file);
+                    }
+                }
                 foreach ($DB->get_records('local_cetambi_tickets', ['userid' => $context->instanceid], '', 'id,protocol') as $ticket) {
                     $file = \local_cetambi\ticket_attachment::get('ticketupload', $ticket->id);
                     if ($file) {
@@ -107,6 +129,7 @@ class provider implements \core_privacy\local\metadata\provider,
         global $DB;
         if ($context instanceof \context_user) {
             $fs = get_file_storage();
+            foreach (self::PRIVATE_AREAS as $area) { $fs->delete_area_files($context->id, 'local_cetambi', $area); }
             $systemid = \context_system::instance()->id;
             foreach ($DB->get_records('local_cetambi_tickets', ['userid' => $context->instanceid], '', 'id') as $ticket) {
                 $fs->delete_area_files($systemid, 'local_cetambi', 'ticketupload', $ticket->id);
@@ -121,6 +144,7 @@ class provider implements \core_privacy\local\metadata\provider,
             foreach (['fromassignee', 'toassignee'] as $field) {
                 $DB->set_field('local_cetambi_ticket_events', $field, 0, [$field => $context->instanceid]);
             }
+            foreach(['local_cetambi_ai_jobs','local_cetambi_ai_items','local_cetambi_requests'] as $reviewtable){$DB->set_field($reviewtable,'reviewerid',0,['reviewerid'=>$context->instanceid]);}
             foreach (self::TABLES as $table) {
                 $DB->delete_records($table, ['userid' => $context->instanceid]);
             }

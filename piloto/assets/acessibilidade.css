@@ -46,8 +46,8 @@
 html[data-cetam-text="large"] { font-size: 112.5%; }
 html[data-cetam-text="largest"] { font-size: 125%; }
 :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-    outline: 3px solid #326eb7 !important;
-    outline-offset: 3px;
+    outline: 3px solid #2962b8 !important;
+    outline-offset: 2px;
 }
 @media (prefers-reduced-motion: no-preference) {
     .btn, .form-control, .form-select, .cetam-dashboard-card, .cetam-service-card, .course-card {
@@ -74,9 +74,26 @@ html[data-cetam-motion] *, html[data-cetam-motion] *::before, html[data-cetam-mo
     scroll-behavior: auto !important;
 }
 
-[data-cetam-contrast] body :is(.btn, .form-control, .form-select, .card, .table-responsive, .cetam-service-section) { border-color: currentColor !important; }
+[data-cetam-contrast] body,
+[data-cetam-contrast] #page,
+[data-cetam-contrast] .main-inner {
+    background: #fff !important;
+    color: #0b1628 !important;
+}
+[data-cetam-contrast] body :is(p, li, td, th, label, small, span, h1, h2, h3, h4) {
+    color: inherit;
+}
+[data-cetam-contrast] body :is(.btn, .form-control, .form-select, .card, .table-responsive, .cetam-service-section, .cetam-dashboard-card, .home-card) {
+    border: 2px solid #0b1628 !important;
+}
+[data-cetam-contrast] body .btn-primary,
+[data-cetam-contrast] body .home-button {
+    background: #0b1628 !important;
+    color: #fff !important;
+    border-color: #0b1628 !important;
+}
 [data-cetam-contrast] a:not(.btn) { text-decoration: underline !important; text-underline-offset: .18em; }
-[data-cetam-contrast] :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible { outline-width: 4px !important; }
+[data-cetam-contrast] :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible { outline: 4px solid #0b1628 !important; }
 @media (forced-colors: active) {
     #cetam-a11y-panel :is(summary, .cetam-a11y-controls) { border: 1px solid ButtonText; }
     :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible { outline-color: Highlight !important; }

@@ -1,0 +1,137 @@
+body.portal-classroom-frame{--cf-bg:#0d1729;--cf-surface:#152238;--cf-text:#edf3fc;--cf-muted:#a8b9d1;--cf-line:#293b55;--cf-link:#83d8bd;background:var(--cf-bg)!important;color:var(--cf-text)!important;font-family:var(--portal-font,system-ui,sans-serif)}
+body.portal-classroom-frame[data-room-theme=light]{--cf-bg:#f3f6fa;--cf-surface:#fff;--cf-text:#253650;--cf-muted:#64758d;--cf-line:#dce4ee;--cf-link:#007f6c}
+.portal-classroom-frame :is(nav.navbar,#page-header,.secondary-navigation,#page-footer,.drawer,.drawer-toggles,.sticky-footer,.portal-course-pagination,.activity-navigation){display:none!important}
+.portal-classroom-frame :is(#page-wrapper,#page,#topofscroll,#page-content,#region-main,#region-main-box){background:transparent!important;border:0!important;box-shadow:none!important;height:auto!important;min-height:0!important;max-width:none!important;margin:0!important;padding:0!important}
+.portal-classroom-frame #region-main{padding:20px!important;overflow:visible!important}
+.portal-classroom-frame :is(h1,h2,h3,h4,h5,label,legend,.activity-header){color:var(--cf-text)!important}
+.portal-classroom-frame a:not(.btn){color:var(--cf-link)}
+.portal-classroom-frame :is(.card,.que .info,.que .formulation,.generaltable,.modal-content,.dropdown-menu,.list-group-item){background:var(--cf-surface)!important;color:var(--cf-text)!important;border-color:var(--cf-line)!important}
+.portal-classroom-frame :is(input.form-control,textarea.form-control,select.form-select,.custom-select){background:var(--cf-surface);color:var(--cf-text);border-color:var(--cf-line)}
+.portal-classroom-frame :is(.text-muted,.dimmed_text){color:var(--cf-muted)!important}
+.portal-classroom-frame .btn-primary{background:#007f6c!important;border-color:#007f6c!important;color:#fff!important}
+.portal-classroom-frame :is(table,th,td){color:var(--cf-text);border-color:var(--cf-line)}
+.portal-classroom-frame .mediaplugin{max-width:100%}.portal-classroom-frame video{max-width:100%;height:auto}
+
+.portal-classroom-frame .btn-primary{background:#243e6b!important;border-color:#536f9a!important}.portal-classroom-frame[data-room-theme=light] .btn-primary{background:#19234b!important;border-color:#19234b!important}.portal-classroom-frame :is(.btn-outline-primary,.btn-secondary){background:var(--cf-surface)!important;color:var(--cf-text)!important;border-color:var(--cf-line)!important}
+
+/* All Moodle evaluation states inherit the classroom theme. */
+body.portal-classroom-frame{--cf-bg:#0c1526;--cf-surface:#152236;--cf-raised:#1d2e47;--cf-text:#edf3fa;--cf-muted:#a9bad0;--cf-line:#2a3c57;--cf-link:#6be0be;color-scheme:dark}
+body.portal-classroom-frame[data-room-theme=light]{--cf-bg:#f3f6fb;--cf-surface:#fff;--cf-raised:#edf3f8;--cf-text:#1a2b44;--cf-muted:#576a80;--cf-line:#dbe4ee;--cf-link:#007d68;color-scheme:light}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper :is(h1,h2,h3,h4,h5,h6,p,label,legend){color:var(--cf-text)!important;font-family:var(--portal-font,"Segoe UI",system-ui,sans-serif)!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper :is(.card,.card-header,.card-body,.card-footer,.quizattempt,.quizattemptsummary,.quizgradefeedback,.activity-information,.completion-info,.activitycompletion,.modal-content,.modal-header,.modal-footer,.dropdown-menu,.bg-white,.bg-light){background:var(--cf-surface)!important;color:var(--cf-text)!important;border-color:var(--cf-line)!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper :is(table,.table,.generaltable,.quizreviewsummary,.quizsummaryofattempt){--bs-table-bg:var(--cf-surface);--bs-table-color:var(--cf-text);--bs-table-striped-bg:var(--cf-raised);--bs-table-striped-color:var(--cf-text);--bs-table-hover-bg:var(--cf-raised);--bs-table-hover-color:var(--cf-text);--bs-table-border-color:var(--cf-line);background:var(--cf-surface)!important;color:var(--cf-text)!important;border-color:var(--cf-line)!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper :is(thead,tbody,tfoot,tr,th,td){background:var(--cf-surface)!important;color:var(--cf-text)!important;border-color:var(--cf-line)!important;box-shadow:none!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper th{background:var(--cf-raised)!important;font-weight:600}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper td,body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper th{padding:12px 14px;line-height:1.55}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .btn{border-radius:10px!important;min-height:44px!important;font:600 14px/1.4 var(--portal-font,"Segoe UI",sans-serif)!important;padding:11px 18px!important;box-shadow:none!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper :is(.btn-secondary,.btn-outline-primary,.btn-outline-secondary){background:var(--cf-raised)!important;color:var(--cf-text)!important;border:1px solid var(--cf-line)!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .btn-primary{background:#007d68!important;color:white!important;border:1px solid #15967f!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .btn-primary:hover{background:#006651!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .que{margin:0 0 24px;display:flex;flex-direction:column;border:1px solid var(--cf-line);border-radius:14px;overflow:hidden}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .que .info{float:none!important;width:auto!important;margin:0!important;padding:12px 18px!important;border:0!important;border-bottom:1px solid var(--cf-line)!important;background:var(--cf-raised)!important;display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;font:400 12px/1.5 var(--portal-font,"Segoe UI",sans-serif)!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .que .info h3{margin:0!important;font-size:14px!important;font-weight:650}.portal-classroom-frame .que .info .state,.portal-classroom-frame .que .info .grade{padding:0!important;margin:0!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .que .content{margin:0!important;min-width:0}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .que .formulation{margin:0!important;padding:24px!important;border:0!important;border-radius:0!important;line-height:1.75;background:var(--cf-surface)!important;color:var(--cf-text)!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .que .qtext{font-size:17px;font-weight:500;margin-bottom:20px}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .que .answer>div{padding:11px 12px;margin:7px 0;border:1px solid var(--cf-line);border-radius:9px;display:flex;align-items:baseline;gap:8px;background:var(--cf-bg)}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .que .answer>div:has(input:checked){border-color:#2caf91;background:color-mix(in srgb,#007d68 18%,var(--cf-surface))}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper input:is([type=radio],[type=checkbox]){accent-color:#16a085;width:17px;height:17px;flex-shrink:0}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .que .outcome{background:var(--cf-raised)!important;color:var(--cf-text)!important;border:0;border-top:1px solid var(--cf-line);border-radius:0;padding:18px 24px}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .que :is(.specificfeedback,.generalfeedback,.rightanswer,.feedback){color:var(--cf-text)!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .a11y-toolbar,body.portal-classroom-frame #cetam-a11y-panel{display:none!important}
+@media(max-width:600px){.portal-classroom-frame #region-main{padding:12px!important}body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .que .formulation{padding:18px!important}body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .que .info{gap:6px 10px}body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper td,body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper th{padding:9px 8px}}
+
+/* Native forums, forms and feedback must never fall back to the site light palette. */
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper :is(input:not([type=radio]):not([type=checkbox]):not([type=submit]):not([type=button]):not([type=hidden]),textarea,select,.form-control,.form-select,.custom-select,.input-group-text,.editor_atto_content){background:var(--cf-surface)!important;color:var(--cf-text)!important;border:1px solid var(--cf-line)!important;border-radius:8px;min-height:42px;font-family:var(--portal-font,"Segoe UI",sans-serif)!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper :is(input,textarea)::placeholder{color:var(--cf-muted)!important;opacity:1}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper select option{background:var(--cf-surface);color:var(--cf-text)}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper :is(.alert,.alert-info,.alert-secondary,.notification,.notifyproblem,.notifysuccess,.generalbox,.box,.forumpost,.discussion-list,.discussion-list .row){background:var(--cf-surface)!important;color:var(--cf-text)!important;border:1px solid var(--cf-line)!important;border-radius:12px}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .alert{padding:16px 18px;border-left:3px solid #4f9bc9!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper :is(.alert-warning,.alert-danger,.notifyproblem){border-left-color:#d9a85b!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper :is(.alert-success,.notifysuccess){border-left-color:#41b99b!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper :is(.alert,.notification,.generalbox,.forumpost) :is(p,span,div){color:inherit}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper :is(a:not(.btn),.dropdown-item){color:var(--cf-link)!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .dropdown-item:hover{background:var(--cf-raised)!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .activity-header,
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .activity-information,
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .activity-information .completion-info,
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .automatic-completion-conditions{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 14px!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .activity-information .completion-info{padding:14px 18px!important;background:var(--cf-surface)!important;border:1px solid var(--cf-line)!important;border-radius:12px!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .automatic-completion-conditions .badge{background:var(--cf-raised)!important;color:var(--cf-text)!important;border:1px solid var(--cf-line)!important;font-weight:600;padding:6px 10px;border-radius:8px}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .input-group{flex-wrap:nowrap;max-width:100%}.portal-classroom-frame .input-group input{min-width:0}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper :is(.nav-tabs,.list-group-item,.border-bottom,.border-top){border-color:var(--cf-line)!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper :is(.pagination .page-link,.nav-tabs .nav-link){background:var(--cf-surface)!important;color:var(--cf-link)!important;border-color:var(--cf-line)!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper :is(.page-item.active .page-link,.nav-tabs .nav-link.active){background:var(--cf-raised)!important;color:var(--cf-text)!important}
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .form-control:focus{outline:2px solid #41b99b;outline-offset:2px;box-shadow:none!important}
+
+body.portal-classroom-frame .que .info{align-self:stretch!important;width:100%!important;box-sizing:border-box}
+body.portal-classroom-frame[data-room-theme] :is(.modal-content,.modal-header,.modal-body,.modal-footer){background:var(--cf-surface)!important;color:var(--cf-text)!important;border-color:var(--cf-line)!important}
+body.portal-classroom-frame[data-room-theme] .modal :is(h1,h2,h3,p,label){color:var(--cf-text)!important}
+body.portal-classroom-frame[data-room-theme] .modal .btn-secondary{background:var(--cf-raised)!important;color:var(--cf-text)!important;border:1px solid var(--cf-line)!important}
+body.portal-classroom-frame[data-room-theme] .modal .btn-primary{background:#007d68!important;color:white!important;border:1px solid #15967f!important}
+
+/* Moodle question links sometimes use a classless renderer element. */
+body.portal-classroom-frame[data-room-theme]:not(.pagelayout-login):not(.cetam-signup-page) #page-wrapper .que :is(a,.qtype_multichoice_clearchoice a,.questionflag a,.questionflag label){color:var(--cf-link)!important;text-decoration:underline;text-underline-offset:3px}
+body.portal-classroom-frame[data-room-theme] .que .content{width:100%!important;flex:1;align-self:stretch}.portal-classroom-frame .que .formulation{width:100%!important;box-sizing:border-box}
+
+/* YouTube activity: a single aligned player, toolbar and completion card. */
+body#page-mod-youtubewpt-view.portal-classroom-frame #region-main{padding:0!important;overflow:visible!important}
+body#page-mod-youtubewpt-view.portal-classroom-frame #page-wrapper .activity-header{background:transparent!important;padding:0!important;border:0!important}
+body#page-mod-youtubewpt-view.portal-classroom-frame #page-wrapper .activity-information{margin:0 0 16px!important}
+body#page-mod-youtubewpt-view.portal-classroom-frame .cetam-video-study{display:block;width:100%;max-width:none;margin:0 auto}
+body#page-mod-youtubewpt-view.portal-classroom-frame .cetam-video{width:100%;max-width:none!important;margin:0 auto}
+body#page-mod-youtubewpt-view.portal-classroom-frame .cetam-video-screen{position:relative;width:100%;aspect-ratio:16/9;background:#080d15;border-radius:12px;overflow:hidden}
+body#page-mod-youtubewpt-view.portal-classroom-frame .cetam-video-screen #youtubewpt-player{position:absolute;inset:0;display:block!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;border:0!important;margin:0!important}
+body#page-mod-youtubewpt-view.portal-classroom-frame #page-wrapper .cetam-video-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;padding:12px;margin:12px 0 0;background:var(--cf-surface)!important;border:1px solid var(--cf-line)!important;border-radius:12px}
+body#page-mod-youtubewpt-view.portal-classroom-frame #page-wrapper .cetam-video-controls label{display:flex;align-items:center;gap:8px;margin:0;color:var(--cf-muted)!important;font-size:13px}
+body#page-mod-youtubewpt-view.portal-classroom-frame #page-wrapper .cetam-video-controls select{width:auto;min-width:80px;margin:0}
+body#page-mod-youtubewpt-view.portal-classroom-frame .cetam-video-status{color:var(--cf-muted)!important;font-size:13px;padding:8px 0;margin:0}
+body#page-mod-youtubewpt-view.portal-classroom-frame .cetam-video .progress{background:var(--cf-line);height:5px!important;margin-top:12px}
+body#page-mod-youtubewpt-view.portal-classroom-frame .cetam-video .progress-bar{background:#22aa8d}
+body#page-mod-youtubewpt-view.portal-classroom-frame .cetam-video:fullscreen{background:var(--cf-bg);padding:12px;display:flex;flex-direction:column}
+body#page-mod-youtubewpt-view.portal-classroom-frame .cetam-video:fullscreen .cetam-video-screen{flex:1;min-height:0;aspect-ratio:auto}
+@media(max-width:560px){body#page-mod-youtubewpt-view.portal-classroom-frame #page-wrapper .cetam-video-controls{gap:8px;padding:10px}body#page-mod-youtubewpt-view.portal-classroom-frame .cetam-video-controls>*{flex:1 1 calc(50% - 8px)}body#page-mod-youtubewpt-view.portal-classroom-frame .cetam-video-controls label{justify-content:center}}
+
+body#page-mod-youtubewpt-view.portal-classroom-frame #page-wrapper .activity-details{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+body#page-mod-youtubewpt-view.portal-classroom-frame #page-wrapper .completion-info{width:100%!important;box-sizing:border-box;margin:0!important}
+body#page-mod-youtubewpt-view.portal-classroom-frame #page-wrapper .activity-header{margin:0 0 16px!important}
+
+body#page-mod-youtubewpt-view.portal-classroom-frame #region-main>[role="main"]{padding:0!important;margin:0!important;width:100%!important;box-sizing:border-box}
+
+html:has(body#page-mod-youtubewpt-view.portal-classroom-frame),body#page-mod-youtubewpt-view.portal-classroom-frame{overflow-y:hidden!important}
+
+/* Completion labels must remain readable on both theme surfaces. */
+body.portal-classroom-frame[data-room-theme] #page-wrapper .automatic-completion-is-complete,
+body.portal-classroom-frame[data-room-theme] #page-wrapper .automatic-completion-is-complete :is(strong,span,i){color:var(--cf-link)!important}
+
+/* Align the completion card with both edges of the native video player. */
+body#page-mod-youtubewpt-view.portal-classroom-frame #page-wrapper :is(.activity-header,.activity-information,.activity-details){display:block!important;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box;margin-left:0!important;margin-right:0!important}
+body#page-mod-youtubewpt-view.portal-classroom-frame #page-wrapper .completion-info{display:block!important;width:100%!important;max-width:none!important;box-sizing:border-box}
+
+/* The instructions and completion rules share one aligned surface per block. */
+body#page-mod-assign-view.portal-classroom-frame[data-room-theme] #page-wrapper :is(.activity-header, .activity-details) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+body#page-mod-assign-view.portal-classroom-frame[data-room-theme] #page-wrapper .activity-details {
+  display: grid;
+  gap: 12px;
+}
+body#page-mod-assign-view.portal-classroom-frame[data-room-theme] #page-wrapper .activity-information :is(.activity-description, .completion-info) {
+  margin: 0 !important;
+  padding: clamp(14px, 3vw, 24px) !important;
+  background: var(--cf-surface) !important;
+  border: 1px solid var(--cf-line) !important;
+  border-radius: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+body#page-mod-assign-view.portal-classroom-frame[data-room-theme] #page-wrapper :is(.activity-description, .automatic-completion-conditions) > :last-child {
+  margin-block-end: 0 !important;
+}
+body#page-mod-assign-view.portal-classroom-frame[data-room-theme] #page-wrapper .activity-description > :first-child {
+  margin-block-start: 0;
+}

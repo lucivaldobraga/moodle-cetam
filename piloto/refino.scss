@@ -1,25 +1,33 @@
 // Shared visual language for the online CETAM platform.
 :root {
     --cetam-navy: #102d57;
-    --cetam-blue: #2b5399;
+    --cetam-blue: #1e4b8f;
+    --cetam-blue-hover: #163a72;
     --cetam-blue-mid: #4779b8;
-    --cetam-blue-soft: #edf4ff;
-    --cetam-border: #dce6f3;
-    --cetam-muted: #526985;
+    --cetam-blue-soft: #eef4fc;
+    --cetam-border: #dce5f1;
+    --cetam-muted: #506680;
     --cetam-radius: 1rem;
 }
 
 body {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
 }
 
 body:not(.pagelayout-login) {
     .btn {
-        min-height: 2.65rem;
-        align-content: center;
-        font-weight: 600;
-        border-radius: .65rem;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .45rem;
+        font-weight: 650;
+        border-radius: .625rem;
+    }
+
+    .btn.btn-sm {
+        min-height: 38px;
     }
 
     .btn.btn-icon,
@@ -28,25 +36,26 @@ body:not(.pagelayout-login) {
     }
 
     .btn-primary {
-        background: #2b5399;
-        border-color: #2b5399;
-        box-shadow: 0 .2rem .55rem rgba(33, 76, 139, .12);
+        background: var(--cetam-blue);
+        border-color: var(--cetam-blue);
+        box-shadow: 0 2px 6px rgba(30, 75, 143, .18);
     }
 
     .btn-primary:hover {
-        background: #21457e;
-        border-color: #21457e;
+        background: var(--cetam-blue-hover);
+        border-color: var(--cetam-blue-hover);
     }
 
     .btn-outline-primary {
-        color: #284e89;
-        border-color: #9ab4d8;
+        color: var(--cetam-blue);
+        border-color: #96b0d1;
+        background: #fff;
     }
 
     .btn-outline-primary:hover {
-        color: #fff;
-        background: #2b5399;
-        border-color: #2b5399;
+        color: var(--cetam-navy);
+        background: var(--cetam-blue-soft);
+        border-color: var(--cetam-blue);
     }
 
     :is(.form-control, .form-select) {
@@ -368,23 +377,23 @@ body.pagelayout-mycourses {
 
 // Common components across native Moodle pages and CETAM services.
 body {
-    color: #203752;
-    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    color: #172e4d;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     line-height: 1.55;
 }
-h1, h2, h3, h4, h5, h6 { font-family: inherit; line-height: 1.3; }
+h1, h2, h3, h4, h5, h6 { font-family: inherit; line-height: 1.28; }
 body:not(.pagelayout-login) {
-    #page-header h1 { color: #16365f; }
+    #page-header h1 { color: #102d57; }
     #page-header .breadcrumb { margin-bottom: .65rem; font-size: .85rem; }
-    #page-header .breadcrumb a { color: #3c5e88; }
+    #page-header .breadcrumb a { color: #1e4b8f; }
     h2, h3 { font-weight: 650; }
-    .btn { line-height: 1.45; padding: .6rem .9rem; }
+    .btn { line-height: 1.38; padding: .62rem 1.15rem; }
     .btn.btn-icon { padding: .35rem; }
-    .btn-secondary { color: #294969; background: #e9f0f9; border-color: #d3e0f0; }
-    .btn-secondary:hover { background: #dce8f7; border-color: #b9cde6; }
+    .btn-secondary { color: #203b5d; background: #eaf0f8; border-color: #cfdceb; }
+    .btn-secondary:hover { background: #dce7f5; border-color: #b4c8e0; color: #102d57; }
     .btn:focus-visible, a:focus-visible, summary:focus-visible {
-        outline: 3px solid #6a96cf;
-        outline-offset: 3px;
+        outline: 3px solid #2962b8;
+        outline-offset: 2px;
     }
     .card { border-color: #dce6f3; border-radius: 1rem; }
     .card-title { line-height: 1.4; }
@@ -393,7 +402,12 @@ body:not(.pagelayout-login) {
     .dropdown-item:hover, .dropdown-item:focus { background: #edf4ff; color: #1c477f; }
     .mform .fitem { margin-bottom: 1.15rem; }
     .mform .col-form-label { color: #294767; font-weight: 600; }
-    .form-control, .form-select { border-radius: .55rem; padding-block: .6rem; }
+    .form-control { border-radius: .55rem; padding-block: .6rem; }
+    .form-select, .custom-select, select.form-control {
+        border-radius: .55rem;
+        padding: .55rem 2.35rem .55rem .85rem !important;
+        background-position: right .7rem center !important;
+    }
     textarea.form-control { line-height: 1.65; }
     .invalid-feedback { font-size: .85rem; line-height: 1.5; }
     .alert { border-radius: .8rem; line-height: 1.65; }
@@ -424,6 +438,155 @@ body.pagelayout-standard #page-header {
     transition: border-color .15s, box-shadow .15s;
 }
 .cetam-dashboard-card:hover { border-color: #8baed8; box-shadow: 0 .35rem .9rem rgba(16, 45, 87, .08); }
+
+/* Card "Suas Turmas" no Painel do Aluno */
+.portal-my-classes-card {
+    margin-top: 1.35rem;
+    padding: clamp(1.1rem, 2.4vw, 1.65rem);
+    border: 1px solid #d6e2f1;
+    border-radius: 1.1rem;
+    background: linear-gradient(145deg, #ffffff 0%, #f6f9fe 100%);
+    box-shadow: 0 4px 16px rgba(16, 45, 87, .05);
+}
+.portal-my-classes-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .85rem 1.25rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid #e4ecf7;
+}
+.portal-my-classes-eyebrow {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 750;
+    letter-spacing: .08em;
+    color: #1e4b8f;
+    text-transform: uppercase;
+    margin-bottom: .2rem;
+}
+.portal-my-classes-title {
+    margin: 0 0 .2rem;
+    font-size: clamp(1.18rem, 2vw, 1.4rem);
+    font-weight: 750;
+    color: #102d57;
+}
+.portal-my-classes-sub {
+    color: #4b627d;
+    font-size: .9rem;
+}
+.portal-my-classes-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+.portal-my-classes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+    gap: 1rem;
+}
+.portal-class-item {
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid #d8e4f3;
+    border-radius: .95rem;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(16, 45, 87, .04);
+    transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.portal-class-item:hover {
+    border-color: #93b3dc;
+    box-shadow: 0 6px 18px rgba(16, 45, 87, .08);
+    transform: translateY(-2px);
+}
+.portal-class-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+}
+.portal-class-code {
+    display: inline-block;
+    padding: .18rem .55rem;
+    border-radius: .45rem;
+    background: #eef4fc;
+    color: #1e4b8f;
+    font-size: .75rem;
+    font-weight: 700;
+}
+.portal-class-status {
+    display: inline-flex;
+    align-items: center;
+    padding: .18rem .6rem;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 700;
+}
+.portal-class-status.is-active {
+    background: #e7f2ff;
+    color: #164684;
+}
+.portal-class-status.is-completed {
+    background: #e3f6ee;
+    color: #126e5b;
+}
+.portal-class-status.is-upcoming {
+    background: #fff5df;
+    color: #8c5c0d;
+}
+.portal-class-item-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.38;
+}
+.portal-class-item-title a {
+    color: #102d57;
+    text-decoration: none;
+}
+.portal-class-item-title a:hover {
+    color: #1e4b8f;
+    text-decoration: underline;
+}
+.portal-class-item-progress {
+    margin-top: auto;
+    padding-top: .25rem;
+}
+.portal-class-item-progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .8rem;
+    color: #4b627d;
+    margin-bottom: .35rem;
+}
+.portal-class-item-progress-track {
+    width: 100%;
+    height: .48rem;
+    border-radius: 999px;
+    background: #e6eef8;
+    overflow: hidden;
+}
+.portal-class-item-progress-track span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #1e4b8f, #126e5b);
+}
+.portal-class-item-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding-top: .45rem;
+    border-top: 1px solid #edf2f9;
+}
+.portal-class-item-footer .btn {
+    flex: 1 1 auto;
+}
 .cetam-service-card, .cetam-study-course { box-shadow: 0 .2rem .8rem rgba(16, 45, 87, .04); }
 .cetam-course-progress .cetam-progress-next { margin-bottom: 0; }
 .cetam-certificate-empty {
@@ -752,12 +915,13 @@ body#page-my-index {
         font-size: .8rem;
     }
     .block_cetambanners .cetam-banner-slide:not(.ead-dashboard-banner) {
-        aspect-ratio: 2.4;
+        aspect-ratio: 3.4 / 1;
+        max-height: 11.5rem;
         height: auto;
         border-radius: .85rem;
         background: #eaf1f9;
     }
-    .block_cetambanners .cetam-banner-slide img { object-fit: contain; }
+    .block_cetambanners .cetam-banner-slide img { object-fit: cover; }
     .block_myoverview .card-grid[data-region="card-deck"] {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
@@ -810,6 +974,28 @@ body#page-my-index {
 .cetam-video-notes [data-note-status] { min-height: 1.5em; margin: .5rem 0 0; }
 
 body#page-my-index .block_cetambanners {
+    .cetam-banners {
+        position: relative;
+        border-radius: .95rem;
+        overflow: hidden;
+    }
+    .cetam-banners-stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .cetam-banner-slide {
+        grid-area: 1 / 1;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity .6s ease, visibility .6s ease;
+    }
+    .cetam-banner-slide.is-active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        z-index: 1;
+    }
     .cetam-banner-slide[hidden] { display: none !important; }
     .ead-dashboard-banner {
         position: relative;
@@ -818,36 +1004,96 @@ body#page-my-index .block_cetambanners {
         align-items: center;
         width: 100%;
         height: auto;
-        min-height: clamp(15rem, 28vw, 23rem);
+        min-height: clamp(7rem, 10vw, 9rem);
         overflow: hidden;
         border-radius: .85rem;
         container-type: inline-size;
         background: #0b2448;
         color: #fff;
     }
+    .ead-banner-link {
+        position: relative;
+        display: grid;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        min-height: inherit;
+        text-decoration: none;
+        color: inherit;
+    }
     .ead-dashboard-banner img {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
+        max-height: none;
         object-fit: cover;
         object-position: center;
         aspect-ratio: auto;
         z-index: -2;
+        transition: transform .6s ease;
+    }
+    .ead-dashboard-banner:hover img {
+        transform: scale(1.02);
     }
     .ead-dashboard-banner::before {
         content: '';
         position: absolute;
         inset: 0;
         z-index: -1;
-        background: linear-gradient(90deg, #0b2448 10%, #0b2448ed 45%, #0b244837);
+        background: linear-gradient(95deg, rgba(11, 36, 72, .95) 8%, rgba(11, 36, 72, .82) 48%, rgba(11, 36, 72, .22) 100%);
     }
-    .ead-banner-content { max-width: 35rem; min-width: 0; padding: clamp(1rem, 6cqi, 3.5rem); }
-    .ead-banner-content a { display: inline-block; max-width: 100%; }
-    .ead-banner-content h3 { color: #fff; font-size: clamp(1.55rem, 5cqi, 3.25rem); }
-    .ead-banner-content p { color: #e9f3ff; }
+    .ead-banner-content {
+        position: relative;
+        z-index: 1;
+        max-width: 34rem;
+        min-width: 0;
+        padding: .9rem clamp(1rem, 3cqi, 1.75rem) 1.6rem;
+    }
+    .ead-banner-kicker {
+        display: inline-block;
+        margin-bottom: .25rem;
+        color: #b7d9ff;
+        font-size: .72rem;
+        font-weight: 700;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+    }
+    .ead-banner-content h3 {
+        color: #fff;
+        font-size: clamp(1.2rem, 2.4cqi, 1.55rem);
+        font-weight: 750;
+        margin-bottom: .3rem;
+    }
+    .ead-banner-content p {
+        color: #e9f3ff;
+        margin-bottom: 0;
+        font-size: clamp(.88rem, 1.4cqi, .98rem);
+        line-height: 1.45;
+    }
     .ead-dashboard-banner:has(.ead-banner-content) {
         background-color: #0b2448;
+    }
+    .cetam-banner-indicators {
+        position: absolute;
+        inset: auto 0 .9rem;
+        z-index: 3;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: .45rem;
+        pointer-events: none;
+    }
+    .cetam-banner-indicator {
+        width: .55rem;
+        height: .35rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .45);
+        transition: width .35s ease, background-color .35s ease;
+    }
+    .cetam-banner-indicator.is-active {
+        width: 1.75rem;
+        background: #fff;
     }
 }
 

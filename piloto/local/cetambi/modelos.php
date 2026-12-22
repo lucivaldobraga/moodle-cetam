@@ -32,20 +32,20 @@ if ($preview) {
 if ($download) {
     require_sesskey();
     require_once $CFG->libdir . '/filelib.php';
-    send_file($message[$download === 'html' ? 'html' : 'text'], 'cetam-' . $key . '.' . $download, 0, 0, true, true,
+    send_file($message[$download === 'html' ? 'html' : 'text'], 'portal-' . $key . '.' . $download, 0, 0, true, true,
         $download === 'html' ? 'text/html; charset=utf-8' : 'text/plain; charset=utf-8');
 }
 $params = ['group' => $key, 'course' => $courseid];
 $PAGE->set_context($courseid ? context_course::instance($courseid) : context_system::instance());
-$PAGE->set_url('/local/cetambi/modelos.php', $params);
+$PAGE->set_url('/local/portal/modelos.php', $params);
 $PAGE->set_pagelayout('standard');
 $PAGE->set_title('Modelos de e-mail');
 $PAGE->set_heading('Modelos de e-mail');
 $PAGE->add_body_class('cetam-bi-page');
-$PAGE->requires->css(new moodle_url('/local/cetambi/styles.css', ['v' => 2026110604]));
+$PAGE->requires->css(new moodle_url('/local/portal/styles.css', ['v' => 2026110604]));
 echo $OUTPUT->header();
 echo html_writer::start_div('cetam-email-models');
-echo html_writer::link(new moodle_url('/local/cetambi/dashboard.php', ['tab' => 'accesses', 'course' => $courseid]),
+echo html_writer::link(new moodle_url('/local/portal/dashboard.php', ['tab' => 'accesses', 'course' => $courseid]),
     'Voltar ao BI Acadêmico', ['class' => 'btn btn-outline-primary mb-3']);
 echo html_writer::start_tag('form', ['method' => 'get', 'class' => 'cetam-email-selectors']);
 $options = array_map(static fn($template) => $template['label'], email_templates::DEFAULTS);

@@ -19,7 +19,7 @@ final class view {
             $icons = ['never' => 'fa-user-o', 'failed' => 'fa-exclamation-circle',
                 'participated_incomplete' => 'fa-pencil-square-o', 'completed_no_certificate' => 'fa-certificate',
                 'access_no_activity' => 'fa-eye', 'approved' => 'fa-check-circle'];
-            $url = new moodle_url('/local/cetambi/dashboard.php', array_replace($params, ['group' => $key, 'page' => 0, 'tab' => 'accesses']), 'bi-estudantes');
+            $url = new moodle_url('/local/portal/dashboard.php', array_replace($params, ['group' => $key, 'page' => 0, 'tab' => 'accesses']), 'bi-estudantes');
             $html .= html::link($url, html::div(html::span('', 'fa ' . $icons[$key] . ' cetam-bi-kpi-icon', ['aria-hidden' => 'true'])
                 . html::tag('span', $label), 'cetam-bi-kpi-heading')
                 . html::tag('strong', number_format($summary[$key], 0, ',', '.'))
@@ -30,7 +30,7 @@ final class view {
 
     public static function course_panel(array $summary): string {
         $course = $summary['course'];
-        $url = new moodle_url('/local/cetambi/dashboard.php', ['course' => $course->id, 'tab' => 'accesses']);
+        $url = new moodle_url('/local/portal/dashboard.php', ['course' => $course->id, 'tab' => 'accesses']);
         $html = html::tag('summary', html::span('', 'fa fa-bar-chart', ['aria-hidden' => 'true'])
             . html::span('Administração do curso · BI Acadêmico'));
         $html .= html::start_div('cetam-bi-panel-body');

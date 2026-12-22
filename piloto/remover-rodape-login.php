@@ -10,7 +10,8 @@ if (!str_contains($html, $footer) && !str_contains($html, $replacement)) {
     throw new RuntimeException('O modelo de login não contém o rodapé esperado.');
 }
 $updated = str_replace($footer, $replacement, $html);
-$css = "{{#config}}{{wwwroot}}{{/config}}/cetam-assets/login-atalhos.css?v=1";
+$css = "{{#config}}{{wwwroot}}{{/config}}/portal-assets/login-atalhos.css?v=2";
+$updated = preg_replace('~<link rel="stylesheet" href="\{\{#config\}\}\{\{wwwroot\}\}\{\{/config\}\}/(?:cetam|portal)-assets/login-atalhos\.css\?v=\d+">~', '', $updated);
 if (!str_contains($updated, $css)) {
     $updated = str_replace('{{> theme_boost/head }}', '{{> theme_boost/head }}' . "\n"
         . '<link rel="stylesheet" href="' . $css . '">', $updated);
